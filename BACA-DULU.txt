@@ -12,7 +12,18 @@ CARA UPDATE
 - JANGAN hapus/ganti file debug.keystore. Kalau diganti, Android menolak update dan aplikasi harus dihapus dulu.
 
 
-=== YANG BARU (versi ini) ===
+=== PERBAIKAN UPDATE OTOMATIS ===
+- Unduhan update sekarang pakai pengunduh sendiri: kalau sinyal jelek/putus, otomatis lanjut dari bagian yang sudah terunduh (ada bar progres).
+- Setelah selesai, layar pasang langsung muncul. Kalau aplikasi sedang di latar belakang, muncul notifikasi "Update siap" - ketuk untuk memasang.
+- Kalau Android minta izin "pasang aplikasi dari sumber ini", aktifkan sekali, lalu kembali: pemasangan lanjut sendiri.
+- Aplikasi mengecek APK sebelum dipasang dan menjelaskan kalau tanda tangannya beda atau versinya lebih lama.
+- Nomor versi di build sekarang diambil dari release GitHub terakhir, jadi tidak mundur walau file VERSION tertimpa.
+- PENTING: pemasangan PERTAMA versi ini tetap manual (unduh APK dari GitHub Release/Artifacts, pasang di atas yang lama).
+  Kalau Android bilang "bentrok dengan paket yang sudah ada", artinya aplikasi lama ditandatangani kunci lain:
+  hapus aplikasi lama SEKALI, pasang APK ini. Sesudah itu semua update berikutnya mulus.
+- Jangan ikut upload file VERSION saat menimpa folder (biarkan yang di GitHub).
+
+=== YANG BARU (versi sebelumnya) ===
 - Kenangan sekarang bernama ALBUM. Foto tampil utuh sesuai aslinya (tidak dipotong / tidak ngezoom lagi).
 - CHAT berdua (tombol Chat di bar bawah dan di Home):
   teks, foto, video, file, stiker, pesan suara (VN), balas pesan, hapus pesan.
