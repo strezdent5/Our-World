@@ -101,4 +101,39 @@ async function buka(){
  document.open();document.write(h);document.close();
 }
 window.buka=buka;})();
-</script></body></html>
+</script>
+<script>(()=>{
+const OW_VERSION = __OW_VERSION__; /* diisi otomatis saat build oleh GitHub Actions, jangan diubah manual */
+const OW_REPO = 'strezdent5/Our-World';
+function showUpdateOverlay(apkUrl){
+ const ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(36,53,86,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;color:#fff;font-family:Jakarta,system-ui,sans-serif';
+ ov.innerHTML='<div style="font-size:46px">💙</div>'+
+  '<h2 style="font-size:21px;font-weight:800;margin:0">Ada pembaruan baru!</h2>'+
+  '<p style="font-size:14.5px;opacity:.85;max-width:300px;margin:0">Silakan update dulu yaa, biar kita berdua selalu pakai versi yang sama 🙏</p>'+
+  '<button id="ow-update-btn" style="margin-top:6px;padding:14px 30px;border:0;border-radius:18px;background:#5e87c9;color:#fff;font:700 15.5px Jakarta,system-ui,sans-serif;cursor:pointer">Update Sekarang</button>'+
+  '<div id="ow-update-status" style="font-size:12.5px;opacity:.75;margin-top:4px"></div>';
+ document.body.appendChild(ov);
+ document.getElementById('ow-update-btn').onclick=function(){
+  this.disabled=true;this.textContent='Mengunduh...';
+  document.getElementById('ow-update-status').textContent='Tunggu sebentar yaa, update lagi didownload lalu dipasang otomatis...';
+  try{ if(window.OWNative && window.OWNative.updateApk){ window.OWNative.updateApk(apkUrl); } else { location.href = apkUrl; } }
+  catch(e){ location.href = apkUrl; }
+ };
+}
+async function checkUpdate(){
+ try{
+  if(!OW_REPO || OW_REPO.indexOf('GANTI_DENGAN')===0) return;
+  const r = await fetch('https://api.github.com/repos/'+OW_REPO+'/releases/latest');
+  if(!r.ok) return;
+  const rel = await r.json();
+  const remote = parseInt((rel.tag_name||'').replace(/\D/g,''),10);
+  if(!remote || remote<=OW_VERSION) return;
+  const asset=(rel.assets||[]).find(a=>a.name && a.name.endsWith('.apk'));
+  if(!asset) return;
+  showUpdateOverlay(asset.browser_download_url);
+ }catch(e){}
+}
+checkUpdate();
+})();</script>
+</body></html>
