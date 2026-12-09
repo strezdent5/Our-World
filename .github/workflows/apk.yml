@@ -19,7 +19,8 @@ jobs:
           cp native/*.java android/app/src/main/java/com/kita/ourworld/
           grep -n "uses-\|service" android/app/src/main/AndroidManifest.xml
       - name: Naikkan nomor versi otomatis
-        run: v=$(( $(date +%s) / 60 ))
+        run: |
+          v=$(( $(date +%s) / 60 ))
           sed -i "s/versionCode 1/versionCode $v/" android/app/build.gradle
           grep -n versionCode android/app/build.gradle
       - run: npx cap sync android
