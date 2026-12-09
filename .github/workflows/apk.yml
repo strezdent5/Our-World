@@ -37,9 +37,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           OLD=$(cat VERSION | tr -d '[:space:]')
-          # Ambil juga versi release terakhir, supaya nomor versi TIDAK mundur
-          # walaupun file VERSION ikut tertimpa saat upload ulang folder.
-          REL=$(gh release list --limit 100 --json tagName -q '.[].tagName' 2>/dev/null | sed 's/^v//' | sort -V | tail -1 || true)
+          # Hanya nomor berbentuk angka.angka.angka (contoh 1.0.3) yang dianggap versi; selain itu diabaikan.
+          echo "$OLD" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || OLD="1.0.0"
+          REL=$(gh release list --limit 100 --json tagName -q '.[].tagName' 2>/dev/null | sed 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
           if [ -n "$REL" ]; then OLD=$(printf '%s\n%s\n' "$OLD" "$REL" | sort -V | tail -1); fi
           echo "Versi terakhir: $OLD"
           IFS='.' read -r MA MI PA <<< "$OLD"
