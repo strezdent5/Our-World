@@ -32,8 +32,16 @@ jobs:
           cp native/*.java android/app/src/main/java/com/kita/ourworld/
           grep -n "uses-\|service\|provider" android/app/src/main/AndroidManifest.xml
       - name: Naikkan versi otomatis sesuai pilihan (patch/minor/major)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           OLD=$(cat VERSION | tr -d '[:space:]')
+          # Ambil juga versi release terakhir, supaya nomor versi TIDAK mundur
+          # walaupun file VERSION ikut tertimpa saat upload ulang folder.
+          REL=$(gh release list --limit 100 --json tagName -q '.[].tagName' 2>/dev/null | sed 's/^v//' | sort -V | tail -1 || true)
+          if [ -n "$REL" ]; then OLD=$(printf '%s\n%s\n' "$OLD" "$REL" | sort -V | tail -1); fi
+          echo "Versi terakhir: $OLD"
           IFS='.' read -r MA MI PA <<< "$OLD"
           case "${{ inputs.bump }}" in
             major) MA=$((MA+1)); MI=0; PA=0 ;;
