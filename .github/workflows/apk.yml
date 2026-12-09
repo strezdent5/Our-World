@@ -54,8 +54,21 @@ jobs:
           VCODE=$(( MA*1000000 + MI*1000 + PA ))
           echo "VER=$VER" >> "$GITHUB_ENV"
           echo "VCODE=$VCODE" >> "$GITHUB_ENV"
-          sed -i "s/versionCode [0-9]\+/versionCode $VCODE/" android/app/build.gradle
-          sed -i "s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          python3 - "$VCODE" "$VER" <<'PYEOF'
+          import re, sys
+          vc, vn = sys.argv[1], sys.argv[2]
+          p = "android/app/build.gradle"
+          s = open(p).read()
+          s, n1 = re.subn(r"versionCode[^\n]*", "versionCode " + vc, s, count=1)
+          s, n2 = re.subn(r"versionName[^\n]*", 'versionName "' + vn + '"', s, count=1)
+          open(p, "w").write(s)
+          if n1 != 1 or n2 != 1:
+              print("GAGAL mengisi versionCode/versionName di build.gradle"); sys.exit(1)
+          PYEOF
+          echo "=== isi build.gradle (20 baris pertama) ==="
+          sed -n 1,20p android/app/build.gradle
+          echo "=== variables.gradle ==="
+          cat android/variables.gradle
           sed -i "s/__OW_VERSION__/$VER/g" www/index.html
           grep -n "versionCode\|versionName" android/app/build.gradle
           grep -n OW_VERSION www/index.html
