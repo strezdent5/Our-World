@@ -20,7 +20,26 @@ jobs:
           grep -q 'RECORD_AUDIO' $f && grep -q 'android.permission.CAMERA' $f || { echo 'IZIN GAGAL DIPASANG'; exit 1; }
           m=$(find android/app/src/main/java -name MainActivity.java)
           pk=$(grep -m1 '^package' $m)
-          printf '%s\nimport android.Manifest;\nimport android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity {\n  @Override public void onCreate(Bundle b) {\n    super.onCreate(b);\n    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.CAMERA}, 77);\n  }\n}\n' "$pk" > $m
+          cat > $m <<JAVA
+          $pk
+          import android.Manifest;
+          import android.os.Bundle;
+          import androidx.activity.OnBackPressedCallback;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+            @Override public void onCreate(Bundle b) {
+              super.onCreate(b);
+              requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.CAMERA}, 77);
+              getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override public void handleOnBackPressed() {
+                  if (getBridge() == null || getBridge().getWebView() == null) { finish(); return; }
+                  getBridge().getWebView().evaluateJavascript("(function(){if(window.owBack){window.owBack();return 1}return 0})()", r -> { if ("0".equals(r)) runOnUiThread(() -> finish()); });
+                }
+              });
+            }
+          }
+          JAVA
+          sed -i 's/^ *//' $m
           grep -n "uses-" $f
       - name: Naikkan nomor versi otomatis
         run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
