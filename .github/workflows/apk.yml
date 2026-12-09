@@ -1,5 +1,7 @@
 name: Build APK
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,12 +19,15 @@ jobs:
         run: |
           bash native/patch-manifest.sh
           cp native/*.java android/app/src/main/java/com/kita/ourworld/
-          grep -n "uses-\|service" android/app/src/main/AndroidManifest.xml
-      - name: Naikkan nomor versi otomatis
+          grep -n "uses-\|service\|provider" android/app/src/main/AndroidManifest.xml
+      - name: Naikkan nomor versi otomatis + isi versi ke index.html (buat fitur cek update)
         run: |
           v=$(( $(date +%s) / 60 ))
+          echo "VCODE=$v" >> "$GITHUB_ENV"
           sed -i "s/versionCode 1/versionCode $v/" android/app/build.gradle
+          sed -i "s/__OW_VERSION__/$v/" www/index.html
           grep -n versionCode android/app/build.gradle
+          grep -n OW_VERSION www/index.html
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Cetak sidik jari tanda tangan (untuk cek bentrok)
@@ -31,3 +36,12 @@ jobs:
           echo "APK hasil build:"; $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep SHA-256
       - uses: actions/upload-artifact@v4
         with: { name: our-little-world-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
+      - name: Buat GitHub Release (link APK publik & tetap, dipakai fitur cek-update otomatis)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "our-little-world-v$VCODE.apk"
+          gh release create "v$VCODE" "our-little-world-v$VCODE.apk" \
+            --title "Update v$VCODE" \
+            --notes "Build otomatis dari GitHub Actions" \
+            --latest
