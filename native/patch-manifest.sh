@@ -1,0 +1,13 @@
+set -e
+f=android/app/src/main/AndroidManifest.xml
+P=""
+for k in RECORD_AUDIO MODIFY_AUDIO_SETTINGS CAMERA POST_NOTIFICATIONS FOREGROUND_SERVICE FOREGROUND_SERVICE_SPECIAL_USE WAKE_LOCK REQUEST_IGNORE_BATTERY_OPTIMIZATIONS; do
+  P="$P    <uses-permission android:name=\"android.permission.$k\" />\n"
+done
+P="$P    <uses-feature android:name=\"android.hardware.camera\" android:required=\"false\" />\n    <uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />\n"
+sed -i "s#</manifest>#$P</manifest>#" $f
+sed -i 's#</application>#    <service android:name=".OwService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Memeriksa pesan chat baru" /></service>\n    </application>#' $f
+for k in RECORD_AUDIO CAMERA POST_NOTIFICATIONS FOREGROUND_SERVICE_SPECIAL_USE WAKE_LOCK; do
+  grep -q "android.permission.$k" $f || { echo "GAGAL PASANG IZIN: $k"; exit 1; }
+done
+grep -q OwService $f || { echo "GAGAL PASANG LAYANAN"; exit 1; }
