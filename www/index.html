@@ -112,45 +112,120 @@ function cmpVer(a,b){
  for(let i=0;i<3;i++){ const d=(pa[i]||0)-(pb[i]||0); if(d) return d; }
  return 0;
 }
-function showUpdateOverlay(apkUrl){
+function showUpdateOverlay(apkUrl,remoteVer){
  const N=window.OWNative;
- const ov=document.createElement('div');
- ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(36,53,86,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;color:#fff;font-family:Jakarta,system-ui,sans-serif';
- ov.innerHTML='<div style="font-size:46px">💙</div>'+
-  '<h2 style="font-size:21px;font-weight:800;margin:0">Ada pembaruan baru!</h2>'+
-  '<p style="font-size:14.5px;opacity:.85;max-width:300px;margin:0">Silakan update dulu yaa, biar kita berdua selalu pakai versi yang sama 🙏</p>'+
-  '<div id="ow-update-bar" style="display:none;width:260px;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden"><div id="ow-update-fill" style="height:100%;width:0;background:#8fb2ee;transition:width .3s"></div></div>'+
-  '<button id="ow-update-btn" style="margin-top:6px;padding:14px 30px;border:0;border-radius:18px;background:#5e87c9;color:#fff;font:700 15.5px Jakarta,system-ui,sans-serif;cursor:pointer">Update Sekarang</button>'+
-  '<div id="ow-update-status" style="font-size:12.5px;opacity:.8;margin-top:4px;max-width:300px;line-height:1.5"></div>';
+ if(!document.getElementById('ow-upd-css')){
+  const css=document.createElement('style');css.id='ow-upd-css';
+  css.textContent=`
+#ow-upd{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-family:Jakarta,system-ui,sans-serif;color:var(--ink,#243556);background:radial-gradient(120% 70% at 50% 0%,#f4f8ff 0%,#e6effc 55%,#d9e6fa 100%);animation:owfade .35s ease both}
+#ow-upd .ow-wrap{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column}
+#ow-upd .ow-hero{flex:1;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:calc(env(safe-area-inset-top) + 20px) 24px 20px}
+#ow-upd .ow-hero svg{width:min(250px,68vw,34dvh);height:auto;overflow:visible}
+#ow-upd .ow-brand{font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#6482b4}
+#ow-upd .ow-float{animation:owf 5s ease-in-out infinite}
+#ow-upd .ow-pulse{transform-origin:200px 113px;animation:owp 2.2s ease-out infinite}
+#ow-upd .ow-card{background:#fff;border-radius:34px 34px 0 0;padding:30px 28px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 -12px 40px rgba(94,135,201,.14);animation:owup .5s cubic-bezier(.2,.8,.2,1) both}
+#ow-upd h1{font-weight:800;font-size:26px;line-height:1.2;letter-spacing:-.035em}
+#ow-upd .ow-sub{margin:8px 0 18px;font-size:15px;line-height:1.5;color:#72819f}
+#ow-upd .ow-ver{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;border:1.5px solid #dfe8f6;border-radius:18px;background:#f7faff;font-weight:700;font-size:14px}
+#ow-upd .ow-ver span{padding:5px 12px;border-radius:999px;background:#e6effc;color:#5e87c9}
+#ow-upd .ow-ver span.new{background:#5e87c9;color:#fff}
+#ow-upd .ow-ver svg{color:#9db9e6}
+#ow-upd .ow-prog{display:none;margin-top:18px}
+#ow-upd .ow-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#ow-upd .ow-pct{font-weight:800;font-size:22px;letter-spacing:-.03em;color:#5e87c9}
+#ow-upd .ow-mb{font-size:12.5px;color:#8794ae;font-weight:600}
+#ow-upd .ow-bar{height:12px;border-radius:12px;background:#e6effc;overflow:hidden}
+#ow-upd .ow-fill{height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#8fb2ee,#5e87c9);position:relative;transition:width .3s}
+#ow-upd .ow-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:ows 1.4s linear infinite}
+#ow-upd .ow-st{min-height:20px;margin-top:12px;text-align:center;font-size:13.5px;line-height:1.5;color:#72819f}
+#ow-upd .ow-st.bad{color:#b9536b}#ow-upd .ow-st.ok{color:#4d74b5}
+#ow-upd .ow-go{width:100%;height:58px;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:18px;background:#5e87c9;color:#fff;font:700 16px Jakarta,system-ui,sans-serif;box-shadow:0 10px 22px rgba(94,135,201,.28);cursor:pointer;transition:.18s}
+#ow-upd .ow-go:active{transform:scale(.98);background:#5079bb}
+#ow-upd .ow-go:disabled{opacity:.75}
+#ow-upd .ow-go.load svg{display:none}
+#ow-upd .ow-go.load::after{content:"";width:17px;height:17px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:owr .7s linear infinite}
+#ow-upd .ow-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:#8794ae}
+@keyframes owf{50%{transform:translateY(-6px)}}
+@keyframes owp{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.1);opacity:0}}
+@keyframes ows{to{transform:translateX(100%)}}
+@keyframes owr{to{transform:rotate(360deg)}}
+@keyframes owup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes owfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#ow-upd *{animation:none!important}}`;
+  document.head.appendChild(css);
+ }
+ const ov=document.createElement('div');ov.id='ow-upd';
+ ov.innerHTML=`<div class="ow-wrap">
+<header class="ow-hero">
+<svg viewBox="0 0 240 200" aria-hidden="true">
+ <circle cx="120" cy="100" r="86" fill="#fff" opacity=".45"/>
+ <g class="ow-float">
+  <path d="M37 126C20 108 55 80 110 69s106-5 108 14" fill="none" stroke="#9db9e6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="120" cy="100" r="56" fill="#fff"/>
+  <path d="M120 128c-3 0-30-16-30-35 0-9 7-16 15.500-16 6 0 11.500 3.500 14.500 9 3-5.500 8.500-9 14.500-9 8.500 0 15.500 7 15.500 16 0 19-27 35-30 35z" fill="#8cadE2"/>
+  <path d="M101 91c1-4 4-6 7-6" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>
+  <path d="M218 83c3 19-35 44-89 55s-77 6-92-12" fill="none" stroke="#7d9fd8" stroke-width="3" stroke-linecap="round"/>
+  <circle class="ow-pulse" cx="200" cy="113" r="9" fill="#7d9fd8" opacity=".5"/>
+  <circle cx="200" cy="113" r="14" fill="#5e87c9" stroke="#e6effc" stroke-width="4"/>
+  <path d="M200 107v10M195 113l5 5 5-5" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g fill="#fff">
+  <path d="M47 38q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13z"/>
+  <path d="M191 30q1.500 7.500 9 9-7.500 1.500-9 9-1.500-7.500-9-9 7.500-1.500 9-9z"/>
+  <path d="M182 158q1.500 6.500 8 8-6.500 1.500-8 8-1.500-6.500-8-8 6.500-1.500 8-8z"/>
+  <circle cx="58" cy="164" r="4"/><circle cx="120" cy="18" r="3"/>
+ </g>
+</svg>
+<div class="ow-brand">Our World</div>
+</header>
+<section class="ow-card">
+ <h1>ada versi baru nih 💙</h1>
+ <p class="ow-sub">update dulu yaa, biar kita berdua selalu pakai versi yang sama</p>
+ <div class="ow-ver"><span>v${OW_VERSION}</span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  <span class="new">v${remoteVer||'baru'}</span></div>
+ <div class="ow-prog" id="ow-update-bar">
+  <div class="ow-row"><div class="ow-pct" id="ow-pct">0%</div><div class="ow-mb" id="ow-mb"></div></div>
+  <div class="ow-bar"><div class="ow-fill" id="ow-update-fill"></div></div>
+ </div>
+ <div class="ow-st" id="ow-update-status" role="status"></div>
+ <button type="button" class="ow-go" id="ow-update-btn"><span id="ow-btn-t">Update Sekarang</span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+ </button>
+ <div class="ow-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-9-5.300-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.700-9 12-9 12z"/></svg>data kamu aman, tinggal pasang di atas yang lama</div>
+</section></div>`;
  document.body.appendChild(ov);
- const btn=document.getElementById('ow-update-btn'),st=document.getElementById('ow-update-status'),bar=document.getElementById('ow-update-bar'),fill=document.getElementById('ow-update-fill');
+ const btn=document.getElementById('ow-update-btn'),bt=document.getElementById('ow-btn-t'),st=document.getElementById('ow-update-status'),bar=document.getElementById('ow-update-bar'),fill=document.getElementById('ow-update-fill'),pct=document.getElementById('ow-pct'),mbEl=document.getElementById('ow-mb');
  const mb=x=>(x/1048576).toFixed(1);
- function setBtn(t,dis,fn){btn.textContent=t;btn.disabled=!!dis;btn.style.opacity=dis?.6:1;btn.onclick=fn||null}
+ const say=(t,c)=>{st.textContent=t;st.className='ow-st'+(c?' '+c:'')};
+ function setBtn(t,dis,fn,load){bt.textContent=t;btn.disabled=!!dis;btn.classList.toggle('load',!!load);btn.onclick=fn||null}
  function startDl(){
   if(!(N&&N.updateApk)){location.href=apkUrl;return}
-  setBtn('Mengunduh...',true);bar.style.display='block';fill.style.width='0%';
-  st.textContent='Menyiapkan unduhan...';
+  setBtn('Mengunduh...',true,null,true);bar.style.display='block';fill.style.width='0%';pct.textContent='0%';mbEl.textContent='';
+  say('Menyiapkan unduhan...');
   try{N.updateApk(apkUrl)}catch(e){location.href=apkUrl}
  }
  /* status dari kode native (Updater.java) */
  window.owUpd=function(s,a,b,m){
   if(s==='progress'){
-   bar.style.display='block';
-   if(b>0){const p=Math.min(100,Math.round(a*100/b));fill.style.width=p+'%';st.textContent='Mengunduh '+p+'% ('+mb(a)+' / '+mb(b)+' MB)'}
-   else st.textContent='Mengunduh '+mb(a)+' MB...';
+   bar.style.display='block';setBtn('Mengunduh...',true,null,true);
+   if(b>0){const p=Math.min(100,Math.round(a*100/b));fill.style.width=p+'%';pct.textContent=p+'%';mbEl.textContent=mb(a)+' / '+mb(b)+' MB';say('Jangan ditutup dulu yaa 💙')}
+   else{pct.textContent='...';mbEl.textContent=mb(a)+' MB';say('Mengunduh...')}
   }else if(s==='retry'){
-   st.textContent='Sinyal lagi kurang bagus, otomatis dicoba lanjut lagi... ('+a+')';
+   bar.style.display='block';say('Sinyal lagi kurang bagus, otomatis dicoba lanjut lagi... ('+a+')','bad');
   }else if(s==='ready'){
-   fill.style.width='100%';st.textContent='Unduhan selesai ✓ Layar pasang akan terbuka, ketuk Update/Pasang.';
+   bar.style.display='block';fill.style.width='100%';pct.textContent='100%';
+   say('Unduhan selesai ✓ Layar pasang akan terbuka, ketuk Update/Pasang.','ok');
    setBtn('Pasang Sekarang',false,()=>N.installUpdate());
   }else if(s==='needperm'){
-   st.textContent='Aktifkan izin "Izinkan dari sumber ini" untuk Our World, lalu kembali ke aplikasi, pemasangan lanjut otomatis.';
+   say('Aktifkan izin "Izinkan dari sumber ini" untuk Our World, lalu kembali ke aplikasi, pemasangan lanjut otomatis.');
    setBtn('Buka Pengaturan Izin',false,()=>N.installUpdate());
   }else if(s==='installing'){
-   st.textContent='Kalau layar pasang tidak muncul atau tertutup, ketuk tombol di bawah.';
+   say('Kalau layar pasang tidak muncul atau tertutup, ketuk tombol di bawah.');
    setBtn('Pasang Sekarang',false,()=>N.installUpdate());
   }else if(s==='error'){
-   st.textContent=m||'Terjadi kesalahan.';
+   say(m||'Terjadi kesalahan.','bad');
    if(a==2)setBtn('Tutup',false,()=>ov.remove());else setBtn('Coba Unduh Lagi',false,startDl);
   }
  };
@@ -166,7 +241,7 @@ async function checkUpdate(){
   if(!remote || cmpVer(remote, OW_VERSION)<=0) return;
   const asset=(rel.assets||[]).find(a=>a.name && a.name.endsWith('.apk'));
   if(!asset) return;
-  showUpdateOverlay(asset.browser_download_url);
+  showUpdateOverlay(asset.browser_download_url,remote);
  }catch(e){}
 }
 checkUpdate();
