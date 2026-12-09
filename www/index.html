@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid #a9c3ec;outline-offset:2px}
 <script>(()=>{
 const $=i=>document.getElementById(i);let salah=0;
 /* tombol kembali HP */
-const app=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(app)app.addListener('backButton',()=>window.owBack?window.owBack():app.exitApp());
+const C=window.Capacitor,app=C&&(C.Plugins&&C.Plugins.App||(C.registerPlugin?C.registerPlugin('App'):null));if(app)app.addListener('backButton',()=>window.owBack?window.owBack():app.exitApp());
 const say=(t,c)=>{$('m').textContent=t;$('m').style.color=c||'#72819f'};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const enc=new TextEncoder(),AES={name:'AES-GCM'};
