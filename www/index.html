@@ -74,6 +74,7 @@ button:focus-visible{outline:3px solid #a9c3ec;outline-offset:2px}
  </button>
  <div id="m" role="status"></div>
  <div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-9-5.300-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.700-9 12-9 12z"/></svg>cuma buat kita berdua</div>
+ <div style="text-align:center;margin-top:10px;font-size:10.5px;color:#b9c6df">v__OW_VERSION__</div>
 </section>
 </main>
 <script>(()=>{
@@ -103,8 +104,14 @@ async function buka(){
 window.buka=buka;})();
 </script>
 <script>(()=>{
-const OW_VERSION = __OW_VERSION__; /* diisi otomatis saat build oleh GitHub Actions, jangan diubah manual */
+const OW_VERSION = '__OW_VERSION__'; /* diisi otomatis saat build dari file VERSION, jangan diubah manual */
 const OW_REPO = 'strezdent5/Our-World';
+function cmpVer(a,b){
+ const pa=(a||'0.0.0').split('.').map(n=>parseInt(n,10)||0);
+ const pb=(b||'0.0.0').split('.').map(n=>parseInt(n,10)||0);
+ for(let i=0;i<3;i++){ const d=(pa[i]||0)-(pb[i]||0); if(d) return d; }
+ return 0;
+}
 function showUpdateOverlay(apkUrl){
  const ov=document.createElement('div');
  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(36,53,86,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;color:#fff;font-family:Jakarta,system-ui,sans-serif';
@@ -127,8 +134,8 @@ async function checkUpdate(){
   const r = await fetch('https://api.github.com/repos/'+OW_REPO+'/releases/latest');
   if(!r.ok) return;
   const rel = await r.json();
-  const remote = parseInt((rel.tag_name||'').replace(/\D/g,''),10);
-  if(!remote || remote<=OW_VERSION) return;
+  const remote = (rel.tag_name||'').replace(/^v/i,'').trim();
+  if(!remote || cmpVer(remote, OW_VERSION)<=0) return;
   const asset=(rel.assets||[]).find(a=>a.name && a.name.endsWith('.apk'));
   if(!asset) return;
   showUpdateOverlay(asset.browser_download_url);
