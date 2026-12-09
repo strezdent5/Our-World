@@ -13,37 +13,20 @@ jobs:
         run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
-      - name: Izin mikrofon dan kamera (untuk VN dan foto di chat)
+      - name: Izin, layanan notifikasi, dan kode native
         run: |
-          f=android/app/src/main/AndroidManifest.xml
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n</manifest>#' $f
-          grep -q 'RECORD_AUDIO' $f && grep -q 'android.permission.CAMERA' $f || { echo 'IZIN GAGAL DIPASANG'; exit 1; }
-          m=$(find android/app/src/main/java -name MainActivity.java)
-          pk=$(grep -m1 '^package' $m)
-          cat > $m <<JAVA
-          $pk
-          import android.Manifest;
-          import android.os.Bundle;
-          import androidx.activity.OnBackPressedCallback;
-          import com.getcapacitor.BridgeActivity;
-          public class MainActivity extends BridgeActivity {
-            @Override public void onCreate(Bundle b) {
-              super.onCreate(b);
-              requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.CAMERA}, 77);
-              getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                @Override public void handleOnBackPressed() {
-                  if (getBridge() == null || getBridge().getWebView() == null) { finish(); return; }
-                  getBridge().getWebView().evaluateJavascript("(function(){if(window.owBack){window.owBack();return 1}return 0})()", r -> { if ("0".equals(r)) runOnUiThread(() -> finish()); });
-                }
-              });
-            }
-          }
-          JAVA
-          sed -i 's/^ *//' $m
-          grep -n "uses-" $f
+          bash native/patch-manifest.sh
+          cp native/*.java android/app/src/main/java/com/kita/ourworld/
+          grep -n "uses-\|service" android/app/src/main/AndroidManifest.xml
       - name: Naikkan nomor versi otomatis
-        run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+        run: v=$(( $(date +%s) / 60 ))
+          sed -i "s/versionCode 1/versionCode $v/" android/app/build.gradle
+          grep -n versionCode android/app/build.gradle
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Cetak sidik jari tanda tangan (untuk cek bentrok)
+        run: |
+          echo "KUNCI di repository:"; keytool -list -v -keystore debug.keystore -storepass android | grep SHA256
+          echo "APK hasil build:"; $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep SHA-256
       - uses: actions/upload-artifact@v4
         with: { name: our-little-world-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
