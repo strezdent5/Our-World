@@ -24,5 +24,5 @@ CATATAN
 - Update lewat GitHub seperti biasa (timpa folder www, package.json, .github, lalu Run workflow). Pasang APK baru di atas yang lama.
   Pertama kali buka chat, Android akan minta izin mikrofon (untuk VN) dan kamera (untuk foto).
 - Ukuran maksimal video / file: 20 MB per kiriman.
-- Pesan baru muncul saat aplikasi sedang dibuka. Notifikasi saat aplikasi tertutup belum ada (butuh layanan push terpisah).
+- Pesan baru muncul saat aplikasi sedang dibuka. Notifikasi chat saat aplikasi tertutup: ada, lewat layanan latar belakang (muncul notifikasi kecil "Menunggu pesan baru"). Saat diminta, pilih IZINKAN untuk notifikasi dan "tanpa pembatasan baterai". Setelah HP restart, buka aplikasi sekali.
 - Kuota gratis Firebase cukup untuk dua orang, tapi semakin banyak video / file yang dikirim, semakin cepat terpakai.
