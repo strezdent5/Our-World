@@ -10,3 +10,19 @@ CARA UPDATE
 - Ganti isi folder www dengan hasil build baru (dari saya), upload ke repository (timpa), lalu Run workflow lagi.
 - Instal APK baru LANGSUNG DI ATAS aplikasi lama (jangan di-uninstall). Data tetap aman.
 - JANGAN hapus/ganti file debug.keystore. Kalau diganti, Android menolak update dan aplikasi harus dihapus dulu.
+
+
+=== YANG BARU (versi ini) ===
+- Kenangan sekarang bernama ALBUM. Foto tampil utuh sesuai aslinya (tidak dipotong / tidak ngezoom lagi).
+- CHAT berdua (tombol Chat di bar bawah dan di Home):
+  teks, foto, video, file, stiker, pesan suara (VN), balas pesan, hapus pesan.
+  Centang: jam = mengirim, ✓ = terkirim, ✓✓ abu = sampai di HP pasangan, ✓✓ biru = sudah dibaca.
+  Tahan sebuah pesan untuk balas / salin / simpan / hapus. Stiker dari pasangan bisa disimpan ke "Stikerku".
+- Semua isi chat dienkripsi dengan kunci rahasia kalian, lewat database yang sama dengan sinkronisasi lain.
+
+CATATAN
+- Update lewat GitHub seperti biasa (timpa folder www, package.json, .github, lalu Run workflow). Pasang APK baru di atas yang lama.
+  Pertama kali buka chat, Android akan minta izin mikrofon (untuk VN) dan kamera (untuk foto).
+- Ukuran maksimal video / file: 20 MB per kiriman.
+- Pesan baru muncul saat aplikasi sedang dibuka. Notifikasi saat aplikasi tertutup belum ada (butuh layanan push terpisah).
+- Kuota gratis Firebase cukup untuk dua orang, tapi semakin banyak video / file yang dikirim, semakin cepat terpakai.
