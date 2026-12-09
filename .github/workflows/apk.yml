@@ -1,5 +1,16 @@
 name: Build APK
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Jenis update"
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
 permissions:
   contents: write
 jobs:
@@ -20,13 +31,25 @@ jobs:
           bash native/patch-manifest.sh
           cp native/*.java android/app/src/main/java/com/kita/ourworld/
           grep -n "uses-\|service\|provider" android/app/src/main/AndroidManifest.xml
-      - name: Naikkan nomor versi otomatis + isi versi ke index.html (buat fitur cek update)
+      - name: Naikkan versi otomatis sesuai pilihan (patch/minor/major)
         run: |
-          v=$(( $(date +%s) / 60 ))
-          echo "VCODE=$v" >> "$GITHUB_ENV"
-          sed -i "s/versionCode 1/versionCode $v/" android/app/build.gradle
-          sed -i "s/__OW_VERSION__/$v/" www/index.html
-          grep -n versionCode android/app/build.gradle
+          OLD=$(cat VERSION | tr -d '[:space:]')
+          IFS='.' read -r MA MI PA <<< "$OLD"
+          case "${{ inputs.bump }}" in
+            major) MA=$((MA+1)); MI=0; PA=0 ;;
+            minor) MI=$((MI+1)); PA=0 ;;
+            *)     PA=$((PA+1)) ;;
+          esac
+          VER="$MA.$MI.$PA"
+          echo "$VER" > VERSION
+          echo "Versi: $OLD -> $VER (${{ inputs.bump }})"
+          VCODE=$(( MA*1000000 + MI*1000 + PA ))
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "VCODE=$VCODE" >> "$GITHUB_ENV"
+          sed -i "s/versionCode [0-9]\+/versionCode $VCODE/" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          sed -i "s/__OW_VERSION__/$VER/g" www/index.html
+          grep -n "versionCode\|versionName" android/app/build.gradle
           grep -n OW_VERSION www/index.html
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
@@ -40,8 +63,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "our-little-world-v$VCODE.apk"
-          gh release create "v$VCODE" "our-little-world-v$VCODE.apk" \
-            --title "Update v$VCODE" \
+          cp android/app/build/outputs/apk/debug/app-debug.apk "our-little-world-v$VER.apk"
+          gh release create "v$VER" "our-little-world-v$VER.apk" \
+            --title "Update v$VER" \
             --notes "Build otomatis dari GitHub Actions" \
-            --latest
+            --latest \
+          || gh release upload "v$VER" "our-little-world-v$VER.apk" --clobber
+      - name: Simpan nomor versi baru ke repo (buat build berikutnya)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add VERSION
+          git commit -m "Bump version to $VER" || echo "tidak ada perubahan untuk di-commit"
+          git push
