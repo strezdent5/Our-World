@@ -1,0 +1,12 @@
+CARA JADI APK (tanpa hosting website)
+1. Buat akun github.com (gratis), lalu buat repository BARU dengan pilihan PRIVATE.
+2. Upload SEMUA isi folder ini ke repository itu (termasuk folder www, debug.keystore, dan folder tersembunyi .github).
+   Paling gampang lewat laptop/PC: Add file > Upload files, seret semua isinya.
+3. Buka tab Actions > Build APK > Run workflow. Tunggu sekitar 5-10 menit sampai hijau.
+4. Klik hasilnya, unduh "our-little-world-apk", ekstrak, lalu kirim app-debug.apk ke HP.
+5. Di HP Android: buka file APK, izinkan "instal dari sumber ini", lalu instal.
+
+CARA UPDATE
+- Ganti isi folder www dengan hasil build baru (dari saya), upload ke repository (timpa), lalu Run workflow lagi.
+- Instal APK baru LANGSUNG DI ATAS aplikasi lama (jangan di-uninstall). Data tetap aman.
+- JANGAN hapus/ganti file debug.keystore. Kalau diganti, Android menolak update dan aplikasi harus dihapus dulu.
