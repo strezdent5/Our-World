@@ -22,7 +22,12 @@ public class MainActivity extends BridgeActivity {
       SharedPreferences p = c.getSharedPreferences("ow", 0);
       p.edit().putString("mk", mk).putInt("who", who).putString("pid", pid).putString("key", key).putString("name", name).apply();
       try { ContextCompat.startForegroundService(c, new Intent(c, OwService.class)); } catch (Exception e) { }
-      try { OwService.trySendToken(c); } catch (Exception e) { } // kalau token FCM sudah didapat lebih dulu, kirim sekarang
+      try { // ambil token FCM dan daftarkan ulang setiap aplikasi dibuka
+        p.edit().remove("tokSent").apply();
+        OwService.trySendToken(c);
+        com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
+            .addOnSuccessListener(t -> OwService.onToken(c.getApplicationContext(), t));
+      } catch (Exception e) { }
       if (!p.getBoolean("bat", false)) {
         p.edit().putBoolean("bat", true).apply();
         try {
