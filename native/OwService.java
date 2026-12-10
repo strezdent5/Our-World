@@ -16,9 +16,11 @@ import android.util.Base64;
 import androidx.core.app.NotificationCompat;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
@@ -33,11 +35,7 @@ public class OwService extends Service {
   @Override public IBinder onBind(Intent i) { return null; }
 
   @Override public int onStartCommand(Intent i, int f, int id) {
-    NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-    if (Build.VERSION.SDK_INT >= 26) {
-      nm.createNotificationChannel(new NotificationChannel("ow_live", "Layanan Our World", NotificationManager.IMPORTANCE_MIN));
-      nm.createNotificationChannel(new NotificationChannel("ow_chat", "Pesan chat", NotificationManager.IMPORTANCE_HIGH));
-    }
+    ensureChannels(this);
     Notification n = new NotificationCompat.Builder(this, "ow_live").setSmallIcon(android.R.drawable.stat_notify_chat)
         .setContentTitle("Our World").setContentText("Menunggu pesan baru").setOngoing(true)
         .setPriority(NotificationCompat.PRIORITY_MIN).build();
@@ -63,9 +61,16 @@ public class OwService extends Service {
 
   private void loop() {
     while (run) {
-      try { poll(); } catch (Exception e) { }
+      try { pollOnce(this); } catch (Exception e) { }
       try { Thread.sleep(fg ? 12000 : 6000); } catch (Exception e) { }
     }
+  }
+
+  static void ensureChannels(Context c) {
+    if (Build.VERSION.SDK_INT < 26) return;
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    nm.createNotificationChannel(new NotificationChannel("ow_live", "Layanan Our World", NotificationManager.IMPORTANCE_MIN));
+    nm.createNotificationChannel(new NotificationChannel("ow_chat", "Pesan chat", NotificationManager.IMPORTANCE_HIGH));
   }
 
   private static byte[] b64(String s) { return Base64.decode(s, Base64.DEFAULT); }
@@ -87,16 +92,50 @@ public class OwService extends Service {
     } finally { c.disconnect(); }
   }
 
-  private void poll() throws Exception {
-    SharedPreferences p = getSharedPreferences("ow", 0);
+  // PATCH lewat POST + X-HTTP-Method-Override, karena HttpURLConnection bawaan Android tidak mengizinkan method PATCH langsung.
+  private static boolean httpPatch(String u, String jsonBody) {
+    HttpURLConnection c = null;
+    try {
+      c = (HttpURLConnection) new URL(u).openConnection();
+      c.setConnectTimeout(8000);
+      c.setReadTimeout(8000);
+      c.setDoOutput(true);
+      c.setRequestMethod("POST");
+      c.setRequestProperty("X-HTTP-Method-Override", "PATCH");
+      c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+      byte[] b = jsonBody.getBytes("UTF-8");
+      c.setFixedLengthStreamingMode(b.length);
+      OutputStream os = c.getOutputStream();
+      os.write(b);
+      os.close();
+      int code = c.getResponseCode();
+      return code >= 200 && code < 300;
+    } catch (Exception e) {
+      return false;
+    } finally {
+      if (c != null) c.disconnect();
+    }
+  }
+
+  static String room(String mk) throws Exception {
+    byte[] h = MessageDigest.getInstance("SHA-256").digest((mk + "room").getBytes("UTF-8"));
+    StringBuilder hx = new StringBuilder();
+    for (byte x : h) hx.append(String.format("%02x", x));
+    return hx.substring(0, 32);
+  }
+
+  static void pollOnce(Context c) throws Exception { pollOnce(c, false); }
+
+  // viaPush: true kalau dipanggil dari OwFcmService (sinyal push), false kalau dari loop polling biasa.
+  // TANDA SEMENTARA UNTUK TES: dipakai cuma untuk tahu notifikasi ini datang dari push atau dari polling lama.
+  // Minta dihapus/dimatikan kalau sudah yakin push-nya stabil.
+  static void pollOnce(Context c, boolean viaPush) throws Exception {
+    SharedPreferences p = c.getSharedPreferences("ow", 0);
     String mk = p.getString("mk", null);
     if (mk == null) return;
     int who = p.getInt("who", 1);
     String pid = p.getString("pid", ""), key = p.getString("key", ""), name = p.getString("name", "Pasangan");
-    byte[] h = MessageDigest.getInstance("SHA-256").digest((mk + "room").getBytes("UTF-8"));
-    StringBuilder hx = new StringBuilder();
-    for (byte x : h) hx.append(String.format("%02x", x));
-    String room = hx.substring(0, 32);
+    String room = room(mk);
     String url = "https://firestore.googleapis.com/v1/projects/" + pid + "/databases/(default)/documents/r/c_" + room + "_" + (3 - who) + "?key=" + key;
     String meta = http(url + "&mask.fieldPaths=zz");
     if (meta == null) return;
@@ -124,7 +163,7 @@ public class OwService extends Service {
     if (last < 0 || fg) { p.edit().putLong("last", max).apply(); return; }
     if (cnt > 0) {
       p.edit().putLong("last", max).apply();
-      notifyMsg(name, cnt > 1 ? cnt + " pesan baru: " + prev : prev);
+      notifyMsg(c, (viaPush ? "⚡ " : "") + name, cnt > 1 ? cnt + " pesan baru: " + prev : prev);
     }
   }
 
@@ -142,13 +181,62 @@ public class OwService extends Service {
     }
   }
 
-  private void notifyMsg(String title, String text) {
-    Intent li = getPackageManager().getLaunchIntentForPackage(getPackageName());
-    PendingIntent pi = PendingIntent.getActivity(this, 0, li, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-    Notification nn = new NotificationCompat.Builder(this, "ow_chat").setSmallIcon(android.R.drawable.stat_notify_chat)
+  static void notifyMsg(Context c, String title, String text) {
+    ensureChannels(c);
+    Intent li = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+    PendingIntent pi = PendingIntent.getActivity(c, 0, li, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    Notification nn = new NotificationCompat.Builder(c, "ow_chat").setSmallIcon(android.R.drawable.stat_notify_chat)
         .setContentTitle(title).setContentText(text).setStyle(new NotificationCompat.BigTextStyle().bigText(text))
         .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH)
         .setDefaults(NotificationCompat.DEFAULT_ALL).build();
-    ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(2, nn);
+    ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(2, nn);
+  }
+
+  // ---------- Push notifikasi (FCM): simpan & kirim token perangkat ke Firestore ----------
+
+  /** Dipanggil dari OwFcmService saat token baru didapat (biasanya sekali, langsung setelah instal). */
+  static void onToken(Context c, String token) {
+    c.getSharedPreferences("ow", 0).edit().putString("fcmTok", token).apply();
+    trySendToken(c);
+  }
+
+  /** Coba kirim token yang sudah tersimpan ke Firestore (kalau mk/who sudah ada & token belum pernah terkirim). */
+  static void trySendToken(Context ctx) {
+    final Context c = ctx.getApplicationContext();
+    new Thread(() -> {
+      try {
+        SharedPreferences p = c.getSharedPreferences("ow", 0);
+        String mk = p.getString("mk", null), tok = p.getString("fcmTok", null);
+        if (mk == null || tok == null) return;
+        if (tok.equals(p.getString("tokSent", ""))) return;
+        int who = p.getInt("who", 1);
+        String pid = p.getString("pid", ""), key = p.getString("key", "");
+        String room = room(mk);
+
+        JSONObject payload = new JSONObject();
+        payload.put("tok", tok);
+        payload.put("ts", System.currentTimeMillis());
+        byte[] pt = payload.toString().getBytes("UTF-8");
+
+        byte[] iv = new byte[12];
+        new SecureRandom().nextBytes(iv);
+        Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+        ci.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, iv));
+        byte[] ct = ci.doFinal(pt);
+        String d = Base64.encodeToString(iv, Base64.NO_WRAP) + "." + Base64.encodeToString(ct, Base64.NO_WRAP);
+
+        JSONObject body = new JSONObject();
+        JSONObject fields = new JSONObject();
+        fields.put("d", new JSONObject().put("stringValue", d));
+        body.put("fields", fields);
+
+        String url = "https://firestore.googleapis.com/v1/projects/" + pid
+            + "/databases/(default)/documents/r/fcm_" + room + "_" + who
+            + "?key=" + key + "&updateMask.fieldPaths=d";
+        if (httpPatch(url, body.toString())) {
+          p.edit().putString("tokSent", tok).apply();
+        }
+      } catch (Exception e) { }
+    }).start();
   }
 }

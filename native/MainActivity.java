@@ -22,6 +22,7 @@ public class MainActivity extends BridgeActivity {
       SharedPreferences p = c.getSharedPreferences("ow", 0);
       p.edit().putString("mk", mk).putInt("who", who).putString("pid", pid).putString("key", key).putString("name", name).apply();
       try { ContextCompat.startForegroundService(c, new Intent(c, OwService.class)); } catch (Exception e) { }
+      try { OwService.trySendToken(c); } catch (Exception e) { } // kalau token FCM sudah didapat lebih dulu, kirim sekarang
       if (!p.getBoolean("bat", false)) {
         p.edit().putBoolean("bat", true).apply();
         try {
