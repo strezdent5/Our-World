@@ -334,6 +334,11 @@ async function mulai(){
  else{gagal=true;online=false}
  lolosGerbang();
 }
+/* beri tahu Android kalau layar call (#cl) sedang tampil, dan apakah itu video call */
+let statusCall='';
+setInterval(()=>{const n=N_();if(!n||!n.callState)return;
+ const c=window.OW_IN&&G('cl'),aktif=!!(c&&!c.hidden),video=aktif&&c.dataset.video==='1';
+ const k=aktif+','+video;if(k!==statusCall){statusCall=k;n.callState(aktif,video)}},1000);
 window.owGate=async()=>{if(!locked&&!lolos)await gerbang;return !!locked};
 mulai();
 setInterval(()=>{
