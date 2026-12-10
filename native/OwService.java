@@ -53,6 +53,50 @@ public class OwService {
     } finally { c.disconnect(); }
   }
 
+  static final String DB = "https://cufanda-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  // Baca satu dokumen terenkripsi dari Realtime Database (null kalau belum ada).
+  private static String rtdbGet(String id) throws Exception {
+    String body = http(DB + "/r/" + id + ".json");
+    if (body == null) return null;
+    body = body.trim();
+    if (body.length() == 0 || body.equals("null")) return null;
+    Object o = new org.json.JSONTokener(body).nextValue();
+    return o instanceof String ? (String) o : null;
+  }
+
+  // Tulis satu dokumen terenkripsi ke Realtime Database.
+  private static boolean rtdbPut(String id, String d) {
+    HttpURLConnection c = null;
+    try {
+      c = (HttpURLConnection) new URL(DB + "/r/" + id + ".json").openConnection();
+      c.setConnectTimeout(8000);
+      c.setReadTimeout(8000);
+      c.setDoOutput(true);
+      c.setRequestMethod("PUT");
+      c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+      byte[] b = JSONObject.quote(d).getBytes("UTF-8");
+      c.setFixedLengthStreamingMode(b.length);
+      OutputStream os = c.getOutputStream();
+      os.write(b);
+      os.close();
+      int code = c.getResponseCode();
+      return code >= 200 && code < 300;
+    } catch (Exception e) {
+      return false;
+    } finally {
+      if (c != null) c.disconnect();
+    }
+  }
+
+  private static String encLive(SecretKeySpec k, JSONObject live) throws Exception {
+    byte[] iv = new byte[12];
+    new SecureRandom().nextBytes(iv);
+    Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+    ci.init(Cipher.ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));
+    return Base64.encodeToString(iv, Base64.NO_WRAP) + "." + Base64.encodeToString(ci.doFinal(live.toString().getBytes("UTF-8")), Base64.NO_WRAP);
+  }
+
   // PATCH lewat POST + X-HTTP-Method-Override, karena HttpURLConnection bawaan Android tidak mengizinkan method PATCH langsung.
   private static boolean httpPatch(String u, String jsonBody) {
     HttpURLConnection c = null;
@@ -92,15 +136,11 @@ public class OwService {
     int who = p.getInt("who", 1);
     String pid = p.getString("pid", ""), key = p.getString("key", ""), name = p.getString("name", "Pasangan");
     String room = room(mk);
-    String url = "https://firestore.googleapis.com/v1/projects/" + pid + "/databases/(default)/documents/r/c_" + room + "_" + (3 - who) + "?key=" + key;
-    String meta = http(url + "&mask.fieldPaths=zz");
-    if (meta == null) return;
-    String ut = new JSONObject(meta).optString("updateTime", "");
-    if (ut.length() > 0 && ut.equals(p.getString("ut", ""))) return;
-    String body = http(url);
-    if (body == null) return;
-    if (ut.length() > 0) p.edit().putString("ut", ut).apply();
-    String d = new JSONObject(body).getJSONObject("fields").getJSONObject("d").getString("stringValue");
+    String d = rtdbGet("c_" + room + "_" + (3 - who));
+    if (d == null) return;
+    String ut = Integer.toString(d.hashCode());
+    if (ut.equals(p.getString("ut", ""))) return;
+    p.edit().putString("ut", ut).apply();
     String[] ab = d.split("\\.");
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
@@ -172,14 +212,13 @@ public class OwService {
     try { ackDelivered(p, mk, isi.optLong("t", 0)); } catch (Exception e) { } // centang dua abu di HP pengirim
   }
 
-  // Catat "pesan sudah sampai" di dokumen status milik HP ini (dibaca HP pengirim lewat pengecekan yang sudah ada).
+  // Catat "pesan sudah sampai" di dokumen status milik HP ini (dibaca HP pengirim secara realtime).
   private static void ackDelivered(SharedPreferences p, String mk, long t) throws Exception {
     if (t <= 0) return;
-    String url = "https://firestore.googleapis.com/v1/projects/" + p.getString("pid", "")
-        + "/databases/(default)/documents/r/live_" + room(mk) + "_" + p.getInt("who", 1) + "?key=" + p.getString("key", "");
-    String body = http(url);
-    if (body == null) return;
-    String[] ab = new JSONObject(body).getJSONObject("fields").getJSONObject("d").getString("stringValue").split("\\.");
+    String id = "live_" + room(mk) + "_" + p.getInt("who", 1);
+    String dd = rtdbGet(id);
+    if (dd == null) return;
+    String[] ab = dd.split("\\.");
     SecretKeySpec k = new SecretKeySpec(b64(mk), "AES");
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, k, new GCMParameterSpec(128, b64(ab[0])));
@@ -187,36 +226,21 @@ public class OwService {
     if (live.optLong("cd", 0) >= t) return;
     live.put("cd", t);
     live.put("on", false);
-    byte[] iv = new byte[12];
-    new SecureRandom().nextBytes(iv);
-    ci = Cipher.getInstance("AES/GCM/NoPadding");
-    ci.init(Cipher.ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));
-    String d = Base64.encodeToString(iv, Base64.NO_WRAP) + "."
-        + Base64.encodeToString(ci.doFinal(live.toString().getBytes("UTF-8")), Base64.NO_WRAP);
-    JSONObject out = new JSONObject().put("fields", new JSONObject().put("d", new JSONObject().put("stringValue", d)));
-    httpPatch(url + "&updateMask.fieldPaths=d", out.toString());
+    rtdbPut(id, encLive(k, live));
   }
 
-  private static void ackRing(SharedPreferences p, String mk, String id) throws Exception {
-    String url = "https://firestore.googleapis.com/v1/projects/" + p.getString("pid", "")
-        + "/databases/(default)/documents/r/live_" + room(mk) + "_" + p.getInt("who", 1) + "?key=" + p.getString("key", "");
-    String body = http(url);
-    if (body == null) return;
-    String[] ab = new JSONObject(body).getJSONObject("fields").getJSONObject("d").getString("stringValue").split("\\.");
+  private static void ackRing(SharedPreferences p, String mk, String callId) throws Exception {
+    String id = "live_" + room(mk) + "_" + p.getInt("who", 1);
+    String dd = rtdbGet(id);
+    if (dd == null) return;
+    String[] ab = dd.split("\\.");
     SecretKeySpec k = new SecretKeySpec(b64(mk), "AES");
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, k, new GCMParameterSpec(128, b64(ab[0])));
     JSONObject live = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
-    live.put("call", new JSONObject().put("id", id).put("s", "seen").put("t", System.currentTimeMillis()));
+    live.put("call", new JSONObject().put("id", callId).put("s", "seen").put("t", System.currentTimeMillis()));
     live.put("on", false);
-    byte[] iv = new byte[12];
-    new SecureRandom().nextBytes(iv);
-    ci = Cipher.getInstance("AES/GCM/NoPadding");
-    ci.init(Cipher.ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));
-    String d = Base64.encodeToString(iv, Base64.NO_WRAP) + "."
-        + Base64.encodeToString(ci.doFinal(live.toString().getBytes("UTF-8")), Base64.NO_WRAP);
-    JSONObject out = new JSONObject().put("fields", new JSONObject().put("d", new JSONObject().put("stringValue", d)));
-    httpPatch(url + "&updateMask.fieldPaths=d", out.toString());
+    rtdbPut(id, encLive(k, live));
   }
 
   static void notifyMsg(Context c, String title, String text) {
@@ -236,7 +260,7 @@ public class OwService {
     ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(2, nn);
   }
 
-  // ---------- Push notifikasi (FCM): simpan & kirim token perangkat ke Firestore ----------
+  // ---------- Push notifikasi (FCM): simpan & kirim token perangkat ke Realtime Database ----------
 
   /** Dipanggil dari OwFcmService saat token baru didapat (biasanya sekali, langsung setelah instal). */
   static void onToken(Context c, String token) {
@@ -244,7 +268,7 @@ public class OwService {
     trySendToken(c);
   }
 
-  /** Coba kirim token yang sudah tersimpan ke Firestore (kalau mk/who sudah ada & token belum pernah terkirim). */
+  /** Coba kirim token yang sudah tersimpan ke database (kalau mk/who sudah ada & token belum pernah terkirim). */
   static void trySendToken(Context ctx) {
     final Context c = ctx.getApplicationContext();
     new Thread(() -> {
@@ -252,7 +276,7 @@ public class OwService {
         SharedPreferences p = c.getSharedPreferences("ow", 0);
         String mk = p.getString("mk", null), tok = p.getString("fcmTok", null);
         if (mk == null || tok == null) return;
-        if (tok.equals(p.getString("tokSent", ""))) return;
+        if (tok.equals(p.getString("tokSentDb", ""))) return;
         int who = p.getInt("who", 1);
         String pid = p.getString("pid", ""), key = p.getString("key", "");
         String room = room(mk);
@@ -269,16 +293,8 @@ public class OwService {
         byte[] ct = ci.doFinal(pt);
         String d = Base64.encodeToString(iv, Base64.NO_WRAP) + "." + Base64.encodeToString(ct, Base64.NO_WRAP);
 
-        JSONObject body = new JSONObject();
-        JSONObject fields = new JSONObject();
-        fields.put("d", new JSONObject().put("stringValue", d));
-        body.put("fields", fields);
-
-        String url = "https://firestore.googleapis.com/v1/projects/" + pid
-            + "/databases/(default)/documents/r/fcm_" + room + "_" + who
-            + "?key=" + key + "&updateMask.fieldPaths=d";
-        if (httpPatch(url, body.toString())) {
-          p.edit().putString("tokSent", tok).apply();
+        if (rtdbPut("fcm_" + room + "_" + who, d)) {
+          p.edit().putString("tokSentDb", tok).apply();
         }
       } catch (Exception e) { }
     }).start();

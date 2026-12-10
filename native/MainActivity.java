@@ -38,7 +38,7 @@ public class MainActivity extends BridgeActivity {
       SharedPreferences p = c.getSharedPreferences("ow", 0);
       p.edit().putString("mk", mk).putInt("who", who).putString("pid", pid).putString("key", key).putString("name", name).apply();
       try { // ambil token FCM dan daftarkan ulang setiap aplikasi dibuka
-        p.edit().remove("tokSent").apply();
+        p.edit().remove("tokSentDb").apply();
         OwService.trySendToken(c);
         com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
             .addOnSuccessListener(t -> OwService.onToken(c.getApplicationContext(), t));
