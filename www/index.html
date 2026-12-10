@@ -74,7 +74,7 @@ button:focus-visible{outline:3px solid #a9c3ec;outline-offset:2px}
  </button>
  <div id="m" role="status"></div>
  <div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-9-5.300-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.700-9 12-9 12z"/></svg>cuma buat kita berdua</div>
- <div style="text-align:center;margin-top:10px;font-size:10.5px;color:#b9c6df">v__OW_VERSION__</div>
+ <div style="text-align:center;margin-top:10px;font-size:10.5px;color:#b9c6df">v__OW_VERSION__<span id="ow-chk"></span></div>
 </section>
 </main>
 <script>(()=>{
@@ -231,18 +231,36 @@ function showUpdateOverlay(apkUrl,remoteVer){
  };
  setBtn('Update Sekarang',false,startDl);
 }
+function setChk(t,c){try{const e=document.getElementById('ow-chk');if(e){e.textContent=t;if(c)e.style.color=c}}catch(e){}}
+/* Ambil versi terbaru: API GitHub dulu; kalau gagal (kena batas 403 / 404 / sinyal), pakai file VERSION di repo sebagai cadangan */
+async function getLatest(){
+ let why='';
+ try{
+  const r=await fetch('https://api.github.com/repos/'+OW_REPO+'/releases/latest',{cache:'no-store'});
+  if(r.ok){
+   const rel=await r.json();
+   const v=(rel.tag_name||'').replace(/^v/i,'').trim();
+   const a=(rel.assets||[]).find(x=>x.name&&x.name.endsWith('.apk'));
+   if(v&&a)return{v:v,url:a.browser_download_url};
+   why='tanpa apk';
+  }else why='api '+r.status;
+ }catch(e){why='api offline'}
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/'+OW_REPO+'/HEAD/VERSION?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('raw '+r.status);
+  const v=(await r.text()).trim();
+  if(!/^[0-9]+\.[0-9]+\.[0-9]+$/.test(v))throw new Error('format');
+  return{v:v,url:'https://github.com/'+OW_REPO+'/releases/download/v'+v+'/our-little-world-v'+v+'.apk'};
+ }catch(e){throw new Error(why+' / '+(e&&e.message||'gagal'))}
+}
 async function checkUpdate(){
  try{
   if(!OW_REPO || OW_REPO.indexOf('GANTI_DENGAN')===0) return;
-  const r = await fetch('https://api.github.com/repos/'+OW_REPO+'/releases/latest');
-  if(!r.ok) return;
-  const rel = await r.json();
-  const remote = (rel.tag_name||'').replace(/^v/i,'').trim();
-  if(!remote || cmpVer(remote, OW_VERSION)<=0) return;
-  const asset=(rel.assets||[]).find(a=>a.name && a.name.endsWith('.apk'));
-  if(!asset) return;
-  showUpdateOverlay(asset.browser_download_url,remote);
- }catch(e){}
+  const L=await getLatest();
+  if(cmpVer(L.v, OW_VERSION)<=0){setChk(' · terbaru ✓');return}
+  setChk(' · ada update v'+L.v,'#5e87c9');
+  showUpdateOverlay(L.url,L.v);
+ }catch(e){setChk(' · cek update gagal ('+((e&&e.message)||'?')+')','#b9536b')}
 }
 checkUpdate();
 })();</script>
