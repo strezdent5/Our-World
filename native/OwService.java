@@ -144,7 +144,8 @@ public class OwService {
     String[] ab = d.split("\\.");
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
-    JSONArray l = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8")).getJSONArray("l");
+    JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    JSONArray l = isi.getJSONArray("l");
     // Gabungkan dengan pesan yang notifikasinya masih tampil
     String lama = "";
     if (Build.VERSION.SDK_INT >= 23) {
@@ -159,6 +160,32 @@ public class OwService {
     for (int i = Math.max(0, baris.length - 6); i < baris.length; i++) text.append(text.length() > 0 ? "\n" : "").append(baris[i]);
     p.edit().putString("lines", text.toString()).apply();
     notifyMsg(c, p.getString("name", "Pasangan"), text.toString());
+    try { ackDelivered(p, mk, isi.optLong("t", 0)); } catch (Exception e) { } // centang dua abu di HP pengirim
+  }
+
+  // Catat "pesan sudah sampai" di dokumen status milik HP ini (dibaca HP pengirim lewat pengecekan yang sudah ada).
+  private static void ackDelivered(SharedPreferences p, String mk, long t) throws Exception {
+    if (t <= 0) return;
+    String url = "https://firestore.googleapis.com/v1/projects/" + p.getString("pid", "")
+        + "/databases/(default)/documents/r/live_" + room(mk) + "_" + p.getInt("who", 1) + "?key=" + p.getString("key", "");
+    String body = http(url);
+    if (body == null) return;
+    String[] ab = new JSONObject(body).getJSONObject("fields").getJSONObject("d").getString("stringValue").split("\\.");
+    SecretKeySpec k = new SecretKeySpec(b64(mk), "AES");
+    Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+    ci.init(Cipher.DECRYPT_MODE, k, new GCMParameterSpec(128, b64(ab[0])));
+    JSONObject live = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    if (live.optLong("cd", 0) >= t) return;
+    live.put("cd", t);
+    live.put("on", false);
+    byte[] iv = new byte[12];
+    new SecureRandom().nextBytes(iv);
+    ci = Cipher.getInstance("AES/GCM/NoPadding");
+    ci.init(Cipher.ENCRYPT_MODE, k, new GCMParameterSpec(128, iv));
+    String d = Base64.encodeToString(iv, Base64.NO_WRAP) + "."
+        + Base64.encodeToString(ci.doFinal(live.toString().getBytes("UTF-8")), Base64.NO_WRAP);
+    JSONObject out = new JSONObject().put("fields", new JSONObject().put("d", new JSONObject().put("stringValue", d)));
+    httpPatch(url + "&updateMask.fieldPaths=d", out.toString());
   }
 
   static void notifyMsg(Context c, String title, String text) {
