@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "34483399600",
+    "project_id": "cufanda",
+    "storage_bucket": "cufanda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:34483399600:android:087ac6afbd6922c3a60475",
+        "android_client_info": {
+          "package_name": "com.kita.ourworld"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9-GuzfoOGHvXaAV-oHR8r4vZ-pr_TR5Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
