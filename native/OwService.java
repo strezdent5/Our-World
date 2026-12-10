@@ -64,7 +64,7 @@ public class OwService extends Service {
   private void loop() {
     while (run) {
       try { poll(); } catch (Exception e) { }
-      try { Thread.sleep(12000); } catch (Exception e) { }
+      try { Thread.sleep(fg ? 12000 : 6000); } catch (Exception e) { }
     }
   }
 
@@ -74,6 +74,8 @@ public class OwService extends Service {
     HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
     c.setConnectTimeout(8000);
     c.setReadTimeout(8000);
+    c.setUseCaches(false);
+    c.setRequestProperty("Cache-Control", "no-cache");
     try {
       if (c.getResponseCode() != 200) return null;
       StringBuilder sb = new StringBuilder();
