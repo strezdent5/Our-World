@@ -4,14 +4,10 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.ServiceInfo;
 import android.os.Build;
-import android.os.IBinder;
-import android.os.PowerManager;
 import android.util.Base64;
 import androidx.core.app.NotificationCompat;
 import java.io.BufferedReader;
@@ -27,49 +23,13 @@ import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class OwService extends Service {
+// Bukan layanan lagi: cuma berisi fungsi cek pesan & token yang dipakai saat push masuk.
+public class OwService {
   static volatile boolean fg = false;
-  private volatile boolean run = false;
-  private PowerManager.WakeLock wl;
-
-  @Override public IBinder onBind(Intent i) { return null; }
-
-  @Override public int onStartCommand(Intent i, int f, int id) {
-    ensureChannels(this);
-    Notification n = new NotificationCompat.Builder(this, "ow_live").setSmallIcon(android.R.drawable.stat_notify_chat)
-        .setContentTitle("Our World").setContentText("Menunggu pesan baru").setOngoing(true)
-        .setPriority(NotificationCompat.PRIORITY_MIN).build();
-    if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
-    else startForeground(1, n);
-    if (!run) {
-      run = true;
-      try {
-        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-        wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ow:poll");
-        wl.acquire();
-      } catch (Exception e) { }
-      new Thread(this::loop).start();
-    }
-    return START_STICKY;
-  }
-
-  @Override public void onDestroy() {
-    run = false;
-    try { if (wl != null && wl.isHeld()) wl.release(); } catch (Exception e) { }
-    super.onDestroy();
-  }
-
-  private void loop() {
-    while (run) {
-      try { pollOnce(this); } catch (Exception e) { }
-      try { Thread.sleep(fg ? 12000 : 6000); } catch (Exception e) { }
-    }
-  }
-
   static void ensureChannels(Context c) {
     if (Build.VERSION.SDK_INT < 26) return;
     NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-    nm.createNotificationChannel(new NotificationChannel("ow_live", "Layanan Our World", NotificationManager.IMPORTANCE_MIN));
+    nm.deleteNotificationChannel("ow_live"); // sisa layanan lama
     nm.createNotificationChannel(new NotificationChannel("ow_chat", "Pesan chat", NotificationManager.IMPORTANCE_HIGH));
   }
 
@@ -124,12 +84,7 @@ public class OwService extends Service {
     return hx.substring(0, 32);
   }
 
-  static void pollOnce(Context c) throws Exception { pollOnce(c, false); }
-
-  // viaPush: true kalau dipanggil dari OwFcmService (sinyal push), false kalau dari loop polling biasa.
-  // TANDA SEMENTARA UNTUK TES: dipakai cuma untuk tahu notifikasi ini datang dari push atau dari polling lama.
-  // Minta dihapus/dimatikan kalau sudah yakin push-nya stabil.
-  static void pollOnce(Context c, boolean viaPush) throws Exception {
+    static void pollOnce(Context c) throws Exception {
     SharedPreferences p = c.getSharedPreferences("ow", 0);
     String mk = p.getString("mk", null);
     if (mk == null) return;
@@ -163,7 +118,7 @@ public class OwService extends Service {
     if (last < 0 || fg) { p.edit().putLong("last", max).apply(); return; }
     if (cnt > 0) {
       p.edit().putLong("last", max).apply();
-      notifyMsg(c, (viaPush ? "⚡ " : "") + name, cnt > 1 ? cnt + " pesan baru: " + prev : prev);
+      notifyMsg(c, name, cnt > 1 ? cnt + " pesan baru: " + prev : prev);
     }
   }
 

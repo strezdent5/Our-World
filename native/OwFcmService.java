@@ -12,8 +12,8 @@ public class OwFcmService extends FirebaseMessagingService {
   }
 
   @Override public void onMessageReceived(@NonNull RemoteMessage msg) {
-    // Pesan push cuma sinyal; ambil & cek pesan sebenarnya sendiri (sama seperti layanan latar belakang),
+    // Pesan push cuma sinyal; ambil & cek pesan sebenarnya sendiri ,
     // lalu tampilkan notifikasi kalau memang ada pesan baru.
-    try { OwService.pollOnce(getApplicationContext(), true); } catch (Exception e) { }
+    try { OwService.pollOnce(getApplicationContext()); } catch (Exception e) { }
   }
 }
