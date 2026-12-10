@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
-// Menerima push notifikasi (sinyal "ada pesan baru" saja, tanpa isi pesan) dan token FCM perangkat ini.
+// Menerima push notifikasi (isi pesan terenkripsi) dan token FCM perangkat ini.
 public class OwFcmService extends FirebaseMessagingService {
 
   @Override public void onNewToken(@NonNull String token) {
@@ -12,8 +12,11 @@ public class OwFcmService extends FirebaseMessagingService {
   }
 
   @Override public void onMessageReceived(@NonNull RemoteMessage msg) {
-    // Pesan push cuma sinyal; ambil & cek pesan sebenarnya sendiri ,
-    // lalu tampilkan notifikasi kalau memang ada pesan baru.
-    try { OwService.pollOnce(getApplicationContext()); } catch (Exception e) { }
+    // Isi chat ada di data "d" (terenkripsi). Kalau tidak ada (aplikasi pengirim versi lama), cek database.
+    try {
+      String d = msg.getData().get("d");
+      if (d != null) OwService.showPush(getApplicationContext(), d);
+      else OwService.pollOnce(getApplicationContext());
+    } catch (Exception e) { }
   }
 }

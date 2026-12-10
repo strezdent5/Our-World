@@ -136,6 +136,31 @@ public class OwService {
     }
   }
 
+  // Tampilkan isi chat yang dititipkan (terenkripsi) di push, tanpa membaca database sama sekali.
+  static void showPush(Context c, String d) throws Exception {
+    SharedPreferences p = c.getSharedPreferences("ow", 0);
+    String mk = p.getString("mk", null);
+    if (mk == null || fg) return;
+    String[] ab = d.split("\\.");
+    Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+    ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
+    JSONArray l = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8")).getJSONArray("l");
+    // Gabungkan dengan pesan yang notifikasinya masih tampil
+    String lama = "";
+    if (Build.VERSION.SDK_INT >= 23) {
+      NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+      for (android.service.notification.StatusBarNotification sb : nm.getActiveNotifications())
+        if (sb.getId() == 2) lama = p.getString("lines", "");
+    }
+    StringBuilder sbText = new StringBuilder(lama);
+    for (int i = 0; i < l.length(); i++) sbText.append(sbText.length() > 0 ? "\n" : "").append(l.getString(i));
+    String[] baris = sbText.toString().split("\n");
+    StringBuilder text = new StringBuilder();
+    for (int i = Math.max(0, baris.length - 6); i < baris.length; i++) text.append(text.length() > 0 ? "\n" : "").append(baris[i]);
+    p.edit().putString("lines", text.toString()).apply();
+    notifyMsg(c, p.getString("name", "Pasangan"), text.toString());
+  }
+
   static void notifyMsg(Context c, String title, String text) {
     ensureChannels(c);
     Intent li = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
