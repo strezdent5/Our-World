@@ -31,6 +31,20 @@ jobs:
           bash native/patch-manifest.sh
           cp native/*.java android/app/src/main/java/com/kita/ourworld/
           grep -n "uses-\|service\|provider" android/app/src/main/AndroidManifest.xml
+      - name: Pasang Firebase Cloud Messaging (notifikasi push)
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i "s#classpath 'com.android.tools.build:gradle:[^']*'#&\n        classpath 'com.google.gms:google-services:4.4.2'#" android/build.gradle
+          sed -i "s#^apply plugin: 'com.android.application'#&\napply plugin: 'com.google.gms.google-services'#" android/app/build.gradle
+          cat >> android/app/build.gradle <<'GRADLEEOF'
+
+          dependencies {
+              implementation platform('com.google.firebase:firebase-bom:33.7.0')
+              implementation 'com.google.firebase:firebase-messaging'
+          }
+          GRADLEEOF
+          grep -n "google-services" android/build.gradle android/app/build.gradle
+          test -f android/app/google-services.json || { echo "GAGAL: google-services.json tidak ditemukan di root repo"; exit 1; }
       - name: Naikkan versi otomatis sesuai pilihan (patch/minor/major)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
