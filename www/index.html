@@ -93,6 +93,7 @@ async function ambil(){let buf;
  try{const r=await fetch('data.bin');if(!r.ok)throw 0;buf=new Uint8Array(await r.arrayBuffer())}catch(e){buf=await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('GET','data.bin');x.responseType='arraybuffer';x.onload=()=>x.response&&x.response.byteLength>200?ok(new Uint8Array(x.response)):no();x.onerror=no;x.send()})}
  return buf}
 async function masuk(mk,who,buf){
+ if(await window.owGate()){window.OW_CALL=false;return}
  const bk=await crypto.subtle.importKey('raw',mk,AES,false,['decrypt']);
  const pt=await crypto.subtle.decrypt({...AES,iv:buf.slice(152,164)},bk,buf.slice(164));
  const d=JSON.parse(new TextDecoder().decode(pt));let h=d.html.split('__WHO__').join(who).split('__MK__').join(btoa(String.fromCharCode(...new Uint8Array(mk))));
@@ -102,6 +103,7 @@ async function masuk(mk,who,buf){
 const bio=(fn,arg)=>new Promise(ok=>{window.owBio=(s,v)=>ok(s?v||true:null);arg===undefined?N[fn]():N[fn](arg)});
 function bioUI(){if(!bioBisa)return;const ada=N.bioEnabled();$('bioOpt').style.display=ada?'none':'flex';$('bioBtn').style.display=ada?'flex':'none';$('bioOff').style.display=ada?'block':'none'}
 async function bioMasuk(){
+ if(await window.owGate())return;
  $('bioBtn').disabled=true;const v=await bio('bioLoad');
  if(!v){bioUI();$('bioBtn').disabled=false;say('pakai password dulu yaa');return}
  const [k,who]=v.split(':'),mk=Uint8Array.from(atob(k),c=>c.charCodeAt(0));
@@ -110,6 +112,7 @@ async function bioMasuk(){
 }
 function bioMati(){N.bioForget();bioUI();say('sidik jari dimatikan')}
 async function buka(){
+ if(await window.owGate())return;
  const pw=$('pw').value.trim().toLowerCase();if(!pw)return;
  if(!window.crypto||!crypto.subtle){say('Buka lewat link https:// yaa','#b9536b');return}
  $('b').disabled=true;say('membuka...');let buf;
@@ -124,11 +127,11 @@ async function buka(){
 }
 window.buka=buka;window.bioMasuk=bioMasuk;window.bioMati=bioMati;
 /* panggilan masuk: langsung ke layar panggilan tanpa password */
-async function callBoot(){const v=N&&N.callBoot&&N.callBoot();if(!v||!$('pw')||window.OW_CALL)return false;
+async function callBoot(){const v=N&&N.callBoot&&N.callBoot();if(!v||!$('pw')||window.OW_CALL||await window.owGate())return false;
  const [k,who]=v.split(':');window.OW_CALL=true;say('panggilan masuk...');
  try{await masuk(Uint8Array.from(atob(k),c=>c.charCodeAt(0)),+who,await ambil());return true}catch(e){window.OW_CALL=false;return false}}
 window.owCallBoot=callBoot;
-bioUI();callBoot().then(ok=>{if(!ok&&bioBisa&&N.bioEnabled())setTimeout(bioMasuk,400)});
+bioUI();addEventListener('DOMContentLoaded',()=>callBoot().then(ok=>{if(!ok&&bioBisa&&N.bioEnabled())setTimeout(bioMasuk,400)}));
 })();
 </script>
 <script>(()=>{
@@ -145,7 +148,7 @@ function showUpdateOverlay(apkUrl,remoteVer){
  if(!document.getElementById('ow-upd-css')){
   const css=document.createElement('style');css.id='ow-upd-css';
   css.textContent=`
-#ow-upd{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-family:Jakarta,system-ui,sans-serif;color:var(--ink,#243556);background:radial-gradient(120% 70% at 50% 0%,#f4f8ff 0%,#e6effc 55%,#d9e6fa 100%);animation:owfade .35s ease both}
+#ow-upd{position:fixed;inset:0;z-index:200000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-family:Jakarta,system-ui,sans-serif;color:var(--ink,#243556);background:radial-gradient(120% 70% at 50% 0%,#f4f8ff 0%,#e6effc 55%,#d9e6fa 100%);animation:owfade .35s ease both}
 #ow-upd .ow-wrap{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column}
 #ow-upd .ow-hero{flex:1;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:calc(env(safe-area-inset-top) + 20px) 24px 20px}
 #ow-upd .ow-hero svg{width:min(250px,68vw,34dvh);height:auto;overflow:visible}
@@ -254,7 +257,7 @@ function showUpdateOverlay(apkUrl,remoteVer){
    setBtn('Pasang Sekarang',false,()=>N.installUpdate());
   }else if(s==='error'){
    say(m||'Terjadi kesalahan.','bad');
-   if(a==2)setBtn('Tutup',false,()=>ov.remove());else setBtn('Coba Unduh Lagi',false,startDl);
+   setBtn('Coba Unduh Lagi',false,startDl);
   }
  };
  setBtn('Update Sekarang',false,startDl);
@@ -281,15 +284,23 @@ async function getLatest(){
   return{v:v,url:'https://github.com/'+OW_REPO+'/releases/download/v'+v+'/our-little-world-v'+v+'.apk'};
  }catch(e){throw new Error(why+' / '+(e&&e.message||'gagal'))}
 }
+/* UPDATE WAJIB: versi baru disimpan, jadi tetap terkunci walau aplikasi ditutup atau sedang offline */
+let locked=null,last=0;
+function lock(L){locked=L;
+ if(!document.getElementById('pw')){ /* sedang di dalam aplikasi: kembali ke halaman kunci (tunggu panggilan selesai) */
+  const call=document.getElementById('cl');if(!call||call.hidden)location.reload();return}
+ if(!document.getElementById('ow-upd'))showUpdateOverlay(L.url,L.v)}
 async function checkUpdate(){
+ last=Date.now();
  try{
-  if(!OW_REPO || OW_REPO.indexOf('GANTI_DENGAN')===0) return;
   const L=await getLatest();
-  if(cmpVer(L.v, OW_VERSION)<=0){setChk(' · terbaru ✓');return}
-  setChk(' · ada update v'+L.v,'#5e87c9');
-  showUpdateOverlay(L.url,L.v);
+  if(cmpVer(L.v,OW_VERSION)<=0){localStorage.removeItem('owMust');setChk(' · terbaru ✓');return}
+  localStorage.setItem('owMust',JSON.stringify(L));lock(L);
  }catch(e){setChk(' · cek update gagal ('+((e&&e.message)||'?')+')','#b9536b')}
 }
-checkUpdate();
+try{const m=JSON.parse(localStorage.getItem('owMust'));if(m&&cmpVer(m.v,OW_VERSION)>0)lock(m)}catch(e){}
+const first=checkUpdate();
+window.owGate=async()=>{if(!locked)await Promise.race([first,new Promise(r=>setTimeout(r,4000))]);return !!locked};
+setInterval(()=>{if(locked)lock(locked);else if(!document.hidden&&Date.now()-last>=300000)checkUpdate()},15000);
 })();</script>
 </body></html>
