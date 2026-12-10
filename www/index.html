@@ -58,6 +58,10 @@ button:focus-visible{outline:3px solid #a9c3ec;outline-offset:2px}
 </svg>
 <div class="brand">Our World</div>
 </header>
+<div id="ow-gate" style="position:fixed;inset:0;z-index:199999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;font:500 15px Jakarta,system-ui,sans-serif;color:#243556;background:#eaf1fc">
+ <b style="font-size:20px">Our World</b>
+ <div id="ow-gate-t" role="status" style="line-height:1.5;color:#72819f">mengecek update dulu yaa...</div>
+</div>
 <section class="c" id="c">
  <h1>ini rahasia cill</h1>
  <p class="s">masukin passwordnya dulu yaa</p>
@@ -98,6 +102,9 @@ async function masuk(mk,who,buf){
  const pt=await crypto.subtle.decrypt({...AES,iv:buf.slice(152,164)},bk,buf.slice(164));
  const d=JSON.parse(new TextDecoder().decode(pt));let h=d.html.split('__WHO__').join(who).split('__MK__').join(btoa(String.fromCharCode(...new Uint8Array(mk))));
  for(const n in d.files){const f=d.files[n],a=Uint8Array.from(atob(f.b),c=>c.charCodeAt(0));h=h.split(n).join(URL.createObjectURL(new Blob([a],{type:f.m})))}
+ try{N&&N.mintaIzin&&N.mintaIzin()}catch(e){}
+ if(await window.owGate())return; /* update bisa ketahuan selagi membuka */
+ window.OW_IN=true;
  document.open();document.write(h);document.close();
 }
 const bio=(fn,arg)=>new Promise(ok=>{window.owBio=(s,v)=>ok(s?v||true:null);arg===undefined?N[fn]():N[fn](arg)});
@@ -127,7 +134,8 @@ async function buka(){
 }
 window.buka=buka;window.bioMasuk=bioMasuk;window.bioMati=bioMati;
 /* panggilan masuk: langsung ke layar panggilan tanpa password */
-async function callBoot(){const v=N&&N.callBoot&&N.callBoot();if(!v||!$('pw')||window.OW_CALL||await window.owGate())return false;
+async function callBoot(){const v=N&&N.callBoot&&N.callBoot();if(!v||!$('pw')||window.OW_CALL)return false;
+ if(await window.owGate()){try{N.callEnd()}catch(e){}return false}
  const [k,who]=v.split(':');window.OW_CALL=true;say('panggilan masuk...');
  try{await masuk(Uint8Array.from(atob(k),c=>c.charCodeAt(0)),+who,await ambil());return true}catch(e){window.OW_CALL=false;return false}}
 window.owCallBoot=callBoot;
@@ -264,43 +272,79 @@ function showUpdateOverlay(apkUrl,remoteVer){
 }
 function setChk(t,c){try{const e=document.getElementById('ow-chk');if(e){e.textContent=t;if(c)e.style.color=c}}catch(e){}}
 /* Ambil versi terbaru: API GitHub dulu; kalau gagal (kena batas 403 / 404 / sinyal), pakai file VERSION di repo sebagai cadangan */
-async function getLatest(){
- let why='';
- try{
-  const r=await fetch('https://api.github.com/repos/'+OW_REPO+'/releases/latest',{cache:'no-store'});
-  if(r.ok){
-   const rel=await r.json();
-   const v=(rel.tag_name||'').replace(/^v/i,'').trim();
-   const a=(rel.assets||[]).find(x=>x.name&&x.name.endsWith('.apk'));
-   if(v&&a)return{v:v,url:a.browser_download_url};
-   why='tanpa apk';
-  }else why='api '+r.status;
- }catch(e){why='api offline'}
- try{
-  const r=await fetch('https://raw.githubusercontent.com/'+OW_REPO+'/HEAD/VERSION?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error('raw '+r.status);
-  const v=(await r.text()).trim();
-  if(!/^[0-9]+\.[0-9]+\.[0-9]+$/.test(v))throw new Error('format');
-  return{v:v,url:'https://github.com/'+OW_REPO+'/releases/download/v'+v+'/our-little-world-v'+v+'.apk'};
- }catch(e){throw new Error(why+' / '+(e&&e.message||'gagal'))}
+async function ambilNet(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ try{const r=await fetch(u,{cache:'no-store',signal:c.signal}),s=await r.text();return{ok:r.ok,status:r.status,json:async()=>JSON.parse(s),text:async()=>s}}finally{clearTimeout(t)}}
+async function dariApi(){
+ const r=await ambilNet('https://api.github.com/repos/'+OW_REPO+'/releases/latest');
+ if(!r.ok)throw new Error('api '+r.status);
+ const rel=await r.json(),v=(rel.tag_name||'').replace(/^v/i,'').trim(),a=(rel.assets||[]).find(x=>x.name&&x.name.endsWith('.apk'));
+ if(!v||!a)throw new Error('tanpa apk');
+ return{v:v,url:a.browser_download_url};
 }
-/* UPDATE WAJIB: versi baru disimpan, jadi tetap terkunci walau aplikasi ditutup atau sedang offline */
-let locked=null,last=0;
+async function dariFile(){
+ const r=await ambilNet('https://raw.githubusercontent.com/'+OW_REPO+'/HEAD/VERSION?t='+Date.now());
+ if(!r.ok)throw new Error('raw '+r.status);
+ const v=(await r.text()).trim();
+ if(!/^[0-9]+\.[0-9]+\.[0-9]+$/.test(v))throw new Error('format');
+ return{v:v,url:'https://github.com/'+OW_REPO+'/releases/download/v'+v+'/our-little-world-v'+v+'.apk'};
+}
+/* penuh = tanya API juga (dibatasi 60x/jam oleh GitHub); selain itu cukup file VERSION */
+async function getLatest(penuh){
+ const h=await Promise.allSettled(penuh?[dariApi(),dariFile()]:[dariFile()]);
+ const ada=h.filter(x=>x.status==='fulfilled').map(x=>x.value);
+ if(!ada.length)throw h[0].reason;
+ return ada.sort((a,b)=>cmpVer(b.v,a.v))[0];
+}
+/* UPDATE WAJIB: dicek hanya kalau ada internet. Tanpa internet aplikasi tetap bisa dipakai.
+   Begitu versi baru ketahuan (kapan pun), semua aktivitas dihentikan dan aplikasi terkunci.
+   Catatan: sesudah login halaman diganti (document.write) dan semua event listener hilang, jadi pakai setInterval. */
+let locked=null,lolos=false,sibuk=false,gagal=false,cekTerakhir=0,apiTerakhir=0,online=true,tampil=true,buka_gerbang;
+const gerbang=new Promise(r=>buka_gerbang=r);
+const G=i=>document.getElementById(i);
+const adaNet=()=>navigator.onLine!==false;
+function tutupGerbang(){const g=G('ow-gate');if(g)g.remove()}
+function lolosGerbang(){
+ if(locked)return;
+ if(document.hidden){setTimeout(lolosGerbang,300);return} /* sidik jari hanya muncul saat aplikasi terlihat */
+ lolos=true;tutupGerbang();buka_gerbang()}
 function lock(L){locked=L;
- if(!document.getElementById('pw')){ /* sedang di dalam aplikasi: kembali ke halaman kunci (tunggu panggilan selesai) */
-  const call=document.getElementById('cl');if(!call||call.hidden)location.reload();return}
- if(!document.getElementById('ow-upd'))showUpdateOverlay(L.url,L.v)}
-async function checkUpdate(){
- last=Date.now();
+ try{N_().callEnd()}catch(e){} /* matikan dering dan panggilan */
+ if(window.OW_IN){location.reload();return} /* memuat ulang = chat, musik, video, panggilan berhenti semua */
+ if(!G('ow-upd')){showUpdateOverlay(L.url,L.v);tutupGerbang();const m=document.querySelector('main');if(m)m.inert=true;if(document.activeElement)document.activeElement.blur()}
+ buka_gerbang()}
+function N_(){return window.OWNative}
+function simpan(L){try{localStorage.setItem('owMust',JSON.stringify(L))}catch(e){}}
+function tersimpan(){try{const m=JSON.parse(localStorage.getItem('owMust'));return m&&cmpVer(m.v,OW_VERSION)>0?m:null}catch(e){return null}}
+async function checkUpdate(penuh){
+ if(sibuk||locked)return;
+ sibuk=true;cekTerakhir=Date.now();if(penuh)apiTerakhir=cekTerakhir;
  try{
-  const L=await getLatest();
-  if(cmpVer(L.v,OW_VERSION)<=0){localStorage.removeItem('owMust');setChk(' · terbaru ✓');return}
-  localStorage.setItem('owMust',JSON.stringify(L));lock(L);
- }catch(e){setChk(' · cek update gagal ('+((e&&e.message)||'?')+')','#b9536b')}
+  const L=await getLatest(penuh);gagal=false;
+  if(cmpVer(L.v,OW_VERSION)>0){simpan(L);lock(L)}
+  else setChk(' · terbaru ✓');
+ }catch(e){gagal=true;setChk(' · belum bisa cek update')}
+ finally{sibuk=false}
 }
-try{const m=JSON.parse(localStorage.getItem('owMust'));if(m&&cmpVer(m.v,OW_VERSION)>0)lock(m)}catch(e){}
-const first=checkUpdate();
-window.owGate=async()=>{if(!locked)await Promise.race([first,new Promise(r=>setTimeout(r,4000))]);return !!locked};
-setInterval(()=>{if(locked)lock(locked);else if(!document.hidden&&Date.now()-last>=300000)checkUpdate()},15000);
+async function mulai(){
+ let m=tersimpan();
+ if(m){ /* sudah tahu ada versi baru: tetap terkunci, online maupun offline */
+  if(adaNet())try{const L=await getLatest(true);if(cmpVer(L.v,m.v)>0){m=L;simpan(L)}}catch(e){}
+  lock(m);return}
+ if(adaNet())await checkUpdate(true);
+ else{gagal=true;online=false}
+ lolosGerbang();
+}
+window.owGate=async()=>{if(!locked&&!lolos)await gerbang;return !!locked};
+mulai();
+setInterval(()=>{
+ if(locked){if(window.OW_IN)location.reload();return}
+ if(!lolos)return;
+ if(!adaNet()){online=false;return}
+ const t=Date.now(),baruNyambung=!online,baruDibuka=!tampil&&!document.hidden;
+ online=true;tampil=!document.hidden;
+ if(baruNyambung||baruDibuka)checkUpdate(t-apiTerakhir>=60000);
+ else if(t-apiTerakhir>=300000)checkUpdate(true);
+ else if(t-cekTerakhir>=(gagal?10000:30000))checkUpdate(false);
+},2000);
 })();</script>
 </body></html>
