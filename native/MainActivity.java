@@ -25,6 +25,13 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) { }
     }
 
+    // Login sidik jari (dipakai halaman login)
+    @JavascriptInterface public boolean bioAvailable() { return Bio.available(c); }
+    @JavascriptInterface public boolean bioEnabled() { return Bio.enabled(c); }
+    @JavascriptInterface public void bioSave(String secret) { Bio.run(c, secret); }
+    @JavascriptInterface public void bioLoad() { Bio.run(c, null); }
+    @JavascriptInterface public void bioForget() { Bio.forget(c); }
+
     // Dipanggil dari JS saat tombol "Update Sekarang" ditekan. Unduhan bisa dilanjutkan & dicoba ulang otomatis.
     @JavascriptInterface public void updateApk(String url) { Updater.download(c, url); }
 

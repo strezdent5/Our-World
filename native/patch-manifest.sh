@@ -18,3 +18,6 @@ for k in RECORD_AUDIO CAMERA POST_NOTIFICATIONS WAKE_LOCK REQUEST_INSTALL_PACKAG
 done
 grep -q OwFcmService $f || { echo "GAGAL PASANG LAYANAN PUSH (FCM)"; exit 1; }
 grep -q "androidx.core.content.FileProvider" $f || { echo "GAGAL PASANG FILEPROVIDER"; exit 1; }
+
+# Pustaka sidik jari
+printf '\ndependencies {\n    implementation "androidx.biometric:biometric:1.1.0"\n}\n' >> android/app/build.gradle
