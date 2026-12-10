@@ -123,7 +123,12 @@ async function buka(){
  await masuk(mk,who,buf);
 }
 window.buka=buka;window.bioMasuk=bioMasuk;window.bioMati=bioMati;
-bioUI();if(bioBisa&&N.bioEnabled())setTimeout(bioMasuk,400);
+/* panggilan masuk: langsung ke layar panggilan tanpa password */
+async function callBoot(){const v=N&&N.callBoot&&N.callBoot();if(!v||!$('pw')||window.OW_CALL)return false;
+ const [k,who]=v.split(':');window.OW_CALL=true;say('panggilan masuk...');
+ try{await masuk(Uint8Array.from(atob(k),c=>c.charCodeAt(0)),+who,await ambil());return true}catch(e){window.OW_CALL=false;return false}}
+window.owCallBoot=callBoot;
+bioUI();callBoot().then(ok=>{if(!ok&&bioBisa&&N.bioEnabled())setTimeout(bioMasuk,400)});
 })();
 </script>
 <script>(()=>{
