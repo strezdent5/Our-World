@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.util.Base64;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.Person;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -145,6 +146,12 @@ public class OwService {
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    if (isi.has("c")) { // panggilan: c = waktu mulai, 0 = dibatalkan
+      long mulai = isi.optLong("c", 0);
+      if (mulai > 0 && Math.abs(System.currentTimeMillis() - mulai) < 60000) OwCall.incoming(c, p.getString("name", "Pasangan"), isi.optBoolean("v"));
+      else { OwCall.cancel(c); OwCall.forget(c); }
+      return;
+    }
     JSONArray l = isi.getJSONArray("l");
     // Gabungkan dengan pesan yang notifikasinya masih tampil
     String lama = "";
@@ -154,7 +161,7 @@ public class OwService {
         if (sb.getId() == 2) lama = p.getString("lines", "");
     }
     StringBuilder sbText = new StringBuilder(lama);
-    for (int i = 0; i < l.length(); i++) sbText.append(sbText.length() > 0 ? "\n" : "").append(l.getString(i));
+    for (int i = 0; i < l.length(); i++) sbText.append(sbText.length() > 0 ? "\n" : "").append(l.getString(i).replace('\n', ' '));
     String[] baris = sbText.toString().split("\n");
     StringBuilder text = new StringBuilder();
     for (int i = Math.max(0, baris.length - 6); i < baris.length; i++) text.append(text.length() > 0 ? "\n" : "").append(baris[i]);
@@ -192,8 +199,14 @@ public class OwService {
     ensureChannels(c);
     Intent li = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
     PendingIntent pi = PendingIntent.getActivity(c, 0, li, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    // Gaya chat: tiap pesan satu baris, yang baru muncul di bawah
+    Person dia = new Person.Builder().setName(title).build();
+    NotificationCompat.MessagingStyle gaya = new NotificationCompat.MessagingStyle(new Person.Builder().setName("Kamu").build());
+    String[] baris = text.split("\n");
+    long kini = System.currentTimeMillis();
+    for (int i = 0; i < baris.length; i++) gaya.addMessage(baris[i], kini - (baris.length - 1 - i), dia);
     Notification nn = new NotificationCompat.Builder(c, "ow_chat").setSmallIcon(android.R.drawable.stat_notify_chat)
-        .setContentTitle(title).setContentText(text).setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+        .setContentTitle(title).setContentText(baris[baris.length - 1]).setStyle(gaya)
         .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH)
         .setDefaults(NotificationCompat.DEFAULT_ALL).build();
     ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(2, nn);

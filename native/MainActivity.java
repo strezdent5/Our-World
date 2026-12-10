@@ -25,6 +25,20 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) { }
     }
 
+    @JavascriptInterface public void callSound(int mode) { OwCall.sound(c, mode); }
+    @JavascriptInterface public void speaker(boolean on) { OwCall.speaker(c, on); }
+    @JavascriptInterface public void callEnd() { OwCall.sound(c, 0); OwCall.audioEnd(c); OwCall.cancel(c); OwCall.forget(c); }
+    @JavascriptInterface public String callBoot() { return OwCall.boot(c); }
+    // Selesai panggilan dari layar kunci: jangan tampil lagi di atas kunci, lalu sembunyikan
+    @JavascriptInterface public void callClose() {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> {
+        if (android.os.Build.VERSION.SDK_INT >= 27) { a.setShowWhenLocked(false); a.setTurnScreenOn(false); }
+        a.getIntent().removeExtra("ow_call");
+        a.moveTaskToBack(true);
+      });
+    }
+
     // Login sidik jari (dipakai halaman login)
     @JavascriptInterface public boolean bioAvailable() { return Bio.available(c); }
     @JavascriptInterface public boolean bioEnabled() { return Bio.enabled(c); }
@@ -44,6 +58,10 @@ public class MainActivity extends BridgeActivity {
 
   @Override public void onCreate(Bundle b) {
     super.onCreate(b);
+    wake(getIntent());
+    if (android.os.Build.VERSION.SDK_INT >= 34 && !getSystemService(NotificationManager.class).canUseFullScreenIntent()) {
+      try { startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", android.net.Uri.parse("package:" + getPackageName()))); } catch (Exception e) { }
+    }
     // Mikrofon dan kamera TIDAK diminta di sini: Android memintanya sendiri saat VN / kamera dipakai.
     if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
     getBridge().getWebView().addJavascriptInterface(new Js(this), "OWNative");
@@ -67,6 +85,7 @@ public class MainActivity extends BridgeActivity {
     OwService.fg = true;
     Updater.cur = this;
     ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(2);
+    OwCall.cancel(this);
     Updater.resync();
     Intent in = getIntent();
     if (in != null && in.getBooleanExtra("ow_install", false)) { // diketuk dari notifikasi "Update siap"
@@ -80,6 +99,17 @@ public class MainActivity extends BridgeActivity {
   @Override protected void onNewIntent(Intent intent) {
     super.onNewIntent(intent);
     setIntent(intent);
+    wake(intent);
+    if (intent.getBooleanExtra("ow_call", false)) getBridge().getWebView().evaluateJavascript("window.owCallBoot&&owCallBoot()", null);
+  }
+
+  // Tampil di atas layar kunci hanya kalau dibuka dari panggilan masuk
+  private void wake(Intent in) {
+    if (android.os.Build.VERSION.SDK_INT >= 27) {
+      boolean call = in != null && in.getBooleanExtra("ow_call", false);
+      setShowWhenLocked(call);
+      setTurnScreenOn(call);
+    }
   }
 
   @Override public void onPause() {

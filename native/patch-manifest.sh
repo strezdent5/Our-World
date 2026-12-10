@@ -1,7 +1,7 @@
 set -e
 f=android/app/src/main/AndroidManifest.xml
 P=""
-for k in RECORD_AUDIO MODIFY_AUDIO_SETTINGS CAMERA POST_NOTIFICATIONS WAKE_LOCK REQUEST_INSTALL_PACKAGES; do
+for k in RECORD_AUDIO MODIFY_AUDIO_SETTINGS CAMERA POST_NOTIFICATIONS WAKE_LOCK REQUEST_INSTALL_PACKAGES VIBRATE USE_FULL_SCREEN_INTENT; do
   P="$P    <uses-permission android:name=\"android.permission.$k\" />\n"
 done
 P="$P    <uses-feature android:name=\"android.hardware.camera\" android:required=\"false\" />\n    <uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />\n"
