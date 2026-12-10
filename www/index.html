@@ -268,7 +268,7 @@ function showUpdateOverlay(apkUrl,remoteVer){
 }
 function setChk(t,c){try{const e=document.getElementById('ow-chk');if(e){e.textContent=t;if(c)e.style.color=c}}catch(e){}}
 /* Ambil versi terbaru: API GitHub dulu; kalau gagal (kena batas 403 / 404 / sinyal), pakai file VERSION di repo sebagai cadangan */
-async function ambilNet(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+async function ambilNet(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
  try{const r=await fetch(u,{cache:'no-store',signal:c.signal}),s=await r.text();return{ok:r.ok,status:r.status,json:async()=>JSON.parse(s),text:async()=>s}}finally{clearTimeout(t)}}
 async function dariApi(){
  const r=await ambilNet('https://api.github.com/repos/'+OW_REPO+'/releases/latest');
@@ -286,10 +286,8 @@ async function dariFile(){
 }
 /* penuh = tanya API juga (dibatasi 60x/jam oleh GitHub); selain itu cukup file VERSION */
 async function getLatest(penuh){
- const h=await Promise.allSettled(penuh?[dariApi(),dariFile()]:[dariFile()]);
- const ada=h.filter(x=>x.status==='fulfilled').map(x=>x.value);
- if(!ada.length)throw h[0].reason;
- return ada.sort((a,b)=>cmpVer(b.v,a.v))[0];
+ return await new Promise((ok,no)=>{const ps=penuh?[dariApi(),dariFile()]:[dariFile()];let sisa=ps.length,err;
+  ps.forEach(p=>p.then(ok,e=>{err=err||e;if(--sisa===0)no(err)}))}); /* yang tercepat menang */
 }
 /* UPDATE WAJIB: dicek hanya kalau ada internet. Tanpa internet aplikasi tetap bisa dipakai.
    Begitu versi baru ketahuan (kapan pun), semua aktivitas dihentikan dan aplikasi terkunci.
@@ -327,7 +325,7 @@ async function mulai(){
   if(adaNet())try{const L=await getLatest(true),t=G('ow-btn-t');
    if(cmpVer(L.v,m.v)>0&&t&&t.textContent==='Update Sekarang'){simpan(L);locked=L;G('ow-upd').remove();showUpdateOverlay(L.url,L.v)}}catch(e){}
   return}
- if(adaNet())await checkUpdate(true);
+ if(adaNet())await Promise.race([checkUpdate(true),new Promise(r=>setTimeout(r,2500))]); /* tidak menahan login lebih dari 2,5 dtk; cek lanjut di belakang */
  else{gagal=true;online=false}
  lolosGerbang();
 }
