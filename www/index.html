@@ -58,10 +58,6 @@ button:focus-visible{outline:3px solid #a9c3ec;outline-offset:2px}
 </svg>
 <div class="brand">Our World</div>
 </header>
-<div id="ow-gate" style="position:fixed;inset:0;z-index:199999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;font:500 15px Jakarta,system-ui,sans-serif;color:#243556;background:#eaf1fc">
- <b style="font-size:20px">Our World</b>
- <div id="ow-gate-t" role="status" style="line-height:1.5;color:#72819f">mengecek update dulu yaa...</div>
-</div>
 <section class="c" id="c">
  <h1>ini rahasia cill</h1>
  <p class="s">masukin passwordnya dulu yaa</p>
@@ -302,15 +298,14 @@ let locked=null,lolos=false,sibuk=false,gagal=false,cekTerakhir=0,apiTerakhir=0,
 const gerbang=new Promise(r=>buka_gerbang=r);
 const G=i=>document.getElementById(i);
 const adaNet=()=>navigator.onLine!==false;
-function tutupGerbang(){const g=G('ow-gate');if(g)g.remove()}
 function lolosGerbang(){
  if(locked)return;
  if(document.hidden){setTimeout(lolosGerbang,300);return} /* sidik jari hanya muncul saat aplikasi terlihat */
- lolos=true;tutupGerbang();buka_gerbang()}
+ lolos=true;buka_gerbang()}
 function lock(L){locked=L;
  try{N_().callEnd()}catch(e){} /* matikan dering dan panggilan */
  if(window.OW_IN){location.reload();return} /* memuat ulang = chat, musik, video, panggilan berhenti semua */
- if(!G('ow-upd')){showUpdateOverlay(L.url,L.v);tutupGerbang();const m=document.querySelector('main');if(m)m.inert=true;if(document.activeElement)document.activeElement.blur()}
+ if(!G('ow-upd')){showUpdateOverlay(L.url,L.v);const m=document.querySelector('main');if(m)m.inert=true;if(document.activeElement)document.activeElement.blur()}
  buka_gerbang()}
 function N_(){return window.OWNative}
 function simpan(L){try{localStorage.setItem('owMust',JSON.stringify(L))}catch(e){}}
@@ -328,8 +323,10 @@ async function checkUpdate(penuh){
 async function mulai(){
  let m=tersimpan();
  if(m){ /* sudah tahu ada versi baru: tetap terkunci, online maupun offline */
-  if(adaNet())try{const L=await getLatest(true);if(cmpVer(L.v,m.v)>0){m=L;simpan(L)}}catch(e){}
-  lock(m);return}
+  lock(m); /* langsung, tanpa menunggu internet */
+  if(adaNet())try{const L=await getLatest(true),t=G('ow-btn-t');
+   if(cmpVer(L.v,m.v)>0&&t&&t.textContent==='Update Sekarang'){simpan(L);locked=L;G('ow-upd').remove();showUpdateOverlay(L.url,L.v)}}catch(e){}
+  return}
  if(adaNet())await checkUpdate(true);
  else{gagal=true;online=false}
  lolosGerbang();
