@@ -10,6 +10,26 @@ import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+  // Selama call: layar tetap menyala. Call suara lewat earpiece: sensor telinga mematikan layar (seperti WhatsApp).
+  private boolean callAktif, callVideo;
+  private android.os.PowerManager.WakeLock sensorTelinga;
+
+  private void aturLayar() {
+    if (callAktif) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    try {
+      if (sensorTelinga == null) {
+        android.os.PowerManager pm = (android.os.PowerManager) getSystemService(Context.POWER_SERVICE);
+        if (!pm.isWakeLockLevelSupported(android.os.PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) return;
+        sensorTelinga = pm.newWakeLock(android.os.PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "ourworld:call");
+        sensorTelinga.setReferenceCounted(false);
+      }
+      boolean pakai = callAktif && !callVideo && !OwCall.speakerOn;
+      if (pakai && !sensorTelinga.isHeld()) sensorTelinga.acquire(3 * 60 * 60 * 1000L);
+      else if (!pakai && sensorTelinga.isHeld()) sensorTelinga.release();
+    } catch (Exception e) { }
+  }
+
   public static class Js {
     private final Context c;
     Js(Context c) { this.c = c; }
@@ -26,8 +46,16 @@ public class MainActivity extends BridgeActivity {
     }
 
     @JavascriptInterface public void callSound(int mode) { OwCall.sound(c, mode); }
-    @JavascriptInterface public void speaker(boolean on) { OwCall.speaker(c, on); }
-    @JavascriptInterface public void callEnd() { OwCall.sound(c, 0); OwCall.audioEnd(c); OwCall.cancel(c); OwCall.forget(c); }
+    @JavascriptInterface public void speaker(boolean on) { OwCall.speaker(c, on); layar(null, false); }
+    @JavascriptInterface public void callState(boolean aktif, boolean video) { layar(aktif, video); }
+    private void layar(final Boolean aktif, final boolean video) {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> {
+        if (aktif != null) { a.callAktif = aktif; a.callVideo = video; }
+        a.aturLayar();
+      });
+    }
+    @JavascriptInterface public void callEnd() { OwCall.sound(c, 0); OwCall.audioEnd(c); OwCall.cancel(c); OwCall.forget(c); layar(false, false); }
     @JavascriptInterface public String callBoot() { return OwCall.boot(c); }
     // Selesai panggilan dari layar kunci: jangan tampil lagi di atas kunci, lalu sembunyikan
     @JavascriptInterface public void callClose() {
@@ -84,6 +112,8 @@ public class MainActivity extends BridgeActivity {
 
   @Override public void onDestroy() {
     Updater.wv = null;
+    callAktif = false;
+    aturLayar();
     super.onDestroy();
   }
 

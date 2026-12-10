@@ -10,6 +10,7 @@ import android.os.*;
 public class OwCall {
   private static Ringtone ring;
   private static ToneGenerator tone;
+  static volatile boolean speakerOn;
 
   static void incoming(Context c, String name, boolean video) {
     NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -65,6 +66,7 @@ public class OwCall {
   }
 
   static void speaker(Context c, boolean on) {
+    speakerOn = on;
     AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
     am.setMode(AudioManager.MODE_IN_COMMUNICATION);
     if (Build.VERSION.SDK_INT >= 31) {
@@ -75,6 +77,7 @@ public class OwCall {
   }
 
   static void audioEnd(Context c) {
+    speakerOn = false;
     AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
     if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice(); else am.setSpeakerphoneOn(false);
     am.setMode(AudioManager.MODE_NORMAL);
