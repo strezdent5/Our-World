@@ -39,6 +39,18 @@ public class MainActivity extends BridgeActivity {
       });
     }
 
+    // Izin Android diminta SESUDAH cek update dan login, tidak saat aplikasi baru dibuka.
+    @JavascriptInterface public void mintaIzin() {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> {
+        // Mikrofon dan kamera TIDAK diminta di sini: Android memintanya sendiri saat VN / kamera dipakai.
+        if (android.os.Build.VERSION.SDK_INT >= 33) a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
+        if (android.os.Build.VERSION.SDK_INT >= 34 && !a.getSystemService(NotificationManager.class).canUseFullScreenIntent()) {
+          try { a.startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", android.net.Uri.parse("package:" + a.getPackageName()))); } catch (Exception e) { }
+        }
+      });
+    }
+
     // Login sidik jari (dipakai halaman login)
     @JavascriptInterface public boolean bioAvailable() { return Bio.available(c); }
     @JavascriptInterface public boolean bioEnabled() { return Bio.enabled(c); }
@@ -59,11 +71,6 @@ public class MainActivity extends BridgeActivity {
   @Override public void onCreate(Bundle b) {
     super.onCreate(b);
     wake(getIntent());
-    if (android.os.Build.VERSION.SDK_INT >= 34 && !getSystemService(NotificationManager.class).canUseFullScreenIntent()) {
-      try { startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", android.net.Uri.parse("package:" + getPackageName()))); } catch (Exception e) { }
-    }
-    // Mikrofon dan kamera TIDAK diminta di sini: Android memintanya sendiri saat VN / kamera dipakai.
-    if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
     getBridge().getWebView().addJavascriptInterface(new Js(this), "OWNative");
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override public void handleOnBackPressed() {
