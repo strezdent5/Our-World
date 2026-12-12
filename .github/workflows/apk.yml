@@ -1,9 +1,31 @@
-name: Build APK
+name: Build APK / Update isi
+# Jalan sendiri tiap ada perubahan yang di-push, atau manual lewat tombol Run workflow.
+# Workflow MENDETEKSI sendiri jenis update-nya:
+#   kecil = hanya www/data.bin yang berubah -> tidak build APK; HP mengunduh isi barunya sendiri (tanpa layar pasang)
+#   besar = ada perubahan di kerangka aplikasi (native/, index.html, izin, dll) -> build APK + Release seperti biasa
 on:
+  push:
+    branches: [main, master]
+    paths:
+      - "www/**"
+      - "native/**"
+      - "package.json"
+      - "capacitor.config.json"
+      - "google-services.json"
+      - "debug.keystore"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Jenis update (auto = workflow yang menentukan)"
+        required: true
+        default: auto
+        type: choice
+        options:
+          - auto
+          - kecil
+          - besar
       bump:
-        description: "Jenis update"
+        description: "Naik versi (dipakai kalau update BESAR)"
         required: true
         default: patch
         type: choice
@@ -13,11 +35,94 @@ on:
           - major
 permissions:
   contents: write
+concurrency:
+  group: ow-release
+  cancel-in-progress: false
 jobs:
-  build:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      kind: ${{ steps.jenis.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: "${{ github.ref_name }}" }
+      - name: Tentukan jenis update (kecil / besar / tidak ada)
+        id: jenis
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          [ -z "$MODE" ] && MODE=auto
+          BASE=$(python3 -c "import json;print(json.load(open('OTA.json')).get('base',''))" 2>/dev/null || true)
+          DATA_CHANGED=0; BIG_CHANGED=0
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only "$BASE" HEAD)
+          else
+            echo "Belum ada catatan build sebelumnya (OTA.json) -> dianggap BESAR (build APK pertama)."
+            CHANGED=""; BIG_CHANGED=1
+          fi
+          echo "=== berkas yang berubah sejak build terakhir ==="; echo "$CHANGED"
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              www/data.bin) DATA_CHANGED=1 ;;
+              OTA.json|VERSION|BACA-DULU.txt|*.md|.github/*|src/*|dec.py) ;;   # tidak mempengaruhi aplikasi
+              *) BIG_CHANGED=1; echo "-> perubahan kerangka: $f" ;;
+            esac
+          done <<< "$CHANGED"
+          case "$MODE" in
+            kecil) KIND=kecil ;;
+            besar) KIND=besar ;;
+            *) if [ "$BIG_CHANGED" = 1 ]; then KIND=besar; elif [ "$DATA_CHANGED" = 1 ]; then KIND=kecil; else KIND=tidak; fi ;;
+          esac
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          echo "### Jenis update: **$KIND** (mode: $MODE)" >> "$GITHUB_STEP_SUMMARY"
+          echo "=== HASIL: $KIND ==="
+
+  kecil:
+    needs: detect
+    if: needs.detect.outputs.kind == 'kecil'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: "${{ github.ref_name }}" }
+      - name: Terbitkan update isi (tanpa APK, HP mengunduh sendiri)
+        run: |
+          test -f www/data.bin || { echo "GAGAL: www/data.bin tidak ada"; exit 1; }
+          SHA=$(git rev-parse HEAD)
+          APK=$(cat VERSION 2>/dev/null | tr -d '[:space:]')
+          echo "$APK" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || APK=$(python3 -c "import json;print(json.load(open('OTA.json')).get('apk','1.0.0'))" 2>/dev/null || echo 1.0.0)
+          python3 - "$SHA" "$APK" <<'PYEOF'
+          import json, hashlib, os, sys
+          sha, apk = sys.argv[1], sys.argv[2]
+          try: prev = json.load(open('OTA.json'))
+          except Exception: prev = {}
+          raw = open('www/data.bin', 'rb').read()
+          h = hashlib.sha256(raw).hexdigest()
+          if prev.get('hash') == h:
+              print('Isi data.bin sama dengan yang sudah terbit, tidak ada yang diterbitkan.'); sys.exit(0)
+          data = int(prev.get('data', 0)) + 1
+          out = {"data": data, "sha": sha, "hash": h, "size": len(raw), "apk": apk,
+                 "min_apk": prev.get('min_apk') or apk, "base": sha}
+          json.dump(out, open('OTA.json', 'w'), indent=1)
+          print('Terbit: isi #%d' % data)
+          PYEOF
+          cat OTA.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add OTA.json
+          git commit -m "Update isi (tanpa APK)" || { echo "tidak ada perubahan"; exit 0; }
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "### Update isi terbit. HP yang sedang terbuka akan mengunduhnya dalam hitungan detik." >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: detect
+    if: needs.detect.outputs.kind == 'besar'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: "${{ github.ref_name }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
@@ -84,6 +189,10 @@ jobs:
           echo "=== variables.gradle ==="
           cat android/variables.gradle
           sed -i "s/__OW_VERSION__/$VER/g" www/index.html
+          DATA=$(python3 -c "import json;print(int(json.load(open('OTA.json')).get('data',0))+1)" 2>/dev/null || echo 1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"
+          sed -i "s/__OW_DATA__/$DATA/g" www/index.html
+          grep -n "OW_DATA" www/index.html | head -3
           grep -n "versionCode\|versionName" android/app/build.gradle
           grep -n OW_VERSION www/index.html
       - name: Paksa build memakai kunci tanda tangan di repository
@@ -123,10 +232,22 @@ jobs:
             --notes "Build otomatis dari GitHub Actions" \
             --latest \
           || gh release upload "v$VER" "our-little-world-v$VER.apk" --clobber
-      - name: Simpan nomor versi baru ke repo (buat build berikutnya)
+      - name: Simpan nomor versi + catatan build ke repo (buat build berikutnya)
         run: |
+          SHA=$(git rev-parse HEAD)
+          python3 - "$SHA" "$VER" "$DATA" <<'PYEOF'
+          import json, hashlib, sys
+          sha, ver, data = sys.argv[1], sys.argv[2], int(sys.argv[3])
+          raw = open('www/data.bin', 'rb').read()
+          out = {"data": data, "sha": sha, "hash": hashlib.sha256(raw).hexdigest(), "size": len(raw),
+                 "apk": ver, "min_apk": ver, "base": sha}
+          json.dump(out, open('OTA.json', 'w'), indent=1)
+          PYEOF
+          cat OTA.json
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add VERSION
+          git add VERSION OTA.json
           git commit -m "Bump version to $VER" || echo "tidak ada perubahan untuk di-commit"
-          git push
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
