@@ -77,9 +77,19 @@ button:focus-visible{outline:3px solid #a9c3ec;outline-offset:2px}
  <button type="button" id="bioOff" onclick="bioMati()" style="display:none;margin:8px auto 0;border:0;background:none;color:#8794ae;font:500 12px Jakarta,system-ui,sans-serif;text-decoration:underline">matikan sidik jari</button>
  <div id="m" role="status"></div>
  <div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-9-5.300-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.700-9 12-9 12z"/></svg>cuma buat kita berdua</div>
- <div style="text-align:center;margin-top:10px;font-size:10.5px;color:#b9c6df">v__OW_VERSION__<span id="ow-chk"></span></div>
+ <div style="text-align:center;margin-top:10px;font-size:10.5px;color:#b9c6df">v__OW_VERSION__<span id="ow-dat"></span><span id="ow-chk"></span></div>
 </section>
 </main>
+<script>
+/* ===== UPDATE ISI (OTA): penyimpanan data.bin hasil unduhan, dipakai menggantikan data.bin bawaan APK ===== */
+window.OW_DATA=parseInt('__OW_DATA__',10)||0; /* nomor isi yang ikut terbungkus di APK; diisi otomatis saat build */
+window.OWOTA=(()=>{
+ const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('ow-ota',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ const tx=async(m,fn)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};
+ return{get:()=>tx('readonly',s=>s.get('cur')).catch(()=>null),put:r=>tx('readwrite',s=>s.put(r,'cur')),del:()=>tx('readwrite',s=>s.delete('cur')).catch(()=>{})};
+})();
+OWOTA.get().then(o=>{try{const e=document.getElementById('ow-dat'),n=Math.max(OW_DATA,o&&o.v||0);if(e&&n)e.textContent=' · isi #'+n}catch(e){}});
+</script>
 <script>(()=>{
 const $=i=>document.getElementById(i);let salah=0;
 /* tombol kembali HP */
@@ -90,6 +100,10 @@ const enc=new TextEncoder(),AES={name:'AES-GCM'};
 const derive=async(pw,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
 const N=window.OWNative,bioBisa=!!(N&&N.bioAvailable&&N.bioAvailable());
 async function ambil(){let buf;
+ try{const o=await window.OWOTA.get();
+  if(o&&o.buf&&o.buf.byteLength>200&&o.v>window.OW_DATA){const u=new Uint8Array(o.buf);u.ota=true;return u}
+  if(o&&o.v<=window.OW_DATA)window.OWOTA.del() /* APK baru sudah membawa isi yang lebih baru */
+ }catch(e){}
  try{const r=await fetch('data.bin');if(!r.ok)throw 0;buf=new Uint8Array(await r.arrayBuffer())}catch(e){buf=await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('GET','data.bin');x.responseType='arraybuffer';x.onload=()=>x.response&&x.response.byteLength>200?ok(new Uint8Array(x.response)):no();x.onerror=no;x.send()})}
  return buf}
 async function masuk(mk,who,buf){
@@ -121,7 +135,9 @@ async function buka(){
  $('b').disabled=true;say('membuka...');let buf;
  try{buf=await ambil()}catch(e){say('data.bin tidak ketemu / belum ada sinyal','#b9536b');$('b').disabled=false;return}
  let mk,who;
- for(let i=0;i<2&&!mk;i++){const o=i*76;try{mk=await crypto.subtle.decrypt({...AES,iv:buf.slice(o+16,o+28)},await derive(pw,buf.slice(o,o+16)),buf.slice(o+28,o+76));who=i+1}catch(e){}}
+ const coba=async b=>{for(let i=0;i<2&&!mk;i++){const o=i*76;try{mk=await crypto.subtle.decrypt({...AES,iv:b.slice(o+16,o+28)},await derive(pw,b.slice(o,o+16)),b.slice(o+28,o+76));who=i+1}catch(e){}}};
+ await coba(buf);
+ if(!mk&&buf.ota){await window.OWOTA.del();try{buf=await ambil();await coba(buf)}catch(e){}} /* jaring pengaman: isi hasil unduhan rusak -> kembali ke bawaan APK */
  if(!mk){salah++;$('c').classList.add('e');setTimeout(()=>$('c').classList.remove('e'),350);
   say(['salah ihh','salah lagi cill TT','ihh kok salah muluu TT'][salah-1]||'ulang sampe betull yaa U^U','#b9536b');$('b').disabled=false;return}
  say('✨ betull! ✨','#4d74b5');
@@ -329,6 +345,48 @@ async function mulai(){
  else{gagal=true;online=false}
  lolosGerbang();
 }
+
+/* ===== UPDATE ISI (OTA): tanpa layar pasang, tanpa install ulang =====
+   OTA.json (di repo) berisi nomor isi terbaru. Kalau lebih baru dari yang dipakai, data.bin diunduh,
+   dicek sidik jarinya (SHA-256), disimpan, lalu halaman dimuat ulang. Isi yang butuh APK baru (min_apk) dilewati;
+   itu ditangani jalur update APK di atas. */
+let otaSibuk=false,otaTerakhir=0,otaGagal=false,otaSiap=null;
+async function ambilOta(){
+ const r=await ambilNet('https://raw.githubusercontent.com/'+OW_REPO+'/HEAD/OTA.json?t='+Date.now());
+ if(!r.ok)throw new Error('ota '+r.status);
+ return await r.json();
+}
+async function unduhIsi(o){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),180000);
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/'+OW_REPO+'/'+o.sha+'/www/data.bin',{cache:'no-store',signal:c.signal});
+  if(!r.ok)throw new Error('isi '+r.status);
+  const buf=await r.arrayBuffer();
+  if(o.size&&buf.byteLength!==o.size)throw new Error('ukuran beda');
+  if(o.hash){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).map(b=>b.toString(16).padStart(2,'0')).join('');if(h!==o.hash)throw new Error('sidik jari beda')}
+  await window.OWOTA.put({v:o.data,buf:buf});
+ }finally{clearTimeout(t)}
+}
+async function cekOta(){
+ if(otaSibuk||locked)return;
+ otaSibuk=true;otaTerakhir=Date.now();
+ try{
+  const o=await ambilOta();
+  if(!o||!(o.data>0)||!o.sha){otaGagal=false;return}
+  const ada=await window.OWOTA.get(),pakai=Math.max(window.OW_DATA||0,ada&&ada.v||0);
+  if(!(o.data>pakai)){otaGagal=false;return}      /* sudah terbaru */
+  if(cmpVer(o.min_apk,OW_VERSION)>0){otaGagal=false;return} /* butuh APK baru: jalur APK yang mengurus */
+  setChk(' · mengunduh update…');
+  await unduhIsi(o);otaGagal=false;
+  setChk(' · update siap ✓');
+  otaSiap=o;
+ }catch(e){otaGagal=true}
+ finally{otaSibuk=false}
+}
+function callAktif(){const c=G('cl');return !!(window.OW_IN&&c&&!c.hidden)}
+function toastOta(t){try{const d=document.createElement('div');d.textContent=t;
+ d.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:300000;background:#3d7fcc;color:#fff;padding:10px 18px;border-radius:999px;font:600 13px Jakarta,system-ui,sans-serif;box-shadow:0 6px 20px rgba(61,127,204,.35)';
+ (document.body||document.documentElement).appendChild(d)}catch(e){}}
 /* beri tahu Android kalau layar call (#cl) sedang tampil, dan apakah itu video call */
 let statusCall='';
 setInterval(()=>{const n=N_();if(!n||!n.callState)return;
@@ -345,6 +403,10 @@ setInterval(()=>{
  if(baruNyambung||baruDibuka)checkUpdate(t-apiTerakhir>=60000);
  else if(t-apiTerakhir>=300000)checkUpdate(true);
  else if(t-cekTerakhir>=(gagal?10000:30000))checkUpdate(false);
+ /* update isi: cek tiap 10 dtk (20 dtk kalau sedang gagal), langsung cek begitu aplikasi dibuka / internet kembali */
+ if(baruNyambung||baruDibuka)otaTerakhir=0;
+ if(!document.hidden&&t-otaTerakhir>=(otaGagal?20000:10000))cekOta();
+ if(otaSiap&&window.OW_IN&&!callAktif()){otaSiap=null;toastOta('✨ update baru terpasang, memuat ulang…');setTimeout(()=>location.reload(),1400)}
 },2000);
 })();</script>
 </body></html>
