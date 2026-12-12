@@ -1,3 +1,86 @@
+=== UPDATE OTOMATIS TANPA INSTALL ULANG (versi ini) ===
+CARA PAKAI SEKARANG (lebih simpel dari sebelumnya):
+- Cukup upload/timpa file ke GitHub (commit ke branch utama). Workflow jalan SENDIRI dan menentukan jenis update:
+  * KECIL = hanya www/data.bin yang berubah. TIDAK build APK (selesai dalam hitungan detik). HP yang sedang terbuka mengunduh isi baru sendiri
+    (cek tiap 10 detik), lalu memuat ulang otomatis. Tidak ada layar pasang, tidak perlu install ulang.
+  * BESAR = ada perubahan di kerangka (native/, www/index.html, package.json, capacitor.config.json, izin, dll). Build APK + Release seperti biasa,
+    HP menampilkan layar "update dulu yaa" lalu ketuk Pasang.
+  * Tidak ada perubahan berarti -> tidak ada yang dibuat.
+- Mau memaksa? Actions > Build APK / Update isi > Run workflow > pilih mode: auto / kecil / besar.
+- Catatan build disimpan otomatis di berkas OTA.json (jangan diedit/dihapus). Di layar login tampil "v1.0.0 · isi #N" untuk melihat nomor isi.
+- Kalau update kecil sedang dimuat dan kamu sedang telepon, pemuatan ulang menunggu panggilan selesai.
+- Keamanan: isi yang diunduh dicek SHA-256 + ukuran dulu. Kalau isi hasil unduhan ternyata tidak bisa dibuka, aplikasi otomatis kembali memakai isi bawaan APK.
+- LANGKAH SEKALI SAJA: build pertama dengan sistem ini otomatis BESAR. Pasang APK barunya di KEDUA HP. Setelah itu update kecil tidak perlu APK lagi.
+- Pemicu otomatis hanya untuk branch main/master. Kalau branch utama kamu bernama lain, ubah daftar "branches" di .github/workflows/apk.yml.
+
+=== PERBAIKAN KEDIP MATA (versi ini) ===
+- Kelopak mata abii dan ayangg sekarang memakai bulu mata asli gambar yang turun menutup mata, warna kulit diambil dari gambar, jadi menyatu.
+- Mata hanya menutup kalau memang berkedip: kedua mata bersama, tidak lagi setengah tertutup karena senyum/menunduk. Kedip sebelah baru muncul kalau ditahan sebentar.
+- Ekspresi "melet" dan "ngantuk" lebih sulit salah terpicu.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== JARI MENIRU LANGSUNG ===
+- Gambar pose jari dimatikan. Jari karakter sekarang selalu meniru jari di kamera secara langsung.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== POSE JARI DIPERBAIKI ===
+- Pose yang dikenali sekarang memakai gambar pose: 1-8, lima, kepal, OK, hati jari, metal, shaka, cakar, pistol, jempol atas, jempol bawah.
+- Tahan pose sebentar. Gerakan lain tetap diikuti per jari.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== PERBAIKAN TANGAN VCV ===
+- Tangan kedua karakter diperkecil (sekitar 3/4 ukuran lama).
+- Tangan tidak lagi terpotong di luar badan karakter.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== TANGAN AYANGG BARU (versi ini) ===
+- Tangan ayangg sekarang memakai tangan yang lebih lembut (gambar punggung tangan + telapak dengan lengan hoodie pink).
+- Sistem rig tetap sama: telapak + 5 jari terpisah, jari menekuk mengikuti jari asli di kamera, tangan kiri = cermin tangan kanan.
+- Punggung/telapak dipilih otomatis dari arah jempol. Pose jari (satu, dua, kepal, dst.) ikut memakai tangan baru ini lewat rig.
+- Tangan abii tidak berubah.
+- Gambar cadangan lama (hanya dipakai kalau WebGL di HP tidak jalan) belum diganti.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== RIG TANGAN ABII (percobaan) ===
+- Tangan abii sekarang meniru gerakan jari asli: gambar dipecah jadi telapak + 5 jari. Tangan kiri = cermin tangan kanan.
+- Pose gambar lama untuk abii tidak dipakai di versi ini. Ayangg belum berubah.
+- Karakter digambar 2x lebih tajam (960x1708). Kalau HP terasa patah-patah, kabari.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== POSE JARI (versi ini) ===
+- Abii dan ayangg: 1, 2, 3, 4, 5, 6, 7, 8, cakar, OK, hati jari, metal, kepal, pistol, jempol bawah, shaka.
+- 9 memakai gambar 4 (gambarnya sama). "Menunjuk" memakai gambar 1.
+- Tahan pose sebentar, telapak menghadap kamera. Kalau punggung tangan yang menghadap, dipakai cara lama (jari menekuk).
+  Pistol, jempol bawah, dan hati jari tetap muncul walau tangan menyamping.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== TANGAN AYANGG DARI BAWAH GAMBAR (versi ini) ===
+- Karakter ayangg sekarang pakai sistem tangan yang sama dengan abii, dengan 4 gambar lengan hoodie pink.
+- Lengan keluar dari tepi bawah gambar, otomatis pilih punggung/telapak, jari (selain jempol) ikut menekuk.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www, Run workflow, pasang APK baru di KEDUA HP.
+
+=== TANGAN ABII DARI BAWAH GAMBAR (versi ini) ===
+- Khusus karakter ABII di video call virtual (VCV). Karakter ayangg belum diubah, masih seperti sebelumnya.
+- Tangan TIDAK lagi tersambung ke bahu. Lengan baju hijau keluar dari tepi bawah gambar Abii, posisinya mengikuti tangan kanan dan kiri di kamera.
+- Pakai 4 gambar dari sheet referensi: tangan kanan punggung, kanan telapak, kiri punggung, kiri telapak. Otomatis pilih punggung/telapak dari arah jempol.
+- Lengan memanjang otomatis sampai lewat tepi bawah, jadi tidak ada ujung lengan yang kelihatan.
+- Jari: tiap jari (telunjuk, tengah, manis, kelingking) memendek sesuai tekukannya di kamera. Kepal = semua jari pendek, menunjuk = hanya telunjuk lurus, peace = telunjuk dan tengah lurus. Jempol belum bisa menekuk (masih kaku).
+- Tangan hilang dari kamera: lengan turun keluar layar.
+- Cara pasang sama seperti biasa: timpa folder www (khusus berkas data.bin berubah), Run workflow, pasang APK baru di KEDUA HP.
+
+=== TANGAN DARI GAMBAR KARAKTER ===
+- Tangan sekarang memakai gambar tangan karakter sendiri (telapak terbuka + ujung lengan hoodie), bukan tangan gambar kode.
+- Gambar diputar dan diskalakan mengikuti tanganmu di kamera, dan otomatis dibalik untuk tangan kiri/kanan.
+- Baru satu pose (telapak terbuka). Pose lain (kepal, menunjuk, peace, jempol) menyusul setelah gambarnya ada.
+
+=== BERALIH KE VC (versi ini) ===
+- Di video call virtual tombol matikan kamera dan balik kamera belakang dihapus (VCV khusus kamera depan). Video call biasa tidak berubah.
+- Di video call virtual, abii tekan "📷 Beralih ke VC": karakter abii TETAP karakter, yang berubah hanya ayangg: kameranya tampil di room (separuh layar bawah di HP abii).
+- Tetap di room VCV, tidak pindah ke VC biasa. Tombol berubah jadi "🎭 Balik ke karakter" untuk mengembalikan karakter ayangg.
+- HP ayangg ditanya sekali: Izinkan / Tidak, dan memilih tampilan di HP-nya sendiri: 🎭 Karakter atau 📷 Kamera.
+  Kalau dicentang "Ingat pilihanku" (sudah tercentang dari awal), izin + pilihan tersimpan di database dan berikutnya langsung jalan tanpa ditanya.
+- Pasang APK baru di KEDUA HP.
+
 CARA JADI APK (tanpa hosting website)
 1. Buat akun github.com (gratis), lalu buat repository BARU dengan pilihan PRIVATE.
 2. Upload SEMUA isi folder ini ke repository itu (termasuk folder www, debug.keystore, dan folder tersembunyi .github).
@@ -37,3 +120,16 @@ CATATAN
 - Ukuran maksimal video / file: 20 MB per kiriman.
 - Pesan baru muncul saat aplikasi sedang dibuka. Notifikasi chat saat aplikasi tertutup: ada, lewat layanan latar belakang (muncul notifikasi kecil "Menunggu pesan baru"). Saat diminta, pilih IZINKAN untuk notifikasi dan "tanpa pembatasan baterai". Setelah HP restart, buka aplikasi sekali.
 - Kuota gratis Firebase cukup untuk dua orang, tapi semakin banyak video / file yang dikirim, semakin cepat terpakai.
+
+
+=== EKSPRESI REALTIME & KAMAR (video call virtual) ===
+- Ke-20 ekspresi sekarang dibaca langsung dari wajah. Tombol emoji masih ada: kalau ditekan dia menang, ketuk lagi untuk kembali mengikuti wajah.
+- Saat panggilan mulai, tatap kamera dengan muka datar sekitar 2 detik (kalibrasi).
+- Tombol 🎭 : daftar cara memicu tiap ekspresi, rekam ekspresi versi wajahmu sendiri, dan kalibrasi ulang.
+- Gerak mulut, alis, dan kepala waktu ngobrol tidak dianggap ekspresi. Ekspresi harus dibuat jelas dan ditahan sebentar.
+- Tombol 🛏️ : ganti kamarmu (2 pilihan), pasangan melihat pilihan yang sama.
+- Garis kuning di tombol emoji = ekspresi yang sedang terbaca dari wajahmu.
+- Panel emoji tersembunyi; ketuk 😊 untuk menampilkan, menutup sendiri setelah memilih.
+- Khusus akun abii: tombol "VC biasa" saat video call virtual. "Balik ke avatar" untuk kembali.
+- HP pasangan ditanya Terima dulu. Kalau dicentang "Jangan tanya lagi", tersimpan di database dan berikutnya langsung pindah (bisa dicabut lewat tombol 🎭 di HP itu).
+- Pasang APK baru di KEDUA HP.
