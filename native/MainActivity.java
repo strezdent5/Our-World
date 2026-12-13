@@ -15,6 +15,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
   // Selama call: layar tetap menyala. Call suara lewat earpiece: sensor telinga mematikan layar (seperti WhatsApp).
   private boolean callAktif, callVideo;
+  private volatile int atasDp = -1; // berapa bagian WebView yang tertutup status bar (satuan CSS px)
   private android.os.PowerManager.WakeLock sensorTelinga;
 
   private void aturLayar() {
@@ -48,6 +49,7 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) { }
     }
 
+    @JavascriptInterface public int atas() { return ((MainActivity) c).atasDp; }
     @JavascriptInterface public void callSound(int mode) { OwCall.sound(c, mode); }
     @JavascriptInterface public void speaker(boolean on) { OwCall.speaker(c, on); layar(null, false); }
     @JavascriptInterface public void callState(boolean aktif, boolean video) { layar(aktif, video); }
@@ -99,6 +101,17 @@ public class MainActivity extends BridgeActivity {
     }
   }
 
+  // Jarak atas beda-beda tiap HP: ada yang layarnya sampai di bawah status bar, ada yang mulai sesudahnya.
+  private void hitungAtas() {
+    android.view.View w = getBridge().getWebView();
+    WindowInsetsCompat in = ViewCompat.getRootWindowInsets(w);
+    if (in == null || w.getHeight() == 0) return;
+    int bar = in.getInsets(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.displayCutout()).top;
+    int[] pos = new int[2];
+    w.getLocationInWindow(pos);
+    atasDp = Math.round(Math.max(0, bar - pos[1]) / getResources().getDisplayMetrics().density);
+  }
+
   // Keyboard: isi aplikasi dinaikkan setinggi keyboard, supaya kolom ketik tidak tertutup
   // (di Android baru layar tidak lagi mengecil sendiri saat keyboard muncul).
   private void aturKeyboard() {
@@ -120,6 +133,7 @@ public class MainActivity extends BridgeActivity {
     super.onCreate(b);
     wake(getIntent());
     aturKeyboard();
+    getBridge().getWebView().addOnLayoutChangeListener((v, l, t, r, bt, ol, ot, or2, ob) -> hitungAtas());
     getBridge().getWebView().addJavascriptInterface(new Js(this), "OWNative");
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override public void handleOnBackPressed() {

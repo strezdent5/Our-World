@@ -1,3 +1,7 @@
+=== JARAK BAR ATAS CHAT PAS DI SEMUA HP (versi ini) ===
+- Bagian Android menghitung sendiri berapa bagian layar yang tertutup status bar, lalu bar atas chat mengikuti angka itu.
+- Update BESAR: workflow membuat APK baru, pasang di KEDUA HP.
+
 === IKON EDIT PESAN (versi ini) ===
 - Label "diedit" jadi ikon pensil di samping bubble. Judul "Edit pesan" di atas kolom ketik juga jadi ikon.
 - Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
