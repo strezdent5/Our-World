@@ -1,3 +1,7 @@
+=== DESAIN KARTU PANGGILAN SENADA APLIKASI (versi ini) ===
+- Kartu riwayat panggilan jadi kapsul putih lembut dengan icon bulat; keterangan diringkas (Keluar/Masuk, durasi atau status).
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === RIWAYAT CALL BEDA + TANPA TITIK-TITIK (versi ini) ===
 - Riwayat panggilan sekarang berbentuk kartu di tengah chat (ikon, jenis panggilan, durasi / tak terjawab / ditolak). Yang gagal berwarna merah muda.
 - Kartu panggilan tidak bisa diedit (geser kiri mati, menu "Edit pesan" hilang). Masih bisa dibalas, disalin, dan dihapus.
