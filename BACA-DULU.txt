@@ -1,3 +1,7 @@
+=== CENTANG CHAT JADI HATI BERSAYAP (versi ini) ===
+- Mengirim = hati putus-putus, terkirim = hati, sampai = hati bersayap, dibaca = hati pink bersayap. Gagal kirim tetap tanda seru.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === JARAK BAR ATAS CHAT PAS DI SEMUA HP (versi ini) ===
 - Bagian Android menghitung sendiri berapa bagian layar yang tertutup status bar, lalu bar atas chat mengikuti angka itu.
 - Update BESAR: workflow membuat APK baru, pasang di KEDUA HP.
