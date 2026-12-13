@@ -7,6 +7,9 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -96,9 +99,27 @@ public class MainActivity extends BridgeActivity {
     }
   }
 
+  // Keyboard: isi aplikasi dinaikkan setinggi keyboard, supaya kolom ketik tidak tertutup
+  // (di Android baru layar tidak lagi mengecil sendiri saat keyboard muncul).
+  private void aturKeyboard() {
+    getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    android.view.View wadah = (android.view.View) getBridge().getWebView().getParent();
+    ViewCompat.setOnApplyWindowInsetsListener(wadah, (v, insets) -> {
+      int kb = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+      v.setPadding(0, 0, 0, kb);
+      if (kb == 0) return insets;
+      // sudah ditangani di sini: WebView tidak perlu menghitung keyboard / tombol navigasi lagi
+      return new WindowInsetsCompat.Builder(insets)
+          .setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE)
+          .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.NONE)
+          .build();
+    });
+  }
+
   @Override public void onCreate(Bundle b) {
     super.onCreate(b);
     wake(getIntent());
+    aturKeyboard();
     getBridge().getWebView().addJavascriptInterface(new Js(this), "OWNative");
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override public void handleOnBackPressed() {
