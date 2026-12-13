@@ -1,3 +1,8 @@
+=== ANIMASI JALAN KUCING BARU (versi ini) ===
+- Kucing putih dan oranye di kolom chat memakai animasi jalan baru (6 gambar), kakinya melangkah bergantian. Dipakai saat berjalan dan memanjat.
+- Pose berdiri, lompat, duduk, tidur, cuddle, dan terkam kupu-kupu tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === TERKAM KUPU-KUPU (versi ini) ===
 - Animasi baru kucing di kolom chat: sesekali kupu-kupu terbang menghampiri, kucing merunduk rendah sambil goyang pantat (ancang-ancang), lalu melesat menerkamnya dengan badan memanjang. Kadang kupu-kupu lolos dan terbang pergi, kadang hinggap di kepala kucing sebentar.
 - Hanya terjadi di lantai chat atau di atas bubble yang cukup lebar. Kalau kucing digulir keluar layar, kupu-kupu pergi sendiri.
