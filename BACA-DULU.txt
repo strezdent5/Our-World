@@ -1,3 +1,7 @@
+=== RIWAYAT CALL TANPA TANDA HATI (versi ini) ===
+- Kartu riwayat panggilan tidak lagi menampilkan tanda hati (status terkirim/dibaca), hanya jam. Tanda seru kalau gagal kirim tetap ada.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === CENTANG CHAT JADI HATI BERSAYAP (versi ini) ===
 - Mengirim = hati putus-putus, terkirim = hati, sampai = hati bersayap, dibaca = hati pink bersayap. Gagal kirim tetap tanda seru.
 - Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
