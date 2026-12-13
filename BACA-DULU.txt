@@ -1,3 +1,8 @@
+=== KUCING CHAT JALAN-JALAN (versi ini) ===
+- Dua kucing (putih dan oranye) sekarang bebas bergerak di kolom chat: berjalan, melompat antar bubble, memanjat sisi bubble, duduk, dan tidur. Diketuk = melompat dan keluar hati.
+- Kucing tidak menghalangi ketukan ke pesan. Kucing mengintip yang lama di atas bubble diganti dengan ini.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === RIWAYAT CALL TANPA TANDA HATI (versi ini) ===
 - Kartu riwayat panggilan tidak lagi menampilkan tanda hati (status terkirim/dibaca), hanya jam. Tanda seru kalau gagal kirim tetap ada.
 - Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
