@@ -1,3 +1,9 @@
+=== RIWAYAT CALL BEDA + TANPA TITIK-TITIK (versi ini) ===
+- Riwayat panggilan sekarang berbentuk kartu di tengah chat (ikon, jenis panggilan, durasi / tak terjawab / ditolak). Yang gagal berwarna merah muda.
+- Kartu panggilan tidak bisa diedit (geser kiri mati, menu "Edit pesan" hilang). Masih bisa dibalas, disalin, dan dihapus.
+- Motif titik-titik di bubble chat dihapus.
+- Yang berubah hanya berkas www/data.bin. Timpa folder www lalu commit; HP mengunduh isi barunya sendiri.
+
 === UPDATE OTOMATIS TANPA INSTALL ULANG (versi ini) ===
 CARA PAKAI SEKARANG (lebih simpel dari sebelumnya):
 - Cukup upload/timpa file ke GitHub (commit ke branch utama). Workflow jalan SENDIRI dan menentukan jenis update:
