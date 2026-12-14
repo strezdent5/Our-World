@@ -1,3 +1,8 @@
+=== UKURAN DAN WARNA KUCING MEMANJAT DISAMAKAN (versi ini) ===
+- Kucing memanjat dan hampir jatuh diperbesar sekitar 1,2 kali supaya kepalanya sama besar dengan kucing yang jalan, dan warna bulunya disamakan.
+- Badan P4, P5, O4, O5 memakai badan gambar asli (hanya wajahnya yang diganti) supaya ukuran tidak berubah saat ganti ekspresi.
+- Sel sprite LANGKAH jadi 212x200 (putih) dan 212x212 (oranye). Yang berubah hanya berkas www/data.bin.
+
 === GAYA MANJAT DAN HAMPIR JATUH BARU (versi ini) ===
 - Memanjat tidak lagi memakai gambar jalan yang diputar. Kucing berdiri tegak menempel di sisi bubble dengan cakar di tepinya, naik tersendat.
 - Gambar memanjat: putih 3 wajah, oranye 4 wajah, bergantian tiap kali manjat.
