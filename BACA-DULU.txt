@@ -1,3 +1,9 @@
+=== JOIN BEBAS + TANPA PULAU BUATAN (versi ini) ===
+- Siapa pun bisa Join ke siapa pun yang sedang mendengarkan (tidak peduli siapa duluan). "Keluar" bisa ditekan di kedua HP (field k/jid).
+- Tombol Join dipindah ke bawah tombol Acak.
+- Pulau musik buatan di halaman lain dimatikan; cukup notifikasi media / pulau bawaan HP.
+- Yang berubah hanya www/data.bin (update kecil).
+
 === TOMBOL JOIN BARU + AJAKAN LEWAT NOTIFIKASI (versi ini) ===
 - Join hanya bisa ditekan selagi pasangan mendengarkan dan kita bukan pemutar duluan. Lima tampilan: belum bisa, siap, kamu duluan, ikut, ditemani.
 - Yang mulai memutar mengirim ajakan (paling sering 10 menit sekali): notifikasi HP dengan tombol Join / Nanti, atau popup kalau aplikasi sedang dibuka. Saat pasangan Join, yang duluan diberi tahu.
