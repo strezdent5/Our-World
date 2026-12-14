@@ -1,3 +1,10 @@
+=== MUSIK: JEDA SESAAT DI LATAR TIDAK LAGI DIKIRIM + SINKRON MASUK TIDAK MENIMPA (versi ini) ===
+- Keluhan: saat user atau pasangan keluar/masuk aplikasi, musik YouTube seperti ter-refresh dan sering terjeda, baik sendiri maupun berdua.
+- Penyebab (dari membaca kode, belum diuji di HP): (1) YouTube menjeda sendiri di latar lebih dari 1,8 detik lalu dikirim ke pasangan sebagai jeda sungguhan; (2) sinkron pertama saat masuk memakai catatan lama di database (posisi lagu usang, termasuk catatan sendiri) sehingga lagu loncat atau dijeda; (3) saat HP di latar, tanda "saya di aplikasi" berhenti dikirim, jadi setelah 35 detik pasangan dikira tidak ada.
+- Perbaikan: (1) saat di latar dengan musik latar aktif, jeda yang bukan dari ketukan manusia tidak dikirim; saat di depan layar, penundaan jeda 1,8 detik menjadi 3,5 detik; (2) sinkron pertama diabaikan kalau catatannya milik HP ini dan pasangan tidak ada, atau kalau musik sudah jalan di lagu yang sama dengan posisi selisih kurang dari 15 detik; (3) beat() terus mengirim tanda hadir (field baru bg) selama musik latar jalan, dan partnerHere() menerimanya. Tampilan status "di luar aplikasi" tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri). data.bin di root repo tidak disentuh. Belum dipush.
+- Kalau masih terjadi: buka halaman Musik, pengaturan, lihat catatan ytLog di bawah "Muat ulang pemutar".
+
 === PEMUTAR MUSIK: PENGAMAN MUAT ULANG + CATATAN KEJADIAN (versi ini) ===
 - Keluhan: saat keluar/masuk aplikasi, pemutar YouTube seperti ter-refresh sendiri dan lagu kadang terjeda.
 - Pengaman: ytShow() tidak lagi memuat ulang lagu kalau lagu sedang bunyi (ytBunyi()).
