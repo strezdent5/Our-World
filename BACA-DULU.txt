@@ -1,3 +1,9 @@
+=== KUCING TIDAK MEMANJAT BUBBLE YANG TERLALU TINGGI (versi ini) ===
+- Kucing hanya naik ke bubble yang tingginya paling banyak 120 px dari pijakannya (sekitar 2,5 kali tinggi kucing). Lebih tinggi dari itu tidak dipanjat.
+- Berlaku untuk pindah bubble, mendatangi pasangan, adegan hampir jatuh, dan datang menolong. Turun dari bubble tetap bebas.
+- Angkanya bisa diubah di MAKS_NAIK pada bagian kucing.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === POSE BERBURU BARU (versi ini) ===
 - Animasi terkam kupu-kupu di kolom chat memakai gambar baru, 5 pose per kucing (putih dan oranye): siaga, merunduk ancang-ancang (tanda seru), mulai lari, melompat, lalu mendarat berdebu.
 - Pose mendarat bertahan sekitar 0,7 detik sebelum kucing duduk lagi. Pose lama (sprite jalan yang ditekuk lewat CSS) tidak dipakai lagi untuk adegan ini.
