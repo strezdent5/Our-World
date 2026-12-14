@@ -157,6 +157,7 @@ public class MainActivity extends BridgeActivity {
 
   @Override public void onResume() {
     super.onResume();
+    penjaga.removeCallbacks(tampak);
     OwService.fg = true;
     Updater.cur = this;
     ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(2);
@@ -192,9 +193,29 @@ public class MainActivity extends BridgeActivity {
     Updater.cur = null;
     super.onPause();
     // Saat musik aktif, jangan biarkan WebView ikut tidur supaya suara tidak putus
-    if (OwMusic.aktif && getBridge() != null && getBridge().getWebView() != null) {
-      getBridge().getWebView().onResume();
-      getBridge().getWebView().resumeTimers();
+    jagaTampak();
+  }
+
+  @Override protected void onStop() {
+    super.onStop();
+    jagaTampak();
+  }
+
+  // Selama musik jalan di latar belakang, WebView terus dilaporkan "tampak" ke halaman. Kalau tidak,
+  // pemutar YouTube menganggap halamannya tersembunyi lalu menjeda dirinya sendiri.
+  private final android.os.Handler penjaga = new android.os.Handler(android.os.Looper.getMainLooper());
+  private final Runnable tampak = new Runnable() {
+    @Override public void run() {
+      if (!OwMusic.aktif || getBridge() == null || getBridge().getWebView() == null) return;
+      android.webkit.WebView w = getBridge().getWebView();
+      w.onResume();
+      w.resumeTimers();
+      w.dispatchWindowVisibilityChanged(android.view.View.VISIBLE);
+      penjaga.postDelayed(this, 400);
     }
+  };
+  private void jagaTampak() {
+    penjaga.removeCallbacks(tampak);
+    if (OwMusic.aktif) penjaga.post(tampak);
   }
 }
