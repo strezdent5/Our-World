@@ -1,3 +1,8 @@
+=== KUCING TERGOYANG SAAT BUBBLE DIGESER + TAKUT SEBELUM MENGEJAR (versi ini) ===
+- Bubble digeser (balas/edit): kucing yang berdiri di atasnya ikut tergoyang dan ketakutan, setelah dilepas masih cemas sebentar lalu tenang.
+- Memanjat mengejar pasangan (menolong atau menenangkan): takut dulu, lalu khawatir, baru memanjat sambil berkeringat. Memanjat biasa tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === NAIK TURUN SATU PER SATU + KESAKITAN KALAU JATUH JAUH (versi ini) ===
 - Saat naik atau turun, kucing singgah di tiap bubble yang dilewati (jalan sendiri, mendatangi pasangan, menolong, sesudah digeser).
 - Jatuh atau dilepas dari tempat tinggi: mendarat di bubble pertama di bawahnya. Lebih dari 120 px = kesakitan, lalu pasangannya datang menenangkan.
