@@ -1,3 +1,9 @@
+=== KUCING SELALU BERHADAPAN (versi ini) ===
+- Gambar duduk dicerminkan supaya searah dengan gambar jalan dan tidur, jadi kucing tidak terbalik saat ganti pose.
+- Saat duduk atau tidur berdekatan, berpapasan, sesudah pelukan, dan sesudah ditolong, kedua kucing saling berhadapan. Saat berpapasan mereka berhenti sebentar.
+- Pelukan 12 gambar tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === EKSPRESI KUCING LEBIH BERAGAM (versi ini) ===
 - Kucing putih dan oranye di kolom chat sekarang punya 12 ekspresi masing-masing. Simbol kecil (hati, tanda tanya, zz, dll) muncul sebentar.
 - Ekspresi mengikuti kejadian: bertemu/berpapasan = senang; lihat kupu-kupu = penasaran lalu semangat; gagal menangkap = kesal; kupu-kupu hinggap = kaget lalu senang; sebelum tidur = mengantuk; pasangan bergelantungan = cemas; selesai ditolong = malu/senang; pijakan hilang = kaget; habis pelukan atau diketuk = sayang.
