@@ -1,3 +1,8 @@
+=== BUBBLE CHAT JADI RAK KUCING (versi ini) ===
+- Bubble teks, VN, foto, dan video jadi rak kayu; sebagian pesan teks berbentuk kotak berlubang. Stiker dan emoji besar diberi papan kecil.
+- Pesan sendiri biru muda dengan tulisan gelap. Latar chat tidak diubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === PERBAIKAN KARAKTER VCV (versi ini) ===
 - Karakter di video call virtual gagal dimuat karena dua baris grafis tertimpa angka saat menambah adegan kucing hampir jatuh. Sudah diperbaiki.
 - Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
