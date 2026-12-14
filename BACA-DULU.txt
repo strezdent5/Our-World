@@ -1,3 +1,12 @@
+=== NOTIFIKASI MUSIK GAYA SPOTIFY: PULAU / NOW BAR / NOTIFIKASI (versi ini) ===
+- Saat musik jalan di latar belakang, notifikasinya sekarang notifikasi media (MediaSession + MediaStyle): judul lagu, penyanyi, gambar lagu (dari YouTube), tombol Sebelumnya, Jeda/Putar, Berikutnya, dan tombol Buka musik. Mengetuk notifikasinya juga membuka halaman Musik.
+- HP yang punya pulau/Now Bar (HyperOS, One UI) menampilkannya sendiri dari MediaSession yang sama; HP yang tidak punya otomatis menampilkannya sebagai notifikasi biasa. Aplikasi tidak memilih sendiri, sistem HP yang memilih.
+- Tombol notifikasi diteruskan ke halaman lewat window.owMusikCmd('prev'|'play'|'pause'|'next'); halaman mengirim info lagu lewat OWNative.musikInfo (bgInfo di kode musik). window.owKeMusik membuka halaman Musik.
+- Dijeda dengan sengaja (tombol di aplikasi, notifikasi, atau pasangan menjeda): musik tidak dilanjutkan sendiri, notifikasi tetap ada dengan tombol Putar selama 10 menit, lalu hilang. Sebelumnya, jeda dari pasangan saat di latar belakang bisa dilawan oleh coba-ulang otomatis.
+- Native: OwMusic.java ditulis ulang (MediaSession, gambar lagu diunduh di utas terpisah); MainActivity.java: jembatan musikInfo, MainActivity.js(), buka halaman Musik dari ketukan notifikasi. Izin dan manifest tidak berubah.
+- Belum diuji di HP: tampilan pulau HyperOS dan Now Bar Samsung tergantung versi sistem. Kode native belum dikompilasi di luar build GitHub.
+- Yang berubah: native/ dan www/data.bin = update BESAR (build APK baru, pasang ulang di dua HP). debug.keystore, OTA.json, VERSION tidak disentuh.
+
 === MUSIK BERDUA: TIDAK LAGI TERPAUSE SAAT SINKRON KELUAR/MASUK APLIKASI (versi ini) ===
 - Penyebab: saat salah satu keluar/masuk aplikasi, YouTube menjeda pemutar sesaat. Jeda sesaat itu ikut dikirim ke pasangan sebagai "dijeda", jadi musik pasangan ikut berhenti. Selain itu, pembaruan dari pasangan yang datang saat HP masih memproses pembaruan sebelumnya bisa hilang, dan sinkron pertama memaksa jeda kalau pasangan sedang di luar aplikasi.
 - Perbaikan: (1) jeda yang bukan dari ketukan kita ditunda 1,8 detik dan dibatalkan kalau musik sudah bunyi lagi; (2) pembaruan yang datang saat sedang menarik tidak dibuang, diulang sebentar kemudian; (3) sinkron pertama tidak memaksa jeda kalau musik di HP ini sudah bunyi dan pasangan sedang di luar aplikasi.

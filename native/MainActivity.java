@@ -13,6 +13,15 @@ import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+  // dipakai layanan musik untuk meneruskan tombol notifikasi (putar/jeda/berikutnya/sebelumnya) ke halaman
+  static MainActivity inst;
+  static void js(final String kode) {
+    final MainActivity a = inst;
+    if (a == null) return;
+    a.runOnUiThread(() -> {
+      try { a.getBridge().getWebView().evaluateJavascript(kode, null); } catch (Exception e) { }
+    });
+  }
   // Selama call: layar tetap menyala. Call suara lewat earpiece: sensor telinga mematikan layar (seperti WhatsApp).
   private boolean callAktif, callVideo;
   private volatile int atasDp = -1; // berapa bagian WebView yang tertutup status bar (satuan CSS px)
@@ -53,6 +62,9 @@ public class MainActivity extends BridgeActivity {
     // Musik tetap jalan di latar belakang (layanan latar depan + notifikasi)
     @JavascriptInterface public void musikMulai(String judul) { OwMusic.mulai(c, judul); }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
+    @JavascriptInterface public void musikInfo(String judul, String penyanyi, String id, boolean main, int pos, int dur) {
+      OwMusic.info(c, judul, penyanyi, id, main, pos, dur);
+    }
     @JavascriptInterface public void callSound(int mode) { OwCall.sound(c, mode); }
     @JavascriptInterface public void speaker(boolean on) { OwCall.speaker(c, on); layar(null, false); }
     @JavascriptInterface public void callState(boolean aktif, boolean video) { layar(aktif, video); }
@@ -134,6 +146,7 @@ public class MainActivity extends BridgeActivity {
 
   @Override public void onCreate(Bundle b) {
     super.onCreate(b);
+    inst = this;
     wake(getIntent());
     aturKeyboard();
     getBridge().getWebView().addOnLayoutChangeListener((v, l, t, r, bt, ol, ot, or2, ob) -> hitungAtas());
@@ -149,6 +162,7 @@ public class MainActivity extends BridgeActivity {
   }
 
   @Override public void onDestroy() {
+    if (inst == this) inst = null;
     Updater.wv = null;
     callAktif = false;
     aturLayar();
@@ -164,6 +178,10 @@ public class MainActivity extends BridgeActivity {
     OwCall.cancel(this);
     Updater.resync();
     Intent in = getIntent();
+    if (in != null && in.getBooleanExtra("ow_musik", false)) { // diketuk dari notifikasi / pulau musik
+      in.removeExtra("ow_musik");
+      penjaga.postDelayed(() -> js("window.owKeMusik&&owKeMusik()"), 250);
+    }
     if (in != null && in.getBooleanExtra("ow_install", false)) { // diketuk dari notifikasi "Update siap"
       in.removeExtra("ow_install");
       Updater.install(this);
