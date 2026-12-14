@@ -1,3 +1,9 @@
+=== GAYA DUDUK BARU (versi ini) ===
+- Si putih punya 9 gaya duduk baru, si oranye 5; gaya duduk lama tetap ikut bergantian. Simbol kecil muncul sebentar.
+- Mengikuti suasana: duduk bareng, sendiri, kangen (pasangan jauh), dan kejadian (kesal, ngantuk, malu, sayang, cemas, dll).
+- Kucing tidak lagi berdiri untuk menunjukkan ekspresi. Tinggi gaya baru disamakan dengan pose lama.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === KUCING SELALU BERHADAPAN (versi ini) ===
 - Gambar duduk dicerminkan supaya searah dengan gambar jalan dan tidur, jadi kucing tidak terbalik saat ganti pose.
 - Saat duduk atau tidur berdekatan, berpapasan, sesudah pelukan, dan sesudah ditolong, kedua kucing saling berhadapan. Saat berpapasan mereka berhenti sebentar.
