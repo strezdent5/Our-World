@@ -1,3 +1,9 @@
+=== GAYA MANJAT DAN HAMPIR JATUH BARU (versi ini) ===
+- Memanjat tidak lagi memakai gambar jalan yang diputar. Kucing berdiri tegak menempel di sisi bubble dengan cakar di tepinya, naik tersendat.
+- Gambar memanjat: putih 3 wajah, oranye 4 wajah, bergantian tiap kali manjat.
+- Hampir jatuh: putih kaget lalu mata > < lalu syok; oranye kesal lalu syok.
+- Gambar 14-19 (putih) dan 10-15 (oranye) pada sprite LANGKAH. Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === KUCING TIDAK MEMANJAT BUBBLE YANG TERLALU TINGGI (versi ini) ===
 - Kucing hanya naik ke bubble yang tingginya paling banyak 120 px dari pijakannya (sekitar 2,5 kali tinggi kucing). Lebih tinggi dari itu tidak dipanjat.
 - Berlaku untuk pindah bubble, mendatangi pasangan, adegan hampir jatuh, dan datang menolong. Turun dari bubble tetap bebas.
