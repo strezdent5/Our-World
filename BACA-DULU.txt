@@ -1,3 +1,8 @@
+=== BUBBLE DIGESER: PASANGAN MELIHAT, LALU MENGEJAR (versi ini) ===
+- Selama bubble digeser, kucing di atasnya ketakutan dan pasangannya hanya melihat dengan wajah khawatir.
+- Begitu bubble dilepas, pasangannya langsung mengejar (takut lalu khawatir) dan menenangkannya.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === ANGKAT KUCING: PASANGAN MELIHAT, LALU MENGEJAR (versi ini) ===
 - Selama satu kucing diangkat jari, pasangannya berhenti, menoleh ke arahnya, berwajah khawatir, dan hanya melihat.
 - Begitu ditaruh, pasangannya kaget takut sekejap lalu langsung mengejar dengan wajah khawatir, tanpa menunggu yang jatuh selesai kesakitan.
