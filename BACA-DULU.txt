@@ -1,3 +1,7 @@
+=== DUDUK SALING BERHADAPAN (versi ini) ===
+- Setelah adegan ditolong, saat duduk (sebelum dan sesudah tempel pipi) kedua kucing sekarang saling berhadapan.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === TEMPEL PIPI MENGIKUTI ARAH (versi ini) ===
 - Setelah ditolong, kucing langsung menempel pipi (2 gambar saling mendekat dihapus).
 - Gambarnya dicerminkan mengikuti posisi kucing oranye, jadi tidak ada kucing yang tiba-tiba pindah tempat.
