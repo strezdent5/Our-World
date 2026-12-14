@@ -53,7 +53,7 @@ public class OwMusic extends Service {
       PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
       kunci = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ourworld:musik");
       kunci.setReferenceCounted(false);
-      kunci.acquire(6 * 60 * 60 * 1000L); // paling lama 6 jam, jaga-jaga lupa berhenti
+      kunci.acquire(); // tanpa batas waktu: dilepas hanya saat layanan berhenti (musik dijeda)
     }
     return START_NOT_STICKY;
   }

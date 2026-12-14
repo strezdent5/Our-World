@@ -1,6 +1,6 @@
 === MUSIK TETAP JALAN DI LATAR BELAKANG (versi ini) ===
 - Saat musik diputar lalu aplikasi ditinggal (tombol home, buka aplikasi lain, atau layar mati), musik tidak lagi dihentikan. Muncul notifikasi "Sedang memutar musik" selama musik jalan; tutup dengan menjeda musik di aplikasi.
-- Cara: layanan latar depan baru native/OwMusic.java (tipe mediaPlayback, ditambah penjaga CPU maksimal 6 jam) + jembatan OWNative.musikMulai/musikBerhenti di MainActivity. Izin FOREGROUND_SERVICE dan FOREGROUND_SERVICE_MEDIA_PLAYBACK serta deklarasi layanan ditambahkan lewat native/patch-manifest.sh.
+- Cara: layanan latar depan baru native/OwMusic.java (tipe mediaPlayback, penjaga CPU tanpa batas waktu; dilepas hanya saat musik dijeda) + jembatan OWNative.musikMulai/musikBerhenti di MainActivity. Izin FOREGROUND_SERVICE dan FOREGROUND_SERVICE_MEDIA_PLAYBACK serta deklarasi layanan ditambahkan lewat native/patch-manifest.sh.
 - Di isi aplikasi: aturan "hentikan musik saat aplikasi disembunyikan" dilewati kalau musik latar aktif. Fungsi pemutar dan sinkron musik berpasangan memakai musikOn() (terlihat ATAU musik latar aktif). Status online/"sedang di aplikasi" ke pasangan tidak berubah.
 - Musik dijeda: layanan berhenti setelah 1,5 detik. Lagu selesai: berhenti setelah 20 detik kalau tidak ada lagu berikutnya.
 - Belum pasti: pemutar YouTube tertanam kadang menjeda diri sendiri saat di latar belakang (di luar kendali aplikasi). Perlu dicoba di HP; kalau gagal, cadangannya pemutar audio native.
