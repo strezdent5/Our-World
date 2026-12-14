@@ -50,6 +50,9 @@ public class MainActivity extends BridgeActivity {
     }
 
     @JavascriptInterface public int atas() { return ((MainActivity) c).atasDp; }
+    // Musik tetap jalan di latar belakang (layanan latar depan + notifikasi)
+    @JavascriptInterface public void musikMulai(String judul) { OwMusic.mulai(c, judul); }
+    @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
     @JavascriptInterface public void callSound(int mode) { OwCall.sound(c, mode); }
     @JavascriptInterface public void speaker(boolean on) { OwCall.speaker(c, on); layar(null, false); }
     @JavascriptInterface public void callState(boolean aktif, boolean video) { layar(aktif, video); }
@@ -188,5 +191,10 @@ public class MainActivity extends BridgeActivity {
     OwService.fg = false;
     Updater.cur = null;
     super.onPause();
+    // Saat musik aktif, jangan biarkan WebView ikut tidur supaya suara tidak putus
+    if (OwMusic.aktif && getBridge() != null && getBridge().getWebView() != null) {
+      getBridge().getWebView().onResume();
+      getBridge().getWebView().resumeTimers();
+    }
   }
 }
