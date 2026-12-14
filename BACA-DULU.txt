@@ -1,3 +1,9 @@
+=== KUCING DI PAPAN KAYU + BISA DIGESER (versi ini) ===
+- Kucing berpijak di papan kayu bubble (di depan isi pesan), bukan di atas bubble. Jembatan ikut tersambung dari papan ke papan.
+- Kucing bisa digeser dengan jari. Saat diangkat wajahnya ketakutan, setelah dilepas ia gemetar di tempat baru, lalu pasangannya datang dan menenangkan.
+- Setelah dipindah, sekitar 40 detik kucing tidak sengaja pindah balik ke bubble yang ditinggalkan.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === JEMBATAN KAYU ANTAR BUBBLE KECIL (versi ini) ===
 - Sesekali muncul jembatan kayu gantung antara bubble kecil milik sendiri dan bubble kecil pasangan yang berurutan (sekitar 1 dari 3 pasangan yang memenuhi syarat).
 - Panjang dan kemiringannya mengikuti posisi bubble. Kucing bisa berjalan menyeberanginya.
