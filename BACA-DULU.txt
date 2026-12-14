@@ -1,3 +1,9 @@
+=== MUSIK BERDUA: TIDAK LAGI TERPAUSE SAAT SINKRON KELUAR/MASUK APLIKASI (versi ini) ===
+- Penyebab: saat salah satu keluar/masuk aplikasi, YouTube menjeda pemutar sesaat. Jeda sesaat itu ikut dikirim ke pasangan sebagai "dijeda", jadi musik pasangan ikut berhenti. Selain itu, pembaruan dari pasangan yang datang saat HP masih memproses pembaruan sebelumnya bisa hilang, dan sinkron pertama memaksa jeda kalau pasangan sedang di luar aplikasi.
+- Perbaikan: (1) jeda yang bukan dari ketukan kita ditunda 1,8 detik dan dibatalkan kalau musik sudah bunyi lagi; (2) pembaruan yang datang saat sedang menarik tidak dibuang, diulang sebentar kemudian; (3) sinkron pertama tidak memaksa jeda kalau musik di HP ini sudah bunyi dan pasangan sedang di luar aplikasi.
+- Nama baru di kode: aksiTerakhir, pzTunda (penunda jeda), mPullUlang. Cara kerja tombol jeda/putar manual tidak berubah, tetap langsung terkirim.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri). data.bin di root repo tidak disentuh.
+
 === MUSIK LATAR: JAGA WEBVIEW TAMPAK + COBA LANJUTKAN (versi ini) ===
 - Penyebab musik mati di latar: pemutar YouTube menjeda dirinya sendiri saat halaman dianggap tersembunyi, lalu layanan musik ikut berhenti (notifikasi muncul lalu hilang).
 - Native: selama musik aktif dan aplikasi di latar, MainActivity melaporkan WebView sebagai "tampak" tiap 0,4 detik (dispatchWindowVisibilityChanged VISIBLE + onResume + resumeTimers). Berhenti saat aplikasi kembali ke depan.
