@@ -1,3 +1,9 @@
+=== TIKUS LEWAT, KUCING BERBURU (versi ini) ===
+- Kalau kedua kucing cukup lama berada di atas (sekitar 25 detik), tikus kecil berjalan pelan di bawah. Kucing turun, mengendap bersama, lalu tikus kabur ke sisi yang tidak ada kucingnya.
+- Jeda antar kemunculan 90 detik. Angkanya: TIK_TUNGGU, TAMU_JEDA, ZONA_BAWAH pada bagian "tamu" di kode kucing.
+- Kode adegan anjing sudah ada tetapi masih dimatikan (ANJING_AKTIF=false), gambarnya belum dipasang.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === BUBBLE DIGESER: PASANGAN MELIHAT, LALU MENGEJAR (versi ini) ===
 - Selama bubble digeser, kucing di atasnya ketakutan dan pasangannya hanya melihat dengan wajah khawatir.
 - Begitu bubble dilepas, pasangannya langsung mengejar (takut lalu khawatir) dan menenangkannya.
