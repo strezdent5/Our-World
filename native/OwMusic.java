@@ -188,11 +188,11 @@ public class OwMusic extends Service {
       Notification n = b.build();
 
       if (!fg) {
-        if (Build.VERSION.SDK_INT >= 29) startForeground(3, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
-        else startForeground(3, n);
+        if (Build.VERSION.SDK_INT >= 29) startForeground(6, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        else startForeground(6, n);
         fg = true;
       } else {
-        nm.notify(3, n);
+        nm.notify(6, n);
       }
     } catch (Exception e) {
       if (!fg) { stopSelf(); }

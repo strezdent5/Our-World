@@ -186,6 +186,11 @@ public class OwService {
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    if (isi.has("m")) { // musik: "ajak" = diajak dengerin bareng, "gabung" = pasangan sudah Join
+      if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
+        notifyMusik(c, p.getString("name", "Pasangan"), isi.optString("m"));
+      return;
+    }
     if (isi.has("c")) { // panggilan: c = waktu mulai, 0 = dibatalkan
       long mulai = isi.optLong("c", 0);
       if (mulai > 0 && Math.abs(System.currentTimeMillis() - mulai) < 60000) {
@@ -258,6 +263,32 @@ public class OwService {
         .setAutoCancel(true).setContentIntent(pi).setPriority(NotificationCompat.PRIORITY_HIGH)
         .setDefaults(NotificationCompat.DEFAULT_ALL).build();
     ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(2, nn);
+  }
+
+  private static PendingIntent bukaApp(Context c, String extra, int kode) {
+    Intent in = new Intent(c, MainActivity.class)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(extra, true);
+    return PendingIntent.getActivity(c, kode, in, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+  }
+
+  static void notifyMusik(Context c, String nama, String jenis) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_ajak", "Ajakan dengerin bareng", NotificationManager.IMPORTANCE_HIGH));
+    boolean ajak = "ajak".equals(jenis);
+    String judul = ajak ? "🎧 " + nama + " lagi dengerin musik" : "💙 " + nama + " Join";
+    String isi = ajak ? "Mau dengerin bareng?" : "Sekarang dengerin bareng kamu";
+    NotificationCompat.Builder b = new NotificationCompat.Builder(c, "ow_ajak").setSmallIcon(android.R.drawable.ic_media_play)
+        .setContentTitle(judul).setContentText(isi).setAutoCancel(true).setContentIntent(bukaApp(c, "ow_musik", 41))
+        .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL);
+    if (ajak) {
+      PendingIntent nanti = PendingIntent.getBroadcast(c, 43, new Intent(c, OwAjak.class),
+          PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      b.addAction(android.R.drawable.ic_media_play, "Join", bukaApp(c, "ow_join", 42))
+          .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Nanti", nanti)
+          .setTimeoutAfter(600000);
+    }
+    nm.notify(ajak ? 14 : 15, b.build());
   }
 
   // ---------- Push notifikasi (FCM): simpan & kirim token perangkat ke Realtime Database ----------

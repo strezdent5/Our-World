@@ -6,7 +6,7 @@ for k in RECORD_AUDIO MODIFY_AUDIO_SETTINGS CAMERA POST_NOTIFICATIONS WAKE_LOCK 
 done
 P="$P    <uses-feature android:name=\"android.hardware.camera\" android:required=\"false\" />\n    <uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />\n"
 sed -i "s#</manifest>#$P</manifest>#" $f
-sed -i 's#</application>#    <service android:name=".OwFcmService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter></service>\n    <service android:name=".OwMusic" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>#' $f
+sed -i 's#</application>#    <service android:name=".OwFcmService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter></service>\n    <receiver android:name=".OwAjak" android:exported="false" />\n    <service android:name=".OwMusic" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>#' $f
 # FileProvider: pakai bawaan Capacitor kalau sudah ada (dua provider bernama sama bikin bentrok); kalau belum ada, tambahkan.
 if ! grep -q "androidx.core.content.FileProvider" $f; then
   sed -i 's#</application>#    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.owfileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>\n    </application>#' $f

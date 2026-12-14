@@ -13,6 +13,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+  // diisi saat tombol "Join" di notifikasi ditekan; dibaca halaman sesudah login
+  static volatile boolean mauJoin;
   // dipakai layanan musik untuk meneruskan tombol notifikasi (putar/jeda/berikutnya/sebelumnya) ke halaman
   static MainActivity inst;
   static void js(final String kode) {
@@ -61,6 +63,7 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface public int atas() { return ((MainActivity) c).atasDp; }
     // Musik tetap jalan di latar belakang (layanan latar depan + notifikasi)
     @JavascriptInterface public void musikMulai(String judul) { OwMusic.mulai(c, judul); }
+    @JavascriptInterface public boolean ambilJoin() { boolean x = mauJoin; mauJoin = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
     // true selagi telepon berdering / tersambung: musik tidak boleh dipaksa bunyi
     @JavascriptInterface public boolean sibuk() {
@@ -189,6 +192,12 @@ public class MainActivity extends BridgeActivity {
     if (in != null && in.getBooleanExtra("ow_musik", false)) { // diketuk dari notifikasi / pulau musik
       in.removeExtra("ow_musik");
       penjaga.postDelayed(() -> js("window.owKeMusik&&owKeMusik()"), 250);
+    }
+    if (in != null && in.getBooleanExtra("ow_join", false)) { // tombol "Join" di notifikasi ajakan
+      in.removeExtra("ow_join");
+      mauJoin = true;
+      ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(14);
+      penjaga.postDelayed(() -> js("window.owJoinNotif&&owJoinNotif()"), 250);
     }
     if (in != null && in.getBooleanExtra("ow_install", false)) { // diketuk dari notifikasi "Update siap"
       in.removeExtra("ow_install");

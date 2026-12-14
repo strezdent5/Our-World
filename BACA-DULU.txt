@@ -1,3 +1,10 @@
+=== TOMBOL JOIN BARU + AJAKAN LEWAT NOTIFIKASI (versi ini) ===
+- Join hanya bisa ditekan selagi pasangan mendengarkan dan kita bukan pemutar duluan. Lima tampilan: belum bisa, siap, kamu duluan, ikut, ditemani.
+- Yang mulai memutar mengirim ajakan (paling sering 10 menit sekali): notifikasi HP dengan tombol Join / Nanti, atau popup kalau aplikasi sedang dibuka. Saat pasangan Join, yang duluan diberi tahu.
+- Push lewat jalur chat yang sama (field m = ajak / gabung). Native: OwAjak.java baru, OwService.notifyMusik, MainActivity.ambilJoin.
+- Id notifikasi musik dipindah 3 -> 6 (dulu sama dengan panggilan masuk).
+- Update BESAR. Belum diuji di HP asli; logika diuji dengan simulasi dua HP.
+
 === MUSIK TANPA JEDA KELUAR/MASUK + TOMBOL JOIN (versi ini) ===
 - Keluhan: musik di latar jadi pause sendiri tiap aplikasi dibuka lagi.
 - Native: OwWebView (menimpa layout Capacitor) tidak meneruskan status "tersembunyi" ke halaman selama layanan musik aktif; menggantikan trik "tampak" tiap 0,4 detik. Tekan kembali dua kali saat musik jalan = dikecilkan, bukan ditutup.
