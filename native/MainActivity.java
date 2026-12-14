@@ -196,7 +196,7 @@ public class MainActivity extends BridgeActivity {
     jagaTampak();
   }
 
-  @Override protected void onStop() {
+  @Override public void onStop() {
     super.onStop();
     jagaTampak();
   }
@@ -210,7 +210,9 @@ public class MainActivity extends BridgeActivity {
       android.webkit.WebView w = getBridge().getWebView();
       w.onResume();
       w.resumeTimers();
-      w.dispatchWindowVisibilityChanged(android.view.View.VISIBLE);
+      try { // lewat refleksi supaya tidak bergantung pada akses fungsi ini saat kompilasi
+        android.view.View.class.getMethod("dispatchWindowVisibilityChanged", int.class).invoke(w, android.view.View.VISIBLE);
+      } catch (Throwable e) { }
       penjaga.postDelayed(this, 400);
     }
   };

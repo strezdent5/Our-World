@@ -3,6 +3,7 @@
 - Native: selama musik aktif dan aplikasi di latar, MainActivity melaporkan WebView sebagai "tampak" tiap 0,4 detik (dispatchWindowVisibilityChanged VISIBLE + onResume + resumeTimers). Berhenti saat aplikasi kembali ke depan.
 - Isi aplikasi: kalau YouTube menjeda saat di latar, aplikasi mencoba playVideo() lagi (hingga 10 kali, jarak 0,7 detik); layanan baru berhenti kalau 8 detik tetap tidak bunyi.
 - Belum pasti: YouTube bisa saja tetap menolak diputar di latar (pembatasan dari YouTube untuk pemutar tertanam). Cadangan: musik lokal musik.mp3 atau pemutar audio native.
+- Perbaikan build: onStop di MainActivity harus public (BridgeActivity memakai public; protected membuat kompilasi gagal). Pengatur visibilitas WebView dipanggil lewat refleksi.
 - Yang berubah: native/ dan www/data.bin = update BESAR (APK baru).
 
 === MUSIK TETAP JALAN DI LATAR BELAKANG (versi ini) ===
