@@ -1,3 +1,8 @@
+=== MUSIK LATAR: LANJUTKAN JEDA DARI YOUTUBE (versi ini) ===
+- Penyebab (dari membaca kode, belum diuji di HP): di latar, halaman sengaja dibuat "tampak", sehingga document.hidden tidak pernah true. Akibatnya "lanjut paksa" tidak jalan, layanan musik berhenti, dan jeda otomatis bisa terkirim ke pasangan.
+- Perbaikan: latar/depan dibaca dari appStateChange (plugin App). Jeda yang tidak disengaja di latar dicoba lanjutkan sampai 20 kali dan tidak dikirim ke pasangan. Jeda dari tombol aplikasi, notifikasi, atau pasangan tetap berlaku.
+- Yang berubah hanya berkas www/data.bin (update kecil). data.bin di root repo tidak disentuh.
+
 === MUSIK: JEDA SESAAT DI LATAR TIDAK LAGI DIKIRIM + SINKRON MASUK TIDAK MENIMPA (versi ini) ===
 - Keluhan: saat user atau pasangan keluar/masuk aplikasi, musik YouTube seperti ter-refresh dan sering terjeda, baik sendiri maupun berdua.
 - Penyebab (dari membaca kode, belum diuji di HP): (1) YouTube menjeda sendiri di latar lebih dari 1,8 detik lalu dikirim ke pasangan sebagai jeda sungguhan; (2) sinkron pertama saat masuk memakai catatan lama di database (posisi lagu usang, termasuk catatan sendiri) sehingga lagu loncat atau dijeda; (3) saat HP di latar, tanda "saya di aplikasi" berhenti dikirim, jadi setelah 35 detik pasangan dikira tidak ada.
