@@ -1,3 +1,10 @@
+=== EKSPRESI KUCING LEBIH BERAGAM (versi ini) ===
+- Kucing putih dan oranye di kolom chat sekarang punya 12 ekspresi masing-masing. Simbol kecil (hati, tanda tanya, zz, dll) muncul sebentar.
+- Ekspresi mengikuti kejadian: bertemu/berpapasan = senang; lihat kupu-kupu = penasaran lalu semangat; gagal menangkap = kesal; kupu-kupu hinggap = kaget lalu senang; sebelum tidur = mengantuk; pasangan bergelantungan = cemas; selesai ditolong = malu/senang; pijakan hilang = kaget; habis pelukan atau diketuk = sayang.
+- Di luar kejadian, wajahnya santai bergantian. Saat berhenti kadang berdiri supaya wajahnya kelihatan.
+- Duduk, tidur, cuddle, dan adegan panik tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === TIGA EKSPRESI PANIK SI PUTIH (versi ini) ===
 - Ekspresi panik si putih diganti dengan 3 versi yang bergantian tiap adegan: mata > <, mata bulat dengan alis cemas, mata terpejam sedih.
 - Sprite LANGKAH putih kini 14 gambar (8-13 = panik); oranye tetap 10.
