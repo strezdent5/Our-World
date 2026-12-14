@@ -1,3 +1,9 @@
+=== PEMUTAR MUSIK: PENGAMAN MUAT ULANG + CATATAN KEJADIAN (versi ini) ===
+- Keluhan: saat keluar/masuk aplikasi, pemutar YouTube seperti ter-refresh sendiri dan lagu kadang terjeda.
+- Pengaman: ytShow() tidak lagi memuat ulang lagu kalau lagu sedang bunyi (ytBunyi()).
+- Catatan kejadian: pemutar mencatat muat lagu, pemutar dibuat ulang, stop saat keluar app, perubahan state, kirim/tarik dari pasangan, dan lanjut paksa. Terlihat di halaman Musik, buka bagian pengaturan, di bawah "Muat ulang pemutar" (ytLog). Dipakai untuk mencari penyebab sebenarnya kalau masih terjadi.
+- Yang berubah hanya berkas www/data.bin (update kecil kalau dipush terpisah). data.bin di root repo tidak disentuh.
+
 === NOTIFIKASI MUSIK GAYA SPOTIFY: PULAU / NOW BAR / NOTIFIKASI (versi ini) ===
 - Saat musik jalan di latar belakang, notifikasinya sekarang notifikasi media (MediaSession + MediaStyle): judul lagu, penyanyi, gambar lagu (dari YouTube), tombol Sebelumnya, Jeda/Putar, Berikutnya, dan tombol Buka musik. Mengetuk notifikasinya juga membuka halaman Musik.
 - HP yang punya pulau/Now Bar (HyperOS, One UI) menampilkannya sendiri dari MediaSession yang sama; HP yang tidak punya otomatis menampilkannya sebagai notifikasi biasa. Aplikasi tidak memilih sendiri, sistem HP yang memilih.
