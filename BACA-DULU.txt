@@ -1,3 +1,8 @@
+=== WAJAH PANIK SAAT HAMPIR JATUH (versi ini) ===
+- Saat bergelantungan dan menolong, ekspresi kucing berubah: putih mata berkaca-kaca, alis cemas, mulut mungil; oranye tetap cool dengan satu tetes keringat dan mulut sedikit tegang.
+- Gambar 9 dan 10 di sprite LANGKAH = panik bergelantungan dan cemas berdiri.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === DUDUK SALING BERHADAPAN (versi ini) ===
 - Setelah adegan ditolong, saat duduk (sebelum dan sesudah tempel pipi) kedua kucing sekarang saling berhadapan.
 - Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
