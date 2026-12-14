@@ -1,3 +1,8 @@
+=== SETELAH DITOLONG, BERMANJA (versi ini) ===
+- Setelah salah satu kucing ditarik naik, mereka duduk sebentar, lalu saling mendekat, menempel pipi, dan merem berdua (4 gambar baru), kemudian berpisah duduk lagi.
+- Cuddle yang lama (12 gambar) dan gerak lain tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === KUCING HAMPIR JATUH LALU DITOLONG (versi ini) ===
 - Adegan baru di kolom chat: kucing lompat ke bubble tapi kurang sampai, bergelantungan di sudutnya sambil panik, pasangannya datang, meraih, lalu menariknya naik. Selesai duduk berdua dengan hati.
 - Pertama muncul beberapa detik setelah chat dibuka (butuh bubble yang cukup lebar), lalu sesekali saja (jeda sekitar 1 menit lebih).
