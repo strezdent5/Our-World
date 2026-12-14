@@ -1,3 +1,10 @@
+=== KUCING SINKRON DI KEDUA HP (versi ini) ===
+- Kucing di kolom chat sekarang sama persis di HP kamu dan HP pasangan saat keduanya sedang membuka halaman Chat: pose, ekspresi, adegan (pelukan, hampir jatuh lalu ditolong, berantem, baikan, kupu-kupu) muncul bersamaan.
+- Cara kerja: HP slot 1 jadi "dalang" dan mengirim keadaan kucing sekitar 5 kali per detik lewat dokumen live (terenkripsi, sama seperti status online). HP slot 2 meniru. Posisi dikirim relatif terhadap bubble pesan, jadi tetap pas walau lebar layar berbeda.
+- Kalau hanya satu HP yang membuka chat, kucing tetap bergerak sendiri seperti biasa. Kiriman berhenti otomatis saat chat ditutup atau pasangan keluar dari chat.
+- Ketukan pada kucing di HP dalang memunculkan hati di kedua HP; di HP peniru hati muncul lokal saja.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === BUBBLE CHAT JADI RAK KUCING (versi ini) ===
 - Bubble teks, VN, foto, dan video jadi rak kayu; sebagian pesan teks berbentuk kotak berlubang. Stiker dan emoji besar diberi papan kecil.
 - Pesan sendiri biru muda dengan tulisan gelap. Latar chat tidak diubah.
