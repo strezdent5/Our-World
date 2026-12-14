@@ -406,7 +406,7 @@ setInterval(()=>{
  /* update isi: cek tiap 10 dtk (20 dtk kalau sedang gagal), langsung cek begitu aplikasi dibuka / internet kembali */
  if(baruNyambung||baruDibuka)otaTerakhir=0;
  if(!document.hidden&&t-otaTerakhir>=(otaGagal?20000:10000))cekOta();
- if(otaSiap&&window.OW_IN&&!callAktif()){otaSiap=null;toastOta('✨ update baru terpasang, memuat ulang…');setTimeout(()=>location.reload(),1400)}
+ if(otaSiap&&window.OW_IN&&!callAktif()&&!(window.owMusikJalan&&window.owMusikJalan())){otaSiap=null;toastOta('✨ update baru terpasang, memuat ulang…');setTimeout(()=>location.reload(),1400)}
 },2000);
 })();</script>
 </body></html>

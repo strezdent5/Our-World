@@ -62,6 +62,11 @@ public class MainActivity extends BridgeActivity {
     // Musik tetap jalan di latar belakang (layanan latar depan + notifikasi)
     @JavascriptInterface public void musikMulai(String judul) { OwMusic.mulai(c, judul); }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
+    // true selagi telepon berdering / tersambung: musik tidak boleh dipaksa bunyi
+    @JavascriptInterface public boolean sibuk() {
+      android.media.AudioManager am = (android.media.AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+      return am != null && am.getMode() != android.media.AudioManager.MODE_NORMAL;
+    }
     @JavascriptInterface public void musikInfo(String judul, String penyanyi, String id, boolean main, int pos, int dur) {
       OwMusic.info(c, judul, penyanyi, id, main, pos, dur);
     }
@@ -161,7 +166,11 @@ public class MainActivity extends BridgeActivity {
     Updater.wv = getBridge().getWebView();
   }
 
+  // jeda singkat setelah membuka dari notifikasi musik
+  private final android.os.Handler penjaga = new android.os.Handler(android.os.Looper.getMainLooper());
+
   @Override public void onDestroy() {
+    OwMusic.berhenti(this); // halaman (sumber suara) ikut mati, jadi notifikasinya juga
     if (inst == this) inst = null;
     Updater.wv = null;
     callAktif = false;
@@ -171,7 +180,6 @@ public class MainActivity extends BridgeActivity {
 
   @Override public void onResume() {
     super.onResume();
-    penjaga.removeCallbacks(tampak);
     OwService.fg = true;
     Updater.cur = this;
     ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(2);
@@ -210,32 +218,5 @@ public class MainActivity extends BridgeActivity {
     OwService.fg = false;
     Updater.cur = null;
     super.onPause();
-    // Saat musik aktif, jangan biarkan WebView ikut tidur supaya suara tidak putus
-    jagaTampak();
-  }
-
-  @Override public void onStop() {
-    super.onStop();
-    jagaTampak();
-  }
-
-  // Selama musik jalan di latar belakang, WebView terus dilaporkan "tampak" ke halaman. Kalau tidak,
-  // pemutar YouTube menganggap halamannya tersembunyi lalu menjeda dirinya sendiri.
-  private final android.os.Handler penjaga = new android.os.Handler(android.os.Looper.getMainLooper());
-  private final Runnable tampak = new Runnable() {
-    @Override public void run() {
-      if (!OwMusic.aktif || getBridge() == null || getBridge().getWebView() == null) return;
-      android.webkit.WebView w = getBridge().getWebView();
-      w.onResume();
-      w.resumeTimers();
-      try { // lewat refleksi supaya tidak bergantung pada akses fungsi ini saat kompilasi
-        android.view.View.class.getMethod("dispatchWindowVisibilityChanged", int.class).invoke(w, android.view.View.VISIBLE);
-      } catch (Throwable e) { }
-      penjaga.postDelayed(this, 400);
-    }
-  };
-  private void jagaTampak() {
-    penjaga.removeCallbacks(tampak);
-    if (OwMusic.aktif) penjaga.post(tampak);
   }
 }

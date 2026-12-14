@@ -13,6 +13,9 @@ if ! grep -q "androidx.core.content.FileProvider" $f; then
 fi
 mkdir -p android/app/src/main/res/xml
 cp native/file_paths.xml android/app/src/main/res/xml/file_paths.xml
+# Menimpa layout bawaan Capacitor supaya memakai OwWebView (musik tidak terjeda saat keluar/masuk aplikasi)
+mkdir -p android/app/src/main/res/layout
+cp native/capacitor_bridge_layout_main.xml android/app/src/main/res/layout/capacitor_bridge_layout_main.xml
 for k in RECORD_AUDIO CAMERA POST_NOTIFICATIONS WAKE_LOCK REQUEST_INSTALL_PACKAGES; do
   grep -q "android.permission.$k" $f || { echo "GAGAL PASANG IZIN: $k"; exit 1; }
 done

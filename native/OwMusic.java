@@ -199,6 +199,12 @@ public class OwMusic extends Service {
     }
   }
 
+  // aplikasi ditutup paksa dari daftar aplikasi terbaru: hentikan layanan
+  @Override public void onTaskRemoved(Intent rootIntent) {
+    stopSelf();
+    super.onTaskRemoved(rootIntent);
+  }
+
   @Override public void onDestroy() {
     aktif = false;
     try { if (kunci != null && kunci.isHeld()) kunci.release(); } catch (Exception e) { }

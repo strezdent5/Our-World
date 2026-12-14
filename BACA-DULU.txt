@@ -1,3 +1,11 @@
+=== MUSIK TANPA JEDA KELUAR/MASUK + TOMBOL JOIN (versi ini) ===
+- Keluhan: musik di latar jadi pause sendiri tiap aplikasi dibuka lagi.
+- Native: OwWebView (menimpa layout Capacitor) tidak meneruskan status "tersembunyi" ke halaman selama layanan musik aktif; menggantikan trik "tampak" tiap 0,4 detik. Tekan kembali dua kali saat musik jalan = dikecilkan, bukan ditutup.
+- Aturan pause: hanya tombol (aplikasi, notifikasi, atau pasangan yang tersambung) yang menjeda. Jeda lain langsung dibunyikan lagi, kecuali sedang telepon.
+- Join: tiap HP memutar sendiri sampai menekan Join di pemutar. Sesudah itu kendali bersama. Data per HP: yt2_ROOM_<slot>. Tombol "Sinkron: Aktif" dihapus.
+- Video YouTube tidak bisa disentuh (supaya tidak terjeda tak sengaja).
+- Update BESAR (native/, index.html, data.bin). Belum diuji di HP asli; logika diuji dengan simulasi dua HP.
+
 === MUSIK LATAR: LANJUTKAN JEDA DARI YOUTUBE (versi ini) ===
 - Penyebab (dari membaca kode, belum diuji di HP): di latar, halaman sengaja dibuat "tampak", sehingga document.hidden tidak pernah true. Akibatnya "lanjut paksa" tidak jalan, layanan musik berhenti, dan jeda otomatis bisa terkirim ke pasangan.
 - Perbaikan: latar/depan dibaca dari appStateChange (plugin App). Jeda yang tidak disengaja di latar dicoba lanjutkan sampai 20 kali dan tidak dikirim ke pasangan. Jeda dari tombol aplikasi, notifikasi, atau pasangan tetap berlaku.
