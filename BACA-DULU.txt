@@ -1,3 +1,9 @@
+=== NAIK TURUN SATU PER SATU + KESAKITAN KALAU JATUH JAUH (versi ini) ===
+- Saat naik atau turun, kucing singgah di tiap bubble yang dilewati (jalan sendiri, mendatangi pasangan, menolong, sesudah digeser).
+- Jatuh atau dilepas dari tempat tinggi: mendarat di bubble pertama di bawahnya. Lebih dari 120 px = kesakitan, lalu pasangannya datang menenangkan.
+- Batasnya bisa diubah di JAUH pada bagian kucing.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === PINDAHKAN KUCING KE BUBBLE PILIHAN (versi ini) ===
 - Bubble kotak berlubang: jembatan dan pijakan kucing ada di atas kotak.
 - Kucing bisa digeser ke bubble mana pun; bubble tujuan diberi garis pink, dan kucing betah di situ sekitar 2 menit.
