@@ -1,3 +1,9 @@
+=== AJAKAN JOIN TIDAK LAGI MUNCUL SESUDAH PASANGAN MENUTUP APLIKASI (versi ini) ===
+- Penyebab: catatan "sedang memutar" yang tertinggal di database masih dianggap berlaku sampai 45 detik sesudah aplikasi ditutup.
+- Perbaikan: ajakan dan tombol Join baru aktif kalau catatan pasangan terbukti diperbarui sejak aplikasi ini dibuka, paling lama 25 detik yang lalu. Akibatnya ajakan yang benar muncul beberapa detik lebih lambat (sekitar 8-16 detik).
+- Notifikasi ajakan yang sudah terlanjur terkirim tetap ada di HP pasangan; kalau diketuk, tampil "lagi nggak dengerin musik".
+- Yang berubah hanya www/data.bin (update kecil). Belum diuji di HP asli.
+
 === JOIN BEBAS + TANPA PULAU BUATAN (versi ini) ===
 - Siapa pun bisa Join ke siapa pun yang sedang mendengarkan (tidak peduli siapa duluan). "Keluar" bisa ditekan di kedua HP (field k/jid).
 - Tombol Join dipindah ke bawah tombol Acak.
