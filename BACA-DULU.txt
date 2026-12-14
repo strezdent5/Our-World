@@ -1,3 +1,9 @@
+=== KUCING HAMPIR JATUH LALU DITOLONG (versi ini) ===
+- Adegan baru di kolom chat: kucing lompat ke bubble tapi kurang sampai, bergelantungan di sudutnya sambil panik, pasangannya datang, meraih, lalu menariknya naik. Selesai duduk berdua dengan hati.
+- Pertama muncul beberapa detik setelah chat dibuka (butuh bubble yang cukup lebar), lalu sesekali saja (jeda sekitar 1 menit lebih).
+- Kalau bubble hilang atau digulir keluar layar, adegan berhenti sendiri. Gerak lama tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === ANIMASI JALAN KUCING BARU (versi ini) ===
 - Kucing putih dan oranye di kolom chat memakai animasi jalan baru (6 gambar), kakinya melangkah bergantian. Dipakai saat berjalan dan memanjat.
 - Pose berdiri, lompat, duduk, tidur, cuddle, dan terkam kupu-kupu tidak berubah.
