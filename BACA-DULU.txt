@@ -1,3 +1,9 @@
+=== ACAK SELALU BARU (versi ini) ===
+- Penyebab monoton: angka acak disimpan tetap (music.shuf), jadi urutannya sama tiap hari.
+- Kalau Acak aktif, play pertama sesudah aplikasi dibuka langsung memilih lagu acak (bukan lagu pertama). Urutan berikutnya baru tiap aplikasi dibuka dan tiap satu putaran habis.
+- Jeda lalu play lagi tetap melanjutkan lagu yang sama. Memilih lagu dari daftar tetap memutar lagu itu. Saat tersambung (Join), play tidak melompat.
+- Yang berubah hanya www/data.bin (update kecil). Belum diuji di HP asli.
+
 === AJAKAN JOIN TIDAK LAGI MUNCUL SESUDAH PASANGAN MENUTUP APLIKASI (versi ini) ===
 - Penyebab: catatan "sedang memutar" yang tertinggal di database masih dianggap berlaku sampai 45 detik sesudah aplikasi ditutup.
 - Perbaikan: ajakan dan tombol Join baru aktif kalau catatan pasangan terbukti diperbarui sejak aplikasi ini dibuka, paling lama 25 detik yang lalu. Akibatnya ajakan yang benar muncul beberapa detik lebih lambat (sekitar 8-16 detik).
