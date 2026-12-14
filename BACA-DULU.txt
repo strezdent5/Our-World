@@ -1,3 +1,8 @@
+=== KUCING MANJA-MANJAAN (versi ini) ===
+- Adegan baru di kolom chat (12 gambar): nempel, ngobrol, dielus, dicium, dipeluk, lalu ketiduran.
+- Muncul saat kucing oranye menghampiri si putih, bergantian dengan pelukan lama. Ukuran dan warna disamakan dengan kucing yang sudah ada.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === TELAT DITOLONG, BERANTEM, BAIKAN (versi ini) ===
 - Adegan hampir jatuh muncul kira-kira tiap 1 menit selama chat terbuka.
 - Biasanya pasangan datang menolong. Sesekali telat: kucing jatuh, mereka berantem (2 versi bergantian), ngambek, lalu baikan dan tidur bareng.
