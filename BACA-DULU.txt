@@ -1,3 +1,8 @@
+=== ANJING DIGANTI SPRITE BARU (versi ini) ===
+- Gambar anjing galak (tamu di kolom chat) diganti sprite baru yang lebih imut tapi tetap seram: mata besar merah, alis galak, taring, dan kalung berduri.
+- 6 frame jalan, sel tetap 252x264 dengan posisi kaki yang sama, jadi kode adegan anjing tidak berubah. Latar transparan, tanpa garis tepi hitam.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri). data.bin di root repo tidak disentuh.
+
 === ANJING GALAK + KUCING NAIK SATU PER SATU (versi ini) ===
 - Kalau kedua kucing cukup lama di bawah (sekitar 25 detik), anjing datang dari kiri atau kanan. Kucing naik ke bubble teratas yang kelihatan: si putih duluan, si oren menyusul menjaganya.
 - Di atas mereka berpelukan: si oren merangkul dengan wajah cool, si putih cemas imut. Anjing tengok kiri kanan lalu pergi.
