@@ -1,3 +1,8 @@
+=== TIGA EKSPRESI PANIK SI PUTIH (versi ini) ===
+- Ekspresi panik si putih diganti dengan 3 versi yang bergantian tiap adegan: mata > <, mata bulat dengan alis cemas, mata terpejam sedih.
+- Sprite LANGKAH putih kini 14 gambar (8-13 = panik); oranye tetap 10.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === WAJAH PANIK SAAT HAMPIR JATUH (versi ini) ===
 - Saat bergelantungan dan menolong, ekspresi kucing berubah: putih mata berkaca-kaca, alis cemas, mulut mungil; oranye tetap cool dengan satu tetes keringat dan mulut sedikit tegang.
 - Gambar 9 dan 10 di sprite LANGKAH = panik bergelantungan dan cemas berdiri.
