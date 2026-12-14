@@ -1,3 +1,10 @@
+=== POSE BERBURU BARU (versi ini) ===
+- Animasi terkam kupu-kupu di kolom chat memakai gambar baru, 5 pose per kucing (putih dan oranye): siaga, merunduk ancang-ancang (tanda seru), mulai lari, melompat, lalu mendarat berdebu.
+- Pose mendarat bertahan sekitar 0,7 detik sebelum kucing duduk lagi. Pose lama (sprite jalan yang ditekuk lewat CSS) tidak dipakai lagi untuk adegan ini.
+- Ukuran dan warna disamakan dengan kucing yang sudah ada.
+- Gerak lain (jalan, lompat, memanjat, duduk, tidur, cuddle, hampir jatuh) tidak berubah.
+- Yang berubah hanya berkas www/data.bin (update kecil, HP mengunduh sendiri).
+
 === KUCING TIDAK LAGI DISINKRON (versi ini) ===
 - Kucing di kolom chat sekarang berjalan sendiri-sendiri di tiap HP. Tidak ada lagi kiriman keadaan kucing antar HP, jadi kucing tidak "teleport" karena tampilan chat di dua HP berbeda.
 - Gerak kucing tidak berubah: jalan, lompat, memanjat bubble, duduk, tidur, pelukan, terkam kupu-kupu, hampir jatuh lalu ditolong, ekspresi, dan ketuk = hati. Hanya sinkronnya yang dimatikan.
