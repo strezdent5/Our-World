@@ -489,3 +489,8 @@ CATATAN
 - Khusus akun abii: tombol "VC biasa" saat video call virtual. "Balik ke avatar" untuk kembali.
 - HP pasangan ditanya Terima dulu. Kalau dicentang "Jangan tanya lagi", tersimpan di database dan berikutnya langsung pindah (bisa dicabut lewat tombol 🎭 di HP itu).
 - Pasang APK baru di KEDUA HP.
+
+=== 2026-12-15: HAPUS IKON SPEAKER DI HEADER ===
+- Tombol ikon speaker (toggle musik latar) di samping ikon ⚙️ pengaturan sudah dihapus total dari kode (bukan cuma disembunyikan).
+- Musik latar tetap otomatis jalan seperti biasa; cuma tombolnya yang hilang dari tampilan, tidak ada lagi di manapun.
+- Perubahan hanya di www/data.bin (update kecil, tidak perlu build APK baru).
