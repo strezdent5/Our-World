@@ -499,3 +499,7 @@ CATATAN
 - Tombol ikon speaker (toggle musik latar) di samping ikon ⚙️ pengaturan sudah dihapus total dari kode (bukan cuma disembunyikan).
 - Musik latar tetap otomatis jalan seperti biasa; cuma tombolnya yang hilang dari tampilan, tidak ada lagi di manapun.
 - Perubahan hanya di www/data.bin (update kecil, tidak perlu build APK baru).
+
+=== 2026-12-15: PRATINJAU DESAIN ALBUM BARU (BELUM DIPASANG DI APLIKASI) ===
+- Ditambahkan desain/album-redesign-preview.html: prototipe satu file HTML untuk rencana tampilan baru tab Album (latar kertas, timeline dengan penanda bulan, foto miring dengan selotip dan stiker, bingkai menyesuaikan foto lanskap/potret, panel Hias lebih lega). Foto di sini hanya gradasi warna pengganti.
+- Ini HANYA berkas referensi. Aplikasi belum berubah: www/ dan native/ tidak disentuh, jadi tidak memicu build APK dan tidak ada update isi. Langkah berikutnya: terjemahkan desain ini ke kode Album di dalam www/data.bin.

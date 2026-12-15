@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our World – Redesain Album</title>
+<meta name="claude:search" content="Pratinjau redesain tab Album aplikasi pasangan Our World. Timeline foto bergaya scrapbook dengan bingkai, stiker, dan mode Hias. Empat kondisi layar bisa dipilih. Bernuansa kertas krem dan biru indigo.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--card:#FFFEFB;--ink:#24324B;--mute:#6B7A96;--ind:#536FAE;--navy:#263A68;--pow:#E8EEF9;--coral:#E99A8E;--peach:#F5C9A8;--yel:#EBCB78;--tint:#E99A8E;--shell:#DDE3EE}
+@media(prefers-color-scheme:dark){:root{--shell:#151B28}}
+:root[data-theme=dark]{--shell:#151B28}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--shell);font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);gap:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px 10px 0}
+.tabs button{font:700 12px 'DM Sans';border:0;border-radius:999px;padding:9px 13px;background:#fff;color:var(--navy);cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--navy);color:#fff}
+.phone{position:relative;width:min(390px,100%);flex:1;max-height:780px;min-height:560px;background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(20,30,60,.18)}
+.scroll{height:100%;overflow-y:auto;padding:0 18px 120px;background-image:radial-gradient(#d9d3c4 .8px,transparent .8px);background-size:14px 14px;scroll-behavior:smooth}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px}
+.logo{width:32px;height:32px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;font-size:15px}
+.gear{width:38px;height:38px;border-radius:50%;background:var(--card);border:0;font-size:16px;box-shadow:0 1px 4px rgba(38,58,104,.12)}
+h1{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.sub{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.5}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 2px;scrollbar-width:none}
+.chip{flex:none;border:0;border-radius:999px;height:36px;padding:0 14px;font:700 12.5px 'DM Sans';background:var(--card);color:var(--mute);box-shadow:0 1px 3px rgba(38,58,104,.1)}
+.chip.on{background:var(--ind);color:#fff}
+.chip small{opacity:.7;margin-left:5px;font-weight:500}
+.act{display:flex;gap:8px;margin-top:12px}
+.btn{height:44px;border:0;border-radius:14px;padding:0 18px;font:700 13.5px 'DM Sans';background:var(--card);color:var(--navy);box-shadow:0 1px 4px rgba(38,58,104,.12)}
+.btn.p{background:var(--ind);color:#fff}
+.line{position:relative;margin-top:22px}
+.line::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #b9c6e3;transform:translateX(-1px)}
+.mon{position:relative;display:flex;justify-content:center;margin:10px 0 14px}
+.mon span{background:var(--navy);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:6px 14px}
+.row{position:relative;display:flex;margin-bottom:30px}
+.row.r{justify-content:flex-end}
+.row::after{content:"";position:absolute;top:34px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--coral);border:3px solid var(--bg)}
+.cell{width:calc(50% + 34px);position:relative}
+.row.l .cell{margin-left:-6px}.row.r .cell{margin-right:-6px}
+.fr{position:relative;transition:transform .25s;--rot:-2deg;transform:rotate(var(--rot))}
+.row.r .fr{--rot:2deg}
+.tape{position:absolute;top:-9px;left:50%;width:58px;height:18px;margin-left:-29px;background:rgba(245,201,168,.85);transform:rotate(-4deg);z-index:2;border-radius:2px}
+.ph{aspect-ratio:var(--ar,4/5);position:relative;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:30px}
+.fr.kotak{background:var(--card);padding:8px;border-radius:6px;box-shadow:0 6px 16px rgba(38,58,104,.18)}
+.fr.kotak .ph{border-radius:3px}
+.fr.pol{background:var(--card);padding:8px 8px 34px;box-shadow:0 6px 16px rgba(38,58,104,.18)}
+.fr.awan{background:var(--card);padding:10px;border-radius:30px;box-shadow:0 6px 16px rgba(38,58,104,.18),inset 0 0 0 3px var(--pow)}
+.fr.awan .ph{border-radius:22px}
+.fr.stamp{background:var(--tint);padding:12px;-webkit-mask:radial-gradient(circle 6px at 6px 6px,#0000 98%,#000) -6px -6px/12px 12px;mask:radial-gradient(circle 6px at 6px 6px,#0000 98%,#000) -6px -6px/12px 12px;filter:drop-shadow(0 5px 8px rgba(38,58,104,.2))}
+.date{font:600 19px 'Caveat',cursive;color:var(--ind);text-align:center;margin-top:8px}
+.fr.pol .date{position:absolute;left:0;right:0;bottom:6px;margin:0}
+.stk{position:absolute;font-size:24px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.edit .fr{outline:2px dashed var(--ind);outline-offset:6px;border-radius:10px}
+.nav{position:absolute;left:14px;right:14px;bottom:14px;height:63px;border-radius:24px;background:var(--navy);display:flex;align-items:center;justify-content:space-around;color:#b8c4e0;font-size:11px;font-weight:700;box-shadow:0 8px 20px rgba(38,58,104,.3);transition:transform .3s}
+.nav div{display:grid;place-items:center;gap:1px;min-width:48px;min-height:44px}
+.nav div b{font-size:18px}
+.nav .a{color:#fff;background:rgba(255,255,255,.14);border-radius:16px;padding:4px 12px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px 18px;box-shadow:0 -8px 24px rgba(38,58,104,.2);transform:translateY(105%);transition:transform .3s}
+.edit .sheet{transform:none}
+.edit .nav{transform:translateY(130%)}
+.sh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.sh .btn{height:38px;padding:0 16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.seg button{height:44px;border:0;border-radius:13px;font:700 13px 'DM Sans';background:var(--pow);color:var(--mute)}
+.seg button.on{background:var(--navy);color:#fff}
+.grid{display:grid;gap:8px}
+.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.opt{height:48px;border:2px solid transparent;border-radius:13px;background:var(--pow);display:grid;place-items:center;font:700 11.5px 'DM Sans';color:var(--navy)}
+.opt.on{border-color:var(--ind);background:#fff}
+.sw{display:flex;gap:9px;justify-content:space-between;margin:12px 0}
+.sw i{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9d2e6}
+.sw i.on{box-shadow:0 0 0 2px var(--navy)}
+.ctl{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.ctl .opt{font-size:12px;height:47px}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs">
+ <button data-s="top" class="on">1. Atas</button><button data-s="scroll">2. Di-scroll</button><button data-s="frame">3. Hias: bingkai</button><button data-s="deco">4. Hias: hiasan</button><button id="ori">↺ Tukar lanskap/potret</button>
+</div>
+<div class="phone" id="phone">
+ <div class="scroll" id="sc">
+  <div class="top"><div class="brand"><div class="logo">♥</div>Our World</div><button class="gear" aria-label="Pengaturan">⚙</button></div>
+  <h1>Album Kenangan</h1>
+  <p class="sub">Perjalanan kita, dari yang pertama sampai yang terbaru~</p>
+  <div class="chips"><button class="chip on">Semua<small>4</small></button><button class="chip">Our First Moments<small>2</small></button><button class="chip">Silly Memories<small>2</small></button></div>
+  <div class="act"><button class="btn" id="hias">🎀 Hias</button><button class="btn p">+ Foto</button></div>
+  <div class="line">
+   <div class="mon"><span>Mei 2003</span></div>
+   <div class="row l"><div class="cell"><div class="fr awan"><div class="tape"></div><div class="ph" style="--ar:9/16;background:linear-gradient(160deg,#2a2f3d,#15171f)">💬</div><span class="stk" style="top:-12px;right:-8px">🌸</span><span class="stk" style="bottom:12px;left:-10px">🌼</span><div class="date">03-05-2003</div></div></div></div>
+   <div class="mon"><span>Februari 2004</span></div>
+   <div class="row r"><div class="cell"><div class="fr kotak"><div class="tape"></div><div class="ph" style="--ar:4/3;background:linear-gradient(160deg,#8ec5d6,#e7c9a8)">🥰</div><span class="stk" style="bottom:20px;right:-10px">🎀</span><div class="date">14-02-2004</div></div></div></div>
+   <div class="mon"><span>Agustus 2005</span></div>
+   <div class="row l"><div class="cell"><div class="fr stamp"><div class="ph" style="--ar:3/2;background:linear-gradient(160deg,#9fd0d8,#f0b9b0)">📷</div><span class="stk" style="bottom:-6px;right:-6px">🦋</span><div class="date" style="color:#fff">17-08-2005</div></div></div></div>
+   <div class="mon"><span>Januari 2006</span></div>
+   <div class="row r"><div class="cell"><div class="fr pol"><div class="tape"></div><div class="ph" style="background:linear-gradient(160deg,#243a5c,#d9a066)">🍹</div><span class="stk" style="top:-14px;right:-8px">⭐</span><div class="date">09-01-2006</div></div></div></div>
+  </div>
+ </div>
+ <div class="nav"><div><b>⌂</b>Home</div><div class="a"><b>▣</b>Album</div><div><b>◌</b>Chat</div><div><b>♪</b>Musik</div><div><b>◈</b>Main</div></div>
+ <div class="sheet" id="sheet">
+  <div class="sh"><span>Awal mula cerita kita</span><button class="btn p" id="done">Selesai</button></div>
+  <div class="seg"><button id="sb" class="on">Bingkai</button><button id="sd">Hiasan (2)</button></div>
+  <div id="pf">
+   <p class="sub" style="margin:0 0 8px">Bingkai menyesuaikan foto lanskap, potret, atau persegi secara otomatis.</p><div class="grid g4"><div class="opt on">Awan</div><div class="opt">Kotak</div><div class="opt">Perangko</div><div class="opt">Polaroid</div></div>
+   <div class="sw"><i style="background:#fff"></i><i style="background:#cfe0fb"></i><i style="background:#5b8fe0"></i><i class="on" style="background:#f8b6c8"></i><i style="background:#f9a95b"></i><i style="background:#f5d86a"></i></div>
+  </div>
+  <div id="pd" class="hide">
+   <div class="grid g6"><div class="opt">🌸</div><div class="opt">🌼</div><div class="opt on">🎀</div><div class="opt">🦋</div><div class="opt">💗</div><div class="opt">⭐</div></div>
+   <div class="sw"><i style="background:#fff"></i><i style="background:#cfe0fb"></i><i style="background:#5b8fe0"></i><i class="on" style="background:#f8b6c8"></i><i style="background:#f9a95b"></i><i style="background:#f5d86a"></i></div>
+  </div>
+  <div class="ctl"><div class="opt">− Kecil</div><div class="opt">+ Besar</div><div class="opt">↻ Putar</div><div class="opt">Depan</div><div class="opt" style="color:#c0463f">Hapus</div></div>
+ </div>
+</div>
+<script>
+var ph=document.getElementById('phone'),sc=document.getElementById('sc');
+function show(s){
+ document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});
+ var edit=s==='frame'||s==='deco';
+ ph.classList.toggle('edit',edit);
+ sc.scrollTop=(s==='scroll')?420:0;
+ if(edit){pick(s==='frame')}
+}
+function pick(f){
+ document.getElementById('pf').classList.toggle('hide',!f);
+ document.getElementById('pd').classList.toggle('hide',f);
+ document.getElementById('sb').classList.toggle('on',f);
+ document.getElementById('sd').classList.toggle('on',!f);
+}
+document.getElementById('tabs').onclick=function(e){if(e.target.dataset.s)show(e.target.dataset.s)};
+document.getElementById('hias').onclick=function(){show('frame')};
+document.getElementById('ori').onclick=function(){document.querySelectorAll('.ph').forEach(function(p){p.style.setProperty('--ar',(p.offsetHeight/p.offsetWidth).toFixed(3))})};
+document.getElementById('done').onclick=function(){show('top')};
+document.getElementById('sb').onclick=function(){pick(true)};
+document.getElementById('sd').onclick=function(){pick(false)};
+document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on')}});
+document.querySelectorAll('.opt,.sw i').forEach(function(o){o.onclick=function(){var p=o.parentNode;p.querySelectorAll(':scope>.on').forEach(function(x){x.classList.remove('on')});o.classList.add('on')}});
+</script>
+</body>
+</html>
