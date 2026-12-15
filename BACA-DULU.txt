@@ -1,3 +1,9 @@
+=== BAR BAWAH: PIL PUTIH BULAT PENUH, TOMBOL AKTIF NAVY (versi ini, belum dipush) ===
+- Bentuk: pil melayang bulat penuh (jarak 12px dari samping, 10px dari bawah + area aman layar). Tombol aktif tidak lagi menonjol ke atas; ia duduk di dalam pil dengan jarak sama di semua sisi.
+- Warna: pil putih bersih dengan garis tipis biru muda, tombol aktif navy (#14173f) berteks putih, tab nonaktif abu-biru (#6b7399). Badge pesan belum dibaca mengikuti warna latar pil.
+- Ikon 24px; --nav tetap 96px. Aturan lama di blok "HOME ROMBAK" (body nav ...) diganti, tidak ada blok baru.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Belum diuji di HP asli.
+
 === HOME DIROMBAK: ATAS SEPERTI DESAIN + ALBUM + DENGERIN BARENG + MENU BULAT + NAV MELAYANG (versi ini, belum dipush) ===
 - Atas: header memakai ikon aplikasi (hati biru, dari icon-192.png, ditanam sebagai data URI) + "Our World", tombol suara (oranye saat mati), tombol pengaturan. Judul dengan hati oranye miring, subjudul dengan hati oranye miring, dan SATU foto berdua berbentuk hati (miring kanan, tanpa bingkai putih) dengan percikan garis, lingkaran biru di belakang, dan tombol kamera. Tombol besar "Ganti foto profilku" dihapus.
 - Foto berdua disimpan di S.prof[3] (baru; ikut sinkron dan unggah foto lewat photos() dan forceMine()). Kalau belum diganti, tampil favorit-potret1.jpg. Foto profil pribadi S.prof[1]/[2] tetap dipakai avatar chat dan tidak diubah.
