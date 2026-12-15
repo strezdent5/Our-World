@@ -1,3 +1,9 @@
+=== HOME SATU LAYAR (TANPA SCROLL) + SINKRON PINDAH KE PENGATURAN (versi ini, belum dipush) ===
+- Isi Home dibungkus #hmIn dan dipadatkan (hero, kartu Album, kartu Dengerin Bareng, menu bulat). Fungsi owFit() mengukur ruang antara header dan nav melayang lalu menskalakan #hmIn (transform scale 0.6-1.1x) supaya semuanya pas di satu layar. Jalan lagi saat layar diputar/diubah, saat pindah ke Home, dan saat font siap. Body Home tidak bisa di-scroll lagi.
+- Kotak status sinkron ("Sinkron terakhir... / Sinkron sekarang") dan tautan "Jadikan data HP ini yang utama" dihapus dari Home. Elemen #syncbox tetap ada di wadah tersembunyi #syncHold (supaya syncLabel() tidak error) dan dipindah ke menu Pengaturan (ikon gear) saat dibuka lewat owGear(); dikembalikan lewat owSyncBack() saat menu ditutup. Tombol "Jadikan data HP ini yang utama" memang sudah ada di menu Pengaturan.
+- Warna, bentuk, dan fungsi kartu tidak diubah; hanya jarak, tinggi foto album (92px), ukuran ikon menu (50px), dan tinggi hero yang dipadatkan.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer pada 360x640, 360x740, 390x844, 412x915; belum diuji di HP asli.
+
 === FOTO BERDUA DI HATI: BISA DIKECILKAN SUPAYA TIDAK TERPOTONG (versi ini, belum dipush) ===
 - Keluhan: wajah terpotong di bentuk hati.
 - Di layar "Atur foto berdua": slider zoom sekarang bisa sampai 0.4x (dulu minimal pas bingkai), jadi foto bisa dikecilkan dan digeser bebas. Ada garis dan bayangan bentuk hati sebagai panduan area yang benar-benar tampil di Home. Tepi yang kosong diisi foto yang sama diburamkan saat disimpan.
