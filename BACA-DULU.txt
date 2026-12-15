@@ -1,3 +1,15 @@
+=== HOME DIROMBAK: ATAS SEPERTI DESAIN + ALBUM + DENGERIN BARENG + MENU BULAT + NAV MELAYANG (versi ini, belum dipush) ===
+- Atas: header memakai ikon aplikasi (hati biru, dari icon-192.png, ditanam sebagai data URI) + "Our World", tombol suara (oranye saat mati), tombol pengaturan. Judul dengan hati oranye miring, subjudul dengan hati oranye miring, dan SATU foto berdua berbentuk hati (miring kanan, tanpa bingkai putih) dengan percikan garis, lingkaran biru di belakang, dan tombol kamera. Tombol besar "Ganti foto profilku" dihapus.
+- Foto berdua disimpan di S.prof[3] (baru; ikut sinkron dan unggah foto lewat photos() dan forceMine()). Kalau belum diganti, tampil favorit-potret1.jpg. Foto profil pribadi S.prof[1]/[2] tetap dipakai avatar chat dan tidak diubah.
+- Tombol kamera = Ganti foto berdua. Tombol pengaturan membuka: Ganti foto berdua, Ganti foto profil chat (foto pribadi HP ini), Jadikan data HP ini yang utama. Pemilihan target lewat owPick(t) / owCropT.
+- Dua hati oranye kecil digambar ulang bergaya spidol (SVG, class dh d1/d2) dan percikan tiga garis (class spk) disamakan dengan desain.
+- Album: tiga foto terbaru berderet dengan tombol panah ke halaman Album. Judul "Album kita / Lihat semua" dan keterangan jumlah foto dihapus dari tampilan.
+- Kartu "Dengerin Bareng" di Home ikut status Join di halaman Musik lewat owHomeJoin() yang dipanggil dari gabUI(). Ketuk kartu = buka Musik; tombol Join/Keluar = mGabung().
+- Menu: 8 tombol bulat berwarna. Badge pesan belum dibaca tetap (bdgH).
+- Navigasi bawah: pil navy melayang dengan tombol aktif biru, berlaku di SEMUA halaman; --nav jadi 96px. Warna indigo baru hanya di Home, halaman lain belum dirombak.
+- Kode lama (kartu biru greet/duo, sec Album kita, menu .m) dihapus dari markup Home; $('#hg') dijaga supaya tidak error. Sinkron dan "Jadikan data HP ini yang utama" di bawah Home tetap ada.
+- Yang berubah hanya www/data.bin (update kecil). Diuji di Chromium komputer, belum diuji di HP asli.
+
 === EDITOR: ZOOM + WARNA LATAR BARU (versi ini) ===
 - Zoom di layar edit: cubit dua jari, ketuk dua kali, atau tombol kaca pembesar (2x, 3x, kembali). Saat mode Coret, dua jari memperbesar/menggeser, satu jari mencoret. Hasil kiriman tidak ikut terpotong oleh zoom.
 - Latar layar edit jadi biru lembut yang lebih pekat.
