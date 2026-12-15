@@ -515,3 +515,9 @@ CATATAN
 - Permintaan: foto lanskap ikut selang-seling kiri-kanan seperti foto potret, tidak lagi lebar penuh di tengah.
 - Di owAr() baris yang menambah kelas "wide" pada baris foto dihapus, dan aturan CSS .arow.wide di blok <style id="owAlb3"> dihapus. Bingkai tetap menyesuaikan bentuk foto (lanskap lebih lebar, potret lebih tinggi) lewat rasio gambar.
 - Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer 390x844 dengan foto asli, belum diuji di HP asli.
+
+=== 2026-12-15: ALBUM: UKURAN POTRET DAN LANSKAP DISEIMBANGKAN ===
+- Permintaan: ukuran foto potret dan lanskap jangan jauh berbeda.
+- Di owAr(): rasio foto dibatasi 0,75-1,33 (sebelumnya 0,45-1,8), dan lebar kartu (.acell) disesuaikan lewat sqrt(rasio)/1,07 dikali (50% + 18px), jadi luas kartu hampir sama: lanskap sedikit lebih lebar, potret sedikit lebih sempit. Foto dipotong dengan object-position 50% 30% supaya wajah di bagian atas tidak terpotong.
+- Catatan: foto yang sangat tinggi (mis. screenshot chat) sekarang terpotong di timeline; isi lengkapnya tetap utuh di kartu detail (memOpen). Zig-zag kiri-kanan dan bingkai otomatis tidak berubah.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer 390x844 dengan foto asli, belum diuji di HP asli.
