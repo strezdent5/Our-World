@@ -1,3 +1,9 @@
+=== ALBUM EDITOR: DESAIN SLIDER KEMIRINGAN & UKURAN DIGANTI (versi ini, belum dipush) ===
+- Permintaan: bar geser untuk kemiringan dan ukuran kurang bagus.
+- Semua slider di editor (kemiringan foto, ukuran hiasan, kemiringan hiasan) sekarang berjalur tebal membulat dengan isian biru sampai posisi sekarang, pegangan bulat putih berlingkar biru, dan tombol bulat putih "-" dan "+" di kiri-kanan untuk menggeser sedikit demi sedikit (kemiringan foto 1 derajat per ketuk, lainnya 1 satuan).
+- Kode: fungsi baru owEdSl (membungkus tiap input range saat panel digambar), owEdPct (isian biru lewat variabel --p), owEdNudge (tombol - dan +); owEdPanel memanggil owEdSl di akhir; blok CSS slider di #owEd diganti. Nilai dan penyimpanan (owEdSet, S.mem[i].ed) tidak diubah.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo, debug.keystore, OTA.json, dan VERSION tidak disentuh. Diuji di Chromium komputer 390x844 (klik - dan + mengubah nilai); belum diuji di HP asli.
+
 === ALBUM: TAMPILAN EDIT DISENADA DENGAN HOME (versi ini, belum dipush) ===
 - Permintaan: tampilan edit di Album kurang disukai; dibuat senada dengan Home.
 - Editor foto (#owEd): latar gradasi biru muda + dua lingkaran lembut seperti Home; header transparan dengan tombol Batal (pil putih) dan Simpan (pil biru berbayang bayangan); judul tebal navy. Tab "Foto & bingkai" / "Hiasan" jadi pil putih dengan tab aktif navy (sama seperti bar bawah). Panel pengaturan jadi kartu #f7fbff berpinggir bulat 28px dengan bayangan lembut; chip gaya bingkai pil abu-biru (aktif biru), pilihan warna bulat putih berbayang, tombol tambah hiasan berupa kartu putih bulat. Warna editor memakai variabel yang sama dengan Home (biru #4586e4, navy #14295c) walau dibuka dari halaman Album.
