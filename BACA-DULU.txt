@@ -1,3 +1,9 @@
+=== HOME: KOTAK ALBUM BERGAYA "ALBUM KENANGAN" (versi ini, belum dipush) ===
+- Kotak Album di Home dibuat seperti gambar contoh: kartu lembut berpinggir bulat, kepala berisi ikon gambar biru, judul "Album Kenangan", dan tombol pil "Lihat semua >" di kanan. Di bawahnya tiga foto terbaru berderet bersudut bulat besar.
+- Foto pertama punya lencana pil navy di kiri bawah: ikon gambar + jumlah foto (S.mem.length, lewat #hc di rHome()). Teks "foto tersimpan" diganti angka saja.
+- Mengetuk bagian mana pun di kartu = buka halaman Album. Tombol panah bulat lama (.owAn) dihapus; kelas baru: .owAh, .owAi, .owAl, .owAr, .owAc.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Belum diuji di HP asli.
+
 === BAR BAWAH: PIL PUTIH BULAT PENUH, TOMBOL AKTIF NAVY (versi ini, belum dipush) ===
 - Bentuk: pil melayang bulat penuh (jarak 12px dari samping, 10px dari bawah + area aman layar). Tombol aktif tidak lagi menonjol ke atas; ia duduk di dalam pil dengan jarak sama di semua sisi.
 - Warna: pil putih bersih dengan garis tipis biru muda, tombol aktif navy (#14173f) berteks putih, tab nonaktif abu-biru (#6b7399). Badge pesan belum dibaca mengikuti warna latar pil.
