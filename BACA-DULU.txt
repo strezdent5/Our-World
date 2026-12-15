@@ -503,3 +503,10 @@ CATATAN
 === 2026-12-15: PRATINJAU DESAIN ALBUM BARU (BELUM DIPASANG DI APLIKASI) ===
 - Ditambahkan desain/album-redesign-preview.html: prototipe satu file HTML untuk rencana tampilan baru tab Album (latar kertas, timeline dengan penanda bulan, foto miring dengan selotip dan stiker, bingkai menyesuaikan foto lanskap/potret, panel Hias lebih lega). Foto di sini hanya gradasi warna pengganti.
 - Ini HANYA berkas referensi. Aplikasi belum berubah: www/ dan native/ tidak disentuh, jadi tidak memicu build APK dan tidak ada update isi. Langkah berikutnya: terjemahkan desain ini ke kode Album di dalam www/data.bin.
+
+=== 2026-12-15: ALBUM DESAIN BARU (TIMELINE SCRAPBOOK) ===
+- Tampilan tab Album diganti: timeline dengan garis putus-putus di tengah, foto bergantian kiri-kanan, penanda bulan+tahun, latar bertitik halus, selotip, stiker emoji, dan tanggal bertulisan tangan (dd-mm-yyyy). Judul di bawah foto.
+- Empat bingkai (awan, kotak, perangko, polaroid) dipilih otomatis per foto (indeks foto mod 4). Bingkai menyesuaikan bentuk foto lewat owAr() saat gambar dimuat: lanskap (rasio > 1,15) lebar penuh di tengah, potret dan persegi di kolom kiri/kanan. Rasio foto dibatasi 0,45-1,8 supaya screenshot tinggi tidak terpotong.
+- Kode: fungsi owAr() baru dan cabang timeline di rMem() ditulis ulang; blok CSS baru <style id="owAlb3"> (kelas al3, amon, arow, acell, afr, aph, atape, stk, adate, at). Mode galeri, kartu detail (memOpen), form foto, dan filter kategori tidak diubah.
+- Belum ada tombol Hias / editor stiker: bingkai dan stiker belum bisa dipilih manual (butuh penyimpanan pilihan per foto, dikerjakan terpisah kalau perlu).
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer 390x844 dan 360x740 dengan foto asli, belum diuji di HP asli.
