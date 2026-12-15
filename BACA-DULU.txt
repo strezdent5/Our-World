@@ -1,3 +1,8 @@
+=== HOME: JARAK KARTU IKON DENGAN BAR BAWAH (versi ini, belum dipush) ===
+- Permintaan: kartu kumpulan ikon menu di Home jangan terlalu dekat dengan bar bawah; beri jarak sedikit.
+- Di owFit() margin bawah ruang Home dari 8px jadi 24px (avail = nav.top - top - 24). Karena ruang berkurang 16px, isi Home diskalakan sedikit lebih kecil (di 390x844 sekitar 1.07x, sebelumnya 1.1x). Elemen, warna, dan ukuran lain tidak diubah.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer 390x844, 360x740, 360x640; belum diuji di HP asli.
+
 === HOME SATU LAYAR (TANPA SCROLL) + SINKRON PINDAH KE PENGATURAN (versi ini, belum dipush) ===
 - Isi Home dibungkus #hmIn dan dipadatkan (hero, kartu Album, kartu Dengerin Bareng, menu bulat). Fungsi owFit() mengukur ruang antara header dan nav melayang lalu menskalakan #hmIn (transform scale 0.6-1.1x) supaya semuanya pas di satu layar. Jalan lagi saat layar diputar/diubah, saat pindah ke Home, dan saat font siap. Body Home tidak bisa di-scroll lagi.
 - Kotak status sinkron ("Sinkron terakhir... / Sinkron sekarang") dan tautan "Jadikan data HP ini yang utama" dihapus dari Home. Elemen #syncbox tetap ada di wadah tersembunyi #syncHold (supaya syncLabel() tidak error) dan dipindah ke menu Pengaturan (ikon gear) saat dibuka lewat owGear(); dikembalikan lewat owSyncBack() saat menu ditutup. Tombol "Jadikan data HP ini yang utama" memang sudah ada di menu Pengaturan.
