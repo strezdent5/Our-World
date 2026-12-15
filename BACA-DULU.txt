@@ -1,3 +1,9 @@
+=== HOME: SEMUA WARNA UNGU/INDIGO DIGANTI BIRU, BENTUK TETAP (versi ini, belum dipush) ===
+- Permintaan: warna ungu di Home jadi biru, bentuk tidak berubah.
+- Yang diganti hanya nilai warna di blok CSS "HOME ROMBAK" dan 8 warna ikon menu bulat (--c): biru utama indigo jadi biru langit, navy jadi navy kebiruan, latar dan kartu dari lavender jadi biru muda, cincin foto header, bayangan, tombol Join, ikon Album, dan nav melayang. Semua kelas, ukuran, dan markup tidak disentuh.
+- Catatan: pil nav bawah ikut berubah warna di semua halaman karena aturannya ada di blok yang sama.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer, belum diuji di HP asli.
+
 === HOME: KOTAK ALBUM BERGAYA "ALBUM KENANGAN" (versi ini, belum dipush) ===
 - Kotak Album di Home dibuat seperti gambar contoh: kartu lembut berpinggir bulat, kepala berisi ikon gambar biru, judul "Album Kenangan", dan tombol pil "Lihat semua >" di kanan. Di bawahnya tiga foto terbaru berderet bersudut bulat besar.
 - Foto pertama punya lencana pil navy di kiri bawah: ikon gambar + jumlah foto (S.mem.length, lewat #hc di rHome()). Teks "foto tersimpan" diganti angka saja.
