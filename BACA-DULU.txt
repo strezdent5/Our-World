@@ -510,3 +510,8 @@ CATATAN
 - Kode: fungsi owAr() baru dan cabang timeline di rMem() ditulis ulang; blok CSS baru <style id="owAlb3"> (kelas al3, amon, arow, acell, afr, aph, atape, stk, adate, at). Mode galeri, kartu detail (memOpen), form foto, dan filter kategori tidak diubah.
 - Belum ada tombol Hias / editor stiker: bingkai dan stiker belum bisa dipilih manual (butuh penyimpanan pilihan per foto, dikerjakan terpisah kalau perlu).
 - Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer 390x844 dan 360x740 dengan foto asli, belum diuji di HP asli.
+
+=== 2026-12-15: ALBUM: LANSKAP JUGA ZIG-ZAG ===
+- Permintaan: foto lanskap ikut selang-seling kiri-kanan seperti foto potret, tidak lagi lebar penuh di tengah.
+- Di owAr() baris yang menambah kelas "wide" pada baris foto dihapus, dan aturan CSS .arow.wide di blok <style id="owAlb3"> dihapus. Bingkai tetap menyesuaikan bentuk foto (lanskap lebih lebar, potret lebih tinggi) lewat rasio gambar.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer 390x844 dengan foto asli, belum diuji di HP asli.
