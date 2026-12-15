@@ -1,3 +1,8 @@
+=== EDITOR: ZOOM + WARNA LATAR BARU (versi ini) ===
+- Zoom di layar edit: cubit dua jari, ketuk dua kali, atau tombol kaca pembesar (2x, 3x, kembali). Saat mode Coret, dua jari memperbesar/menggeser, satu jari mencoret. Hasil kiriman tidak ikut terpotong oleh zoom.
+- Latar layar edit jadi biru lembut yang lebih pekat.
+- Yang berubah hanya berkas www/data.bin (update kecil). Diuji di browser komputer, belum diuji di HP asli.
+
 === EDITOR KIRIM FOTO & VIDEO (versi ini) ===
 - Pilih foto/video di chat sekarang membuka layar edit: potong, putar, cermin, stiker & emoji, tulisan (8 font), coretan (pena, stabilo, neon, panah, sensor kotak), filter, geser warna, urungkan, HD.
 - Banyak item sekaligus (maks 30), keterangan sendiri-sendiri, tambah atau buang item. Video bisa dipotong durasinya dan dimatikan suaranya.
