@@ -1,3 +1,13 @@
+=== ALBUM: TOMBOL EDIT (KEMIRINGAN FOTO, HIASAN, WARNA HIASAN, WARNA BINGKAI) (versi ini, belum dipush) ===
+- Permintaan: di Album ada tombol Edit; di dalamnya bisa mengatur kemiringan foto, ukuran dan kemiringan hiasan (pita, bunga, dan lainnya), mengubah warna hiasan, dan mengubah warna bingkai sesuka hati.
+- Halaman Album: tombol baru "Edit" di samping "+ Foto". Ketuk sekali untuk masuk mode edit (kartu foto diberi garis putus-putus dan label "Edit"), lalu ketuk foto untuk membuka editor. Ketuk "Selesai edit" untuk keluar. Di sisi belakang kartu foto juga ada tombol "Edit tampilan".
+- Editor (layar penuh, kelas #owEd): pratinjau foto di atas, dua tab di bawah. Tab "Foto & bingkai": slider kemiringan foto (-25 sampai 25 derajat), gaya bingkai (Awan, Kotak, Perangko, Polaroid), warna bingkai (palet, pemilih warna bebas, atau bawaan), dan tombol "Kembalikan tampilan awal". Tab "Hiasan": tambah hiasan (pita, bunga, hati, bintang, kupu-kupu, daun, awan, kilau, selotip; maksimal 20 per foto), geser hiasan dengan jari, slider ukuran, slider kemiringan, warna hiasan (palet atau pemilih bebas), gandakan, dan hapus.
+- Hiasan digambar sebagai SVG (fungsi owOrn, daftar OW_ORN) sehingga warnanya bisa diganti. Posisi dan ukuran disimpan dalam persen terhadap bingkai, jadi sama di editor dan di timeline.
+- Data disimpan per foto di S.mem[i].ed = {rot, fs, fc, o:[{t,x,y,s,r,c}]} dan ikut tersinkron ke HP pasangan lewat sinkron biasa. Foto yang belum pernah diedit tampil seperti sebelumnya (tidak berubah). Saat pertama kali diedit, hiasan awalnya selotip, pita, dan bunga; emoji lama diganti hiasan SVG.
+- Fungsi baru: owEdMode, owCell, owEd, owEdSave, owEdOf, dan kawan-kawannya (awalan owEd). rMem() dan tombol di halaman Album diubah sedikit; sisanya tidak disentuh. Perubahan ada di blok CSS "EDIT ALBUM" pada akhir style owAlb3.
+- Mode galeri (kisi) belum menampilkan hiasan; hanya tampilan timeline yang memakai hasil edit.
+- Yang berubah hanya www/data.bin (update kecil, HP mengunduh sendiri). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo, debug.keystore, OTA.json, dan VERSION tidak disentuh. Diuji di Chromium komputer (390x844): buka editor, geser hiasan, slider, warna, simpan, tampil di timeline. Belum diuji di HP asli.
+
 === HOME: JARAK KARTU IKON DENGAN BAR BAWAH (versi ini, belum dipush) ===
 - Permintaan: kartu kumpulan ikon menu di Home jangan terlalu dekat dengan bar bawah; beri jarak sedikit.
 - Di owFit() margin bawah ruang Home dari 8px jadi 24px (avail = nav.top - top - 24). Karena ruang berkurang 16px, isi Home diskalakan sedikit lebih kecil (di 390x844 sekitar 1.07x, sebelumnya 1.1x). Elemen, warna, dan ukuran lain tidak diubah.
