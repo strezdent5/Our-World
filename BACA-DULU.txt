@@ -567,3 +567,9 @@ CATATAN
 - Ditambahkan 16 jenis hiasan baru (OW_ON/OW_OC/OW_ORN): kerang, bintang laut, ubur-ubur, lumba-lumba, ombak, mata biru (evil eye), kaset, boneka beruang, headphone, pemutar musik, kamera instax, botol susu, tumpukan buku, bunga muscari, jam antik, tiket. Semua digambar ulang sebagai ikon SVG bergaya sama dengan hiasan lama (bisa dikustom warna lewat var(--c)/--d/--l), bukan gambar foto asli (menghindari hak cipta stok foto & supaya tetap bisa diwarnai seperti hiasan lain).
 - 2 kategori baru di panel Hias: "Laut" (kerang, bintang laut, ubur-ubur, lumba-lumba, ombak) dan "Retro" (kaset, boneka beruang, headphone, pemutar musik, kamera instax, botol susu, tumpukan buku, jam antik, tiket). Mata biru masuk kategori Cinta, bunga muscari masuk kategori Bunga. Motif yang sudah ada sebelumnya (pita, bunga, kupu-kupu, awan, bulan, bintang, hati, dll) tidak diduplikasi.
 - Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Belum diuji di HP asli.
+
+=== 2026-12-16: EDIT ALBUM: 18 HIASAN TAMBAHAN (GELOMBANG KEDUA) ===
+- Permintaan: cek ulang 5 gambar referensi lebih teliti, tambahkan semua yang masih terlewat, termasuk motif yang mirip hiasan lama (mis. kupu-kupu, pita) karena bentuknya bisa beda.
+- Ditambahkan 18 jenis hiasan baru: kupu-kupu kecil, pita ekor panjang, pita ganda, bingkai ukir, piring hias, amonit, mobil pickup, permata hati, ceri, game boy, boneka anjing, awan hati, yin yang, renda segitiga, surat lama, cap daun, pemutar CD, bunga hydrangea. Masuk ke kategori Bunga/Pita/Laut/Retro/Cinta/Lucu/Langit yang sudah ada (tidak bikin kategori baru lagi).
+- Total hiasan baru sejauh ini (2 gelombang): 34 jenis.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Belum diuji di HP asli.
