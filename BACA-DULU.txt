@@ -1,3 +1,11 @@
+=== FOTO BERDUA DI HATI: BISA DIKECILKAN SUPAYA TIDAK TERPOTONG (versi ini, belum dipush) ===
+- Keluhan: wajah terpotong di bentuk hati.
+- Di layar "Atur foto berdua": slider zoom sekarang bisa sampai 0.4x (dulu minimal pas bingkai), jadi foto bisa dikecilkan dan digeser bebas. Ada garis dan bayangan bentuk hati sebagai panduan area yang benar-benar tampil di Home. Tepi yang kosong diisi foto yang sama diburamkan saat disimpan.
+- Menu pengaturan (ikon gear di Home): tombol baru "Kecilkan / atur ulang foto berdua" membuka layar yang sama dengan foto berdua yang sedang terpasang (fungsi owShrink). Catatan: foto yang tersimpan sudah persegi hasil potongan lama, jadi kalau wajah sudah terpotong di situ, pilih ulang foto aslinya lewat "Ganti foto berdua".
+- Tombol baru "Kecilkan pas di hati" di layar atur foto berdua: sekali ketuk foto mengecil (sisi terpanjang 80% bingkai) dan dipusatkan di hati supaya sisi kanan-kiri tidak terpotong lengkungan; slider zoom minimal diturunkan ke 0.3x.
+- Foto profil chat (lingkaran) ikut bisa dikecilkan, tanpa panduan hati. Bentuk hati di Home, ukuran, dan warna tidak diubah.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Diuji di Chromium komputer, belum diuji di HP asli.
+
 === HOME: SEMUA WARNA UNGU/INDIGO DIGANTI BIRU, BENTUK TETAP (versi ini, belum dipush) ===
 - Permintaan: warna ungu di Home jadi biru, bentuk tidak berubah.
 - Yang diganti hanya nilai warna di blok CSS "HOME ROMBAK" dan 8 warna ikon menu bulat (--c): biru utama indigo jadi biru langit, navy jadi navy kebiruan, latar dan kartu dari lavender jadi biru muda, cincin foto header, bayangan, tombol Join, ikon Album, dan nav melayang. Semua kelas, ukuran, dan markup tidak disentuh.
