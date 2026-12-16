@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: PANAH ANTAR FOTO DI TIMELINE (versi ini, belum dipush) ===
+- Permintaan: panah antar foto seperti sketsa pengguna: titik di samping bingkai, garis ke samping, satu simpul kecil, lalu melengkung turun ke ujung hati tepat di tengah sisi atas bingkai berikutnya. Garis meruncing: tipis di titik, makin tebal ke arah hati.
+- Kode: fungsi owArw/owArwQ/owTap (SVG #owArw di dalam #mem .al3), dipanggil setelah rMem (mode timeline), setelah foto selesai dimuat (owAr), dan saat layar diubah ukurannya. Garis putus-putus tengah timeline (.al3:before) disembunyikan karena bertabrakan dengan panah. Mode galeri tidak punya panah.
+- Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo, debug.keystore, OTA.json, dan VERSION tidak disentuh. Diuji di Chromium komputer 390x844 dan 360 lebar; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM EDIT: GABUNG BINGKAI/HIASAN TAMBAHAN KE VERSI main (versi ini, belum dipush) ===
 - Latar: sesi lain sudah mendorong 14 bingkai + 34 hiasan + kategori + Paket cepat (commit de272b7). Pekerjaan paralel dengan isi mirip digabung, bukan menimpa: dasarnya data.bin dari main, lalu hanya yang belum ada ditambahkan.
 - Bingkai tambahan (14 jadi 19): Emas ganda (ganda), Renda bertepi bergelombang (renda), Bunga sudut (bsudut), Langit malam (langit), Pos udara (pos). Murni CSS, blok "BINGKAI TAMBAHAN" di akhir style owAlb3; warna bingkai bebas jalan lewat variabel --fb. Bingkai kembar (lengkung, hati, film, jahitan, washi, pelangi) memakai versi main, tidak diganti.
