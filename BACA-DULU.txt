@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: URUNGKAN TIDAK LAGI MEMINDAHKAN LAYAR (versi ini) ===
+- Keluhan: tekan Urungkan seperti refresh dan posisi layar pindah. Penyebab: rMem() menggambar ulang, foto dimuat lagi, tinggi halaman menyusut sesaat.
+- owPgSteady(): pakai lagi elemen foto lama beserta ukurannya dan kembalikan posisi gulir. Dipakai owPgUndo dan owPgResetSel.
+- Hanya www/data.bin (update kecil). Diuji di Chromium komputer (posisi gulir sama sebelum dan sesudah), belum di HP asli.
+
 === 2026-12-16: ALBUM: BAR EDIT DIBUAT LEBIH SIMPEL (versi ini) ===
 - Permintaan: edit album membingungkan; disederhanakan tanpa mengurangi fitur.
 - owPgBar: tombol mengikuti yang dipilih. Tanpa pilihan: Stiker, Gambar, Urungkan, (Reset halaman dan Cara pakai tidak ada, atas permintaan). Foto: Bingkai & tanggal, Lainnya (Ke depan, Posisi awal), Urungkan, Selesai. Stiker: Warna, Gandakan, Hapus, Urungkan, Selesai. Panah: Model, Warna, Lainnya (Bentuk awal, Hilangkan), Urungkan, Selesai. Untuk menambah stiker saat ada pilihan: ketuk Selesai dulu.
