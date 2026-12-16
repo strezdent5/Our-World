@@ -1,3 +1,9 @@
+=== 2026-12-16: STIKERKU (STIKER DARI FOTO) + "HIASAN" JADI "STIKER" (versi ini) ===
+- Semua tulisan "Hiasan" di aplikasi diganti "Stiker".
+- Kategori baru "Stikerku": + Foto (ambil PNG dari HP), Cari PNG (buka Google Gambar), Hapus. Juga ada di editor foto. Gambar dikecilkan maks 360px, maks 30 stiker.
+- Data: S.myStk (ikut sinkron, gambar diunggah lewat photos()). Jenis stiker '~pid' didaftarkan owStkReg(). Hapus = disembunyikan, stiker yang sudah ditempel tetap ada. HP pasangan harus memuat versi ini juga.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; sinkron antar HP belum diuji.
+
 === 2026-12-16: ALBUM: MODE GAMBAR DI "ATUR HALAMAN" (versi ini, belum dipush) ===
 - Permintaan: di mode edit ada mode menggambar supaya bisa menggambar di halaman album.
 - Tombol baru "Gambar" di bar bawah (di samping Hiasan). Bar berganti jadi: Pena (4 ketebalan, 11 warna + warna bebas), Penghapus (sentuh coretan untuk menghapus seluruh coretan itu), Geser (menggulir halaman; saat Pena dan Penghapus aktif layar tidak bisa digulir), Urungkan, Selesai.
