@@ -1,3 +1,11 @@
+=== 2026-12-16: EDIT ALBUM JADI PER HALAMAN (versi ini, belum dipush) ===
+- Permintaan: yang diedit 1 halaman album, bukan per foto: hiasan diletakkan di mana saja, panah digeser, foto dimiringkan dan digeser.
+- Tombol "Edit" di Album sekarang membuka mode "Atur halaman" langsung di timeline. Foto: ketuk lalu geser; tarik tombol bulat atau 2 jari untuk memiringkan/mengubah ukuran; Ke depan; Posisi awal; Bingkai (membuka editor lama per foto). Panah: titik biru untuk membengkokkan, titik putih untuk ujung, bisa dihilangkan. Hiasan: tambah, geser ke mana saja, putar/besarkan, warna, gandakan, hapus. Hiasan bawaan (selotip, emoji, hiasan bingkai) lepas jadi hiasan halaman saat digeser. Ada Urungkan, Reset halaman, Batal, Simpan.
+- Data: S.mem[i].pg = {x,y,k,r,l,o,a,h}. x,y,s hiasan dalam persen lebar halaman, y dihitung dari atas baris foto terdekat (jangkar), jadi ikut turun kalau ada foto baru. Ikut tersinkron bersama mem; data lama tidak berubah. Menghapus foto ikut menghapus hiasan yang berjangkar di foto itu. HP yang belum memuat versi ini tidak menampilkan pengaturan halaman.
+- Membuka "Bingkai" dari mode halaman menyimpan dulu perubahan halaman yang sedang dikerjakan.
+- Kode: blok "EDIT HALAMAN ALBUM" (fungsi owPg*) di JS dan di akhir style owAlb3; owArw diperluas untuk bentuk panah; owEdMode lama diganti; rMem, owCell, owEd, owEdSave, nav, owBack diubah sedikit.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION, data.bin di root tidak disentuh. Diuji sentuhan di Chromium komputer 390x844 dan 360x740; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: PANAH ANTAR FOTO DI TIMELINE (versi ini, belum dipush) ===
 - Permintaan: panah antar foto seperti sketsa pengguna: titik di samping bingkai, garis ke samping, satu simpul kecil, lalu melengkung turun ke ujung hati tepat di tengah sisi atas bingkai berikutnya. Garis meruncing: tipis di titik, makin tebal ke arah hati.
 - Kode: fungsi owArw/owArwQ/owTap (SVG #owArw di dalam #mem .al3), dipanggil setelah rMem (mode timeline), setelah foto selesai dimuat (owAr), dan saat layar diubah ukurannya. Garis putus-putus tengah timeline (.al3:before) disembunyikan karena bertabrakan dengan panah. Mode galeri tidak punya panah.
