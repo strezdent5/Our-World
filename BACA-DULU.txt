@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: TANDA + DI TOMBOL TAMBAH DIPUSATKAN (versi ini, belum dipush) ===
+- Keluhan: tanda + di tombol bulat biru (tambah foto) kurang di tengah.
+- Penyebab: + berupa huruf (font-size 26px), jadi posisinya ikut metrik font HP. Sekarang huruf disembunyikan (font-size 0) dan + digambar dengan CSS (:before, 16px, dua garis putih 2.4px) tepat di tengah lingkaran. Warna, ukuran tombol, dan fungsi tidak diubah.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: KARTU JUMLAH KENANGAN DI ATAS DIHAPUS (versi ini, belum dipush) ===
 - Permintaan: di halaman Album, kartu "N kenangan · dimulai <tanggal>" di atas timeline dihapus.
 - Di rMem (mode timeline) variabel sm jadi kosong, jadi kartu .ksm tidak digambar lagi. Timeline, panah, dan foto bergeser naik mengisi tempat kartu. CSS .ksm dibiarkan (tidak terpakai).
