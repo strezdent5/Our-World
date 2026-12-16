@@ -606,3 +606,7 @@ CATATAN
 === 2026-12-16: EDIT ALBUM: WARNA DAN FONT TANGGAL ===
 - Tab baru "Tanggal" di Edit tampilan foto: 9 pilihan font (termasuk Bawaan) dan warna tanggal (palet + warna bebas), disimpan per foto (ed.df, ed.dc).
 - Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-16: ALBUM: BAR ATAS SIMPEL ===
+- Kepala halaman Album: judul "Album", ikon galeri/perjalanan, ikon edit, tombol + Foto bulat; kalimat keterangan dihapus; kategori tanpa kotak kecuali yang dipilih.
+- Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
