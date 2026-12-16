@@ -1,3 +1,9 @@
+=== 2026-12-16: ALBUM: TOMBOL EDIT JADI TOMBOL BULAT MELAYANG (versi ini, belum dipush) ===
+- Permintaan: tombol Edit dipindah seperti tombol "chat baru" di WhatsApp.
+- Tombol Edit (#owEdBtn) tidak lagi di baris judul Album. Sekarang tombol biru berpinggir bulat 58px dengan ikon pensil putih, melayang di kanan bawah halaman Album, tepat di atas bar bawah (bottom = --nav + 18px + area aman). Ikuti halaman Album saja (ikut tersembunyi di halaman lain) dan tersembunyi saat mode Atur halaman (body.owPe). Fungsi owEdMode tidak diubah. Di baris judul sekarang tinggal tombol galeri dan +.
+- CSS baru: blok "TOMBOL EDIT MELAYANG" tepat sesudah aturan .albAdd:before.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: TANDA + DI TOMBOL TAMBAH DIPUSATKAN (versi ini, belum dipush) ===
 - Keluhan: tanda + di tombol bulat biru (tambah foto) kurang di tengah.
 - Penyebab: + berupa huruf (font-size 26px), jadi posisinya ikut metrik font HP. Sekarang huruf disembunyikan (font-size 0) dan + digambar dengan CSS (:before, 16px, dua garis putih 2.4px) tepat di tengah lingkaran. Warna, ukuran tombol, dan fungsi tidak diubah.
