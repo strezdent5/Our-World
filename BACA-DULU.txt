@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: JUDUL FOTO DISEMBUNYIKAN DI HALAMAN ALBUM (versi ini, belum dipush) ===
+- Permintaan: judul seperti "Awal mula cerita kita" tidak tampil di halaman Album, hanya saat foto dibuka.
+- Judul dihapus dari timeline (b.at di rMem) dan dari kisi galeri. Jarak antar baris (.arow margin-bottom) 30px jadi 56px supaya posisi foto dan panah tetap seperti sebelumnya. Tanggal tetap tampil. Kartu saat foto dibuka (memOpen) tetap menampilkan judul. Data judul tidak diubah.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
 === 2026-12-16: EDIT ALBUM JADI PER HALAMAN (versi ini, belum dipush) ===
 - Permintaan: yang diedit 1 halaman album, bukan per foto: hiasan diletakkan di mana saja, panah digeser, foto dimiringkan dan digeser.
 - Tombol "Edit" di Album sekarang membuka mode "Atur halaman" langsung di timeline. Foto: ketuk lalu geser; tarik tombol bulat atau 2 jari untuk memiringkan/mengubah ukuran; Ke depan; Posisi awal; Bingkai (membuka editor lama per foto). Panah: titik biru untuk membengkokkan, titik putih untuk ujung, bisa dihilangkan. Hiasan: tambah, geser ke mana saja, putar/besarkan, warna, gandakan, hapus. Hiasan bawaan (selotip, emoji, hiasan bingkai) lepas jadi hiasan halaman saat digeser. Ada Urungkan, Reset halaman, Batal, Simpan.
