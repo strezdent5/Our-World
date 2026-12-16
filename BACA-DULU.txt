@@ -610,3 +610,7 @@ CATATAN
 === 2026-12-16: ALBUM: BAR ATAS SIMPEL ===
 - Kepala halaman Album: judul "Album", ikon galeri/perjalanan, ikon edit, tombol + Foto bulat; kalimat keterangan dihapus; kategori tanpa kotak kecuali yang dipilih.
 - Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-16: HOME: LATAR PUTIH BERSIH ===
+- Latar Home dan header jadi putih, lingkaran hiasan biru di latar disembunyikan, semua kartu (Album, Dengerin Bareng, menu) diberi garis tepi tipis.
+- Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
