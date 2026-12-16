@@ -1,3 +1,17 @@
+=== 2026-12-16: ALBUM: BAR EDIT VARIAN B (IKON BERWARNA, SENADA HOME) (versi ini, belum dipush) ===
+- Permintaan: dari 3 contoh (A/B/C) dipilih B dulu, bar edit lebih minimalis dan senada Home.
+- Menimpa tampilan bar edit sebelumnya (entri di bawah). Bar atas: Batal jadi tombol bulat putih bergambar X, judul "Atur halaman" di pil putih tengah, Simpan pil biru; latar bar atas dihapus. Teks petunjuk jadi pil navy kecil melayang di atas panel.
+- Panel bawah: pil putih; tiap alat berupa ikon garis di bulatan pastel berwarna (warna per alat lewat variabel --c dari atribut onclick: Hiasan pink, Warna oranye, Gandakan biru, Hapus merah, Bingkai biru, Ke depan biru, Reset kuning, Hilangkan biru, Urungkan abu). Tombol aktif: bulatan jadi warna penuh dan ikon putih. Saat panel Hiasan/Warna terbuka, panel jadi kartu putih bersudut 28px.
+- Fungsi, nama, urutan tombol, dan data tidak diubah. CSS baru: blok "VARIAN BAR EDIT" di akhir style (memakai :has dan color-mix).
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
+=== 2026-12-16: ALBUM: BAR EDIT (ATUR HALAMAN) DIBUAT LEBIH MODERN, BERSIH, SIMPEL (versi ini, belum dipush) ===
+- Permintaan: tampilan bar edit diperbarui, lebih modern, bersih, simpel, fungsi tetap.
+- Bar atas (#owPh): kaca buram putih, garis tipis di bawah; Batal jadi teks polos abu-biru, Simpan jadi pil biru tanpa emoji hati.
+- Panel bawah (#owPt): kartu kaca buram sudut 26px, tepi 12px dari layar. Tombol alat tanpa kartu putih: ikon garis SVG (satu gaya) di atas label; tombol aktif berlatar biru muda dan ikon biru; Hapus berwarna merah muda; Urungkan redup kalau kosong. Emoji (🎀 🎨 ⧉ 🗑 🖼 ⬆ ↺ ↶ 👁) diganti ikon SVG lewat tabel OW_TI dan fungsi owTi (dipanggil dari B() di owPgBar). Teks petunjuk lebih kecil dan lembut. Chip kategori pil abu-biru (aktif navy), ikon hiasan di bulatan biru muda tanpa bayangan, palet warna bulat berbingkai tipis.
+- Fungsi, nama tombol, urutan tombol, dan data tidak diubah. CSS baru: blok "BAR EDIT ALBUM: MODERN" di akhir style.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844 (foto, hiasan, panah dipilih; panel Hiasan dan Warna); belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: TOMBOL EDIT JADI TOMBOL BULAT MELAYANG (versi ini, belum dipush) ===
 - Permintaan: tombol Edit dipindah seperti tombol "chat baru" di WhatsApp.
 - Tombol Edit (#owEdBtn) tidak lagi di baris judul Album. Sekarang tombol biru berpinggir bulat 58px dengan ikon pensil putih, melayang di kanan bawah halaman Album, tepat di atas bar bawah (bottom = --nav + 18px + area aman). Ikuti halaman Album saja (ikut tersembunyi di halaman lain) dan tersembunyi saat mode Atur halaman (body.owPe). Fungsi owEdMode tidak diubah. Di baris judul sekarang tinggal tombol galeri dan +.
