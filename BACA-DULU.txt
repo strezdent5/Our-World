@@ -1,3 +1,10 @@
+=== 2026-12-16: ALBUM: GULIR DAN EDIT DIBUAT LEBIH LANCAR (versi ini) ===
+- Keluhan: scroll album dan edit album tersendat.
+- Geser dihitung maksimal sekali per frame (owPgMoveQ, owPgFlush). Geser stiker hanya memindahkan stiker itu. Panah, stiker, dan coretan tidak digambar ulang kalau tidak berubah.
+- Bentuk foto diingat di localStorage owRt (owArSet, owArPre) supaya halaman tidak loncat saat foto dimuat.
+- Bayangan stiker jadi bagian gambar (SVG; Stikerku dilebur di HP lewat owByImg; emoji pakai text-shadow), filter drop-shadow stiker dimatikan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: KETUK DULU BARU BISA DIGESER (versi ini) ===
 - Permintaan: item harus diketuk dulu sebelum bisa diedit, supaya mudah menggulir.
 - owPgDown: stiker, stiker bawaan bingkai, dan titik panah yang belum dipilih memakai mode 'tap' (geser = gulir, ketuk = pilih). Sesudah dipilih baru bisa digeser. Foto sudah begitu sejak awal.
