@@ -616,5 +616,5 @@ CATATAN
 - Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
 
 === 2026-12-16: ALBUM: LATAR PUTIH DAN GARIS TEPI ===
-- Latar halaman Album dan header jadi putih, titik-titik biru (#4586e4) memenuhi seluruh halaman, termasuk header, bingkai foto dan kategori diberi garis tepi tipis.
+- Latar halaman Album dan header jadi putih, titik-titik biru muda (#b7d0f5, jarak 20px) hanya di area timeline foto, bingkai foto dan kategori diberi garis tepi tipis.
 - Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
