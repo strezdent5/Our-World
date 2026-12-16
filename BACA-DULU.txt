@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: GULIR MASIH TERSENDAT (versi ini) ===
+- Listener touchmove non-passive (owTm) hanya terpasang selama menggeser foto/stiker, supaya gulir tidak menunggu JavaScript.
+- Di halaman Album (body[data-p=memory]) blur bar atas dimatikan, latar putih penuh.
+- Hanya www/data.bin. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: GULIR DAN EDIT DIBUAT LEBIH LANCAR (versi ini) ===
 - Keluhan: scroll album dan edit album tersendat.
 - Geser dihitung maksimal sekali per frame (owPgMoveQ, owPgFlush). Geser stiker hanya memindahkan stiker itu. Panah, stiker, dan coretan tidak digambar ulang kalau tidak berubah.
