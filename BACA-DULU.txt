@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: KARTU JUMLAH KENANGAN DI ATAS DIHAPUS (versi ini, belum dipush) ===
+- Permintaan: di halaman Album, kartu "N kenangan · dimulai <tanggal>" di atas timeline dihapus.
+- Di rMem (mode timeline) variabel sm jadi kosong, jadi kartu .ksm tidak digambar lagi. Timeline, panah, dan foto bergeser naik mengisi tempat kartu. CSS .ksm dibiarkan (tidak terpakai).
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: LABEL BULAN/TANGGAL DI TENGAH DIHAPUS (versi ini, belum dipush) ===
 - Permintaan: label tanggal besar di tengah timeline dihapus; tanggal hanya di dalam bingkai.
 - Penanda bulan+tahun (.amon, termasuk "Belum bertanggal") tidak lagi digambar di rMem. Urutan foto tetap menurut tanggal. Tanggal di bingkai tetap.
