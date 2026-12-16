@@ -1,3 +1,8 @@
+=== 2026-12-16: ALBUM: LABEL BULAN/TANGGAL DI TENGAH DIHAPUS (versi ini, belum dipush) ===
+- Permintaan: label tanggal besar di tengah timeline dihapus; tanggal hanya di dalam bingkai.
+- Penanda bulan+tahun (.amon, termasuk "Belum bertanggal") tidak lagi digambar di rMem. Urutan foto tetap menurut tanggal. Tanggal di bingkai tetap.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: JUDUL FOTO DISEMBUNYIKAN DI HALAMAN ALBUM (versi ini, belum dipush) ===
 - Permintaan: judul seperti "Awal mula cerita kita" tidak tampil di halaman Album, hanya saat foto dibuka.
 - Judul dihapus dari timeline (b.at di rMem) dan dari kisi galeri. Jarak antar baris (.arow margin-bottom) 30px jadi 56px supaya posisi foto dan panah tetap seperti sebelumnya. Tanggal tetap tampil. Kartu saat foto dibuka (memOpen) tetap menampilkan judul. Data judul tidak diubah.
