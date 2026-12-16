@@ -1,3 +1,8 @@
+=== 2026-12-16: PANAH ALBUM: GULUNGAN DI TENGAH, TITIK GESER DI DALAMNYA ===
+- Permintaan: titik tengah panah ada di bagian yang melingkar.
+- owArw: gulungan (model gulung dan dua gulung) dipindah dari dekat pangkal ke tengah panah, di sisi luar lengkung, sedikit lebih besar. Titik biru ada di tengah lingkaran; menggesernya membawa gulungan utuh. Model lain (lengkung, ombak, lurus, titik-titik) tidak berubah. Geseran panah yang sudah tersimpan tetap dipakai, bentuknya bisa sedikit beda.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: GULIR BERHENTI DI TENGAH (PENYEBAB UTAMA) ===
 - Keluhan: saat digulir, Album seperti mentok di batas halaman padahal belum.
 - Penyebab: #p-memory{overflow-x:hidden} membuat bagian Album jadi area gulir kedua di dalam halaman, dan SVG panah (#owArw) tingginya dihitung dari scrollHeight yang ikut memuat SVG lama, jadi tidak pernah menyusut (di uji: 1027px lebih panjang). Gestur gulir tertangkap area dalam lalu mentok.
