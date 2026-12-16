@@ -614,3 +614,7 @@ CATATAN
 === 2026-12-16: HOME: LATAR PUTIH BERSIH ===
 - Latar Home dan header jadi putih, lingkaran hiasan biru di latar disembunyikan, semua kartu (Album, Dengerin Bareng, menu) diberi garis tepi tipis.
 - Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-16: ALBUM: LATAR PUTIH DAN GARIS TEPI ===
+- Latar halaman Album dan header jadi putih, titik-titik biru (#4586e4) memenuhi seluruh halaman, termasuk header, bingkai foto dan kategori diberi garis tepi tipis.
+- Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
