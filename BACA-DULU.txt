@@ -602,3 +602,7 @@ CATATAN
 - Ditambahkan 8 jenis hiasan baru: balon hati, beruang jeli (boneka kaca/transparan), siput laut, untaian hati (model washi), bingkai foto kecil, pita silang, pita rumbai, mawar pita. Masuk kategori Lucu/Laut/Cinta/Retro/Pita/Bunga yang sudah ada.
 - Total hiasan baru dari 3 gelombang: 42 jenis.
 - Yang berubah hanya www/data.bin (update kecil). Dienkripsi ulang dengan iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. data.bin di root repo tidak disentuh. Belum diuji di HP asli.
+
+=== 2026-12-16: EDIT ALBUM: WARNA DAN FONT TANGGAL ===
+- Tab baru "Tanggal" di Edit tampilan foto: 9 pilihan font (termasuk Bawaan) dan warna tanggal (palet + warna bebas), disimpan per foto (ed.df, ed.dc).
+- Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
