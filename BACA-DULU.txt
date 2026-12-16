@@ -1,3 +1,10 @@
+=== 2026-12-16: ALBUM: MODE GAMBAR DI "ATUR HALAMAN" (versi ini, belum dipush) ===
+- Permintaan: di mode edit ada mode menggambar supaya bisa menggambar di halaman album.
+- Tombol baru "Gambar" di bar bawah (di samping Hiasan). Bar berganti jadi: Pena (4 ketebalan, 11 warna + warna bebas), Penghapus (sentuh coretan untuk menghapus seluruh coretan itu), Geser (menggulir halaman; saat Pena dan Penghapus aktif layar tidak bisa digulir), Urungkan, Selesai.
+- Data: coretan disimpan di pg.d foto terdekat (jangkar) berupa {c warna, w tebal, p titik}. Koordinat dalam % lebar halaman (y relatif ke baris foto), jadi ikut skala layar. Dirender sebagai SVG .owDl di dalam .al3 (z 45: di atas foto dan panah, di bawah hiasan), juga tampil di luar mode edit. Batas 20000 titik per album. "Reset halaman" tidak menghapus coretan; Batal membuangnya; Urungkan memakai riwayat yang sudah ada.
+- Kode: owInk* (owInkToggle, owInkTool, owInkSet, owInkBar, owInkDown, owInkErase, owInkDraw), kait di owPgDown, owPgBar, owPgUi, owPgLayer. Saat 7 tombol (panah dipilih) tulisan bar dikecilkan.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844 pakai mouse; belum diuji di layar sentuh HP asli.
+
 === 2026-12-16: ALBUM: PILIHAN BENTUK PANAH DI "ATUR HALAMAN" (versi ini, belum dipush) ===
 - Permintaan: bentuk panah bisa diedit dan ada beberapa pilihan.
 - Ketuk panah, lalu tombol baru "Model" di bar bawah. Garis: Gulung (bawaan), Dua gulung, Lengkung, Ombak, Lurus, Titik-titik. Ujung: Hati (bawaan), Panah, Bintang, Bulat, Tanpa. Tebal: Tipis, Sedang (bawaan), Tebal. Tombol "Warna" untuk panah memakai palet yang sama dengan hiasan.
