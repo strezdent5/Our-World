@@ -1,3 +1,10 @@
+=== 2026-12-16: ALBUM: PILIHAN BENTUK PANAH DI "ATUR HALAMAN" (versi ini, belum dipush) ===
+- Permintaan: bentuk panah bisa diedit dan ada beberapa pilihan.
+- Ketuk panah, lalu tombol baru "Model" di bar bawah. Garis: Gulung (bawaan), Dua gulung, Lengkung, Ombak, Lurus, Titik-titik. Ujung: Hati (bawaan), Panah, Bintang, Bulat, Tanpa. Tebal: Tipis, Sedang (bawaan), Tebal. Tombol "Warna" untuk panah memakai palet yang sama dengan hiasan.
+- Data: disimpan di pg.a foto tujuan bersama offset titik yang sudah ada, kunci baru v (garis), u (ujung), w (tebal), c (warna). Tanpa kunci baru = tampilan lama, jadi data lama aman. "Bentuk awal" menghapus semuanya. Ujung hati kini berputar mengikuti arah garis di titik akhir (panah bawaan tetap menghadap ke bawah).
+- Kode: owArw (pilihan bentuk garis dan ujung), owTap (faktor tebal), OW_AT (bentuk ujung), owPgShape dan owPgArw (panel dan penyimpan), owPgBar (tombol Model dan Warna untuk panah). Warna panah lewat variabel CSS --ac.
+- Yang berubah hanya www/data.bin (update kecil). Iv baru, byte 0-151 dipertahankan, diuji buka dengan kedua sandi. debug.keystore, OTA.json, VERSION tidak disentuh. Diuji di Chromium komputer 390x844; belum diuji di HP asli.
+
 === 2026-12-16: ALBUM: BAR EDIT VARIAN B (IKON BERWARNA, SENADA HOME) (versi ini, belum dipush) ===
 - Permintaan: dari 3 contoh (A/B/C) dipilih B dulu, bar edit lebih minimalis dan senada Home.
 - Menimpa tampilan bar edit sebelumnya (entri di bawah). Bar atas: Batal jadi tombol bulat putih bergambar X, judul "Atur halaman" di pil putih tengah, Simpan pil biru; latar bar atas dihapus. Teks petunjuk jadi pil navy kecil melayang di atas panel.
