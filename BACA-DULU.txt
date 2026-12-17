@@ -1,3 +1,8 @@
+=== 2026-12-17: TOMBOL JOIN DI HOME ABU-ABU SAAT PASANGAN TIDAK DENGERIN ===
+- Permintaan: Join abu-abu kalau pasangan tidak dengerin musik, biru kalau lagi dengerin, "Keluar" kalau sudah join.
+- Hanya tambah CSS .owJ.kosong #hjB (abu-abu). Biru dan "Keluar" sudah ada sebelumnya, logikanya tidak diubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Tiga tampilan diuji di Chromium komputer (status ditiru); belum diuji di HP asli.
+
 === 2026-12-17: KEPALA "Our World" + PENGATURAN HANYA DI HOME ===
 - Permintaan: kepala Our World dan tombol Pengaturan khusus di Home.
 - Halaman lain (selain Home dan Chat): header jadi pita kosong setinggi bilah status, isinya disembunyikan, judul halaman diberi jarak 26px di bawah bilah status (versi mepet dinilai terlalu tinggi). Mode Atur halaman tidak berubah.
