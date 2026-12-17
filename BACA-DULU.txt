@@ -1,3 +1,10 @@
+=== 2026-12-17: ALBUM: TOMBOL PLAY (MUSIK LATAR + GULIR OTOMATIS) ===
+- Permintaan: di Album ada tombol play; ditekan memutar musik latar yang dulu ada di Home, dan Album menggulir ke bawah pelan sendiri tanpa disentuh.
+- Tombol #owPlay (bulat putih, di header Album sebelum filter). Memutar #au (musik.mp3, loop) lewat owPlayTour(). Gulir 40 px/detik (OW_SPD) lewat requestAnimationFrame, mulai dari posisi sekarang (kalau sudah di dasar, mulai dari atas).
+- Sentuh/geser layar = gulir berhenti, musik lanjut. Ketuk tombol lagi = gulir dan musik berhenti. Sampai mentok bawah = gulir selesai, musik lanjut 5 detik (OW_JEDA, owAkhir) lalu berhenti sendiri; ketuk tombol saat menunggu = berhenti langsung. Kalau gulir dihentikan dengan sentuhan di tengah jalan, musik tidak berhenti sendiri (berhenti lewat tombol). Album yang terlalu pendek untuk digulir: musik juga berhenti sendiri setelah 5 detik. Pindah halaman atau mode Atur halaman = gulir berhenti.
+- Kalau lagu Dengerin Bareng (YouTube) sedang jalan: musik latar tidak dinyalakan (tetap lagu Dengerin Bareng), gulir tetap jalan, ada toast.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer dengan pemutar tiruan; belum diuji di HP asli (termasuk apakah WebView mengizinkan musik.mp3 diputar lewat tombol).
+
 === 2026-12-17: MUSIK: LAGU BERGANTI JADI SAMA DI KEDUA HP ===
 - Keluhan: lagu pertama sinkron, tapi saat lagu berganti otomatis, lagunya beda di kedua HP.
 - Penyebab: saat lagu habis, tiap HP memilih lagu berikutnya sendiri-sendiri (mode Acak memakai urutan acak yang beda di tiap HP, acakSesi) dan pergantian otomatis tidak dikirim ke pasangan.
