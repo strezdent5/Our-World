@@ -1,3 +1,9 @@
+=== 2026-12-17: ALBUM: EDIT PANAH DIPERMUDAH ===
+- Keluhan: edit panah susah.
+- Penyebab: titik panah memakai touch-action pan-y juga saat sudah dipilih, jadi geser naik-turun direbut gulir halaman.
+- Titik panah terpilih sekarang touch-action none dan lebih besar. Garis panah bisa diketuk untuk memilih (path .owHit, hanya di mode edit).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji dengan sentuhan tiruan di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-17: PANAH ALBUM: GULUNGAN DI TENGAH, LENGKUNGAN TANPA SIKU ===
 - Keluhan: sesudah gulungan garis panah membentuk siku.
 - owArw (model gulung dan dua gulung): gulungan tepat di tengah panah (tempat titik geser), sebelum dan sesudahnya kurva Bezier mulus. Ujung hati sedikit miring mengikuti garis. Model lain tidak berubah. Geseran panah yang tersimpan tetap dipakai, bentuknya bisa sedikit beda.
