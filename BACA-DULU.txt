@@ -1,3 +1,8 @@
+=== 2026-12-18: ALBUM: TOMBOL SISI BELAKANG POPUP JADI BULAT NAVY ===
+- Permintaan: desain tombol di popup diganti; dipilih tombol bulat navy dengan ikon di tengah.
+- Ubah, Edit tampilan, dan Hapus (ikon saja, aria-label tetap ada) di <div class="bkA">; Ubah dan Edit navy #14295c berikon putih, Hapus bulat putih berikon merah. Bubble sisi belakang dirapatkan sedikit supaya tombol tidak terpotong.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-18: ALBUM: BUBBLE TERKUNCI TANPA TANDA TANYA ===
 - Permintaan: tanda tanya "???" pada bubble dianggap jelek.
 - Bubble yang belum bisa dibaca sekarang berisi ikon gembok + "Menunggu <nama pasangan>" (kamu sudah menulis) atau "Isi ceritamu dulu" (pasangan sudah menulis). Setelah keduanya menulis, isi tampil seperti biasa. CSS .bbq diganti.
