@@ -1,3 +1,8 @@
+=== 2026-12-18: ALBUM: POPUP 3 FOTO, HANYA KETUK FOTO UNTUK PERBESAR ===
+- Permintaan: foto penuh hanya terbuka kalau fotonya yang diketuk; ketuk latar cuma membalik kartu ke halaman bubble.
+- .ow3p (kotak sel) pointer-events:none, .ow3p .afr (bingkai foto) pointer-events:auto, slot kosong "+" tetap bisa diketuk. Klik pada bingkai tetap naik ke onclick owZoom.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji klik di Chromium komputer (3 foto = zoom, pojok sel dan latar bawah = balik); belum diuji di HP asli.
+
 === 2026-12-18: ALBUM: POPUP MENGISI BUBBLE DIDESAIN ULANG ===
 - Permintaan: tampilan popup mengisi bubble dianggap jelek.
 - #owBbF: kartu putih membulat, judul navy, keterangan kecil, kotak tulis biru muda (garis biru saat fokus) dengan penghitung huruf, tombol Batal (biru muda) dan Simpan (navy) berdampingan. Urutan tombol di owBbTulis jadi [Batal, Simpan]; logika simpan tidak berubah.
