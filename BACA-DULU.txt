@@ -1,3 +1,8 @@
+=== 2026-12-17: HOME MEMAKAI KARTU JOIN DARI HALAMAN MUSIK ===
+- Permintaan: kartu Dengerin Bareng di Home diganti tampilan Join yang ada di halaman Musik.
+- #hjn sekarang tombol .jn (tiga keadaan: kosong, siap, ikut/ditemani). #hjB, tombol play, dan batang equalizer di Home dihapus. Kartu di halaman Musik tetap ada. Ketuk saat kosong membuka halaman Musik.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Tiga keadaan diuji di Chromium komputer (status ditiru); belum diuji di HP asli.
+
 === 2026-12-17: TOMBOL JOIN DI HOME ABU-ABU SAAT PASANGAN TIDAK DENGERIN ===
 - Permintaan: Join abu-abu kalau pasangan tidak dengerin musik, biru kalau lagi dengerin, "Keluar" kalau sudah join.
 - Hanya tambah CSS .owJ.kosong #hjB (abu-abu). Biru dan "Keluar" sudah ada sebelumnya, logikanya tidak diubah.
