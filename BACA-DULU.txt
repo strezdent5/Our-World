@@ -1,3 +1,8 @@
+=== 2026-12-17: ALBUM: POPUP 3 FOTO BERLATAR TITIK-TITIK ===
+- Permintaan: latar tampilan 3 foto diganti titik-titik seperti halaman Album.
+- .fr.ow3 dan sisi belakangnya (.fr.ow3+.bk) sama-sama putih bertitik #b7d0f5 (menggantikan biru var(--ps)).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-17: ALBUM: BACKGROUND BIRU DISAMAKAN ANTARA FOTO DAN BUBBLE ===
 - Permintaan: background biru di bubble (sisi belakang popup) juga dipakai di sisi depan (3 foto), supaya saat kartu dibalik warnanya sama.
 - Ditambahkan aturan CSS .fr.ow3{background:var(--ps)} di <style> utama, dekat .fr img. Sisi belakang (.bk) tidak diubah (sudah memakai var(--ps) sebelumnya).
