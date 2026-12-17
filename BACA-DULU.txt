@@ -1,3 +1,9 @@
+=== 2026-12-17: MUSIK: LAGU BERGANTI JADI SAMA DI KEDUA HP ===
+- Keluhan: lagu pertama sinkron, tapi saat lagu berganti otomatis, lagunya beda di kedua HP.
+- Penyebab: saat lagu habis, tiap HP memilih lagu berikutnya sendiri-sendiri (mode Acak memakai urutan acak yang beda di tiap HP, acakSesi) dan pergantian otomatis tidak dikirim ke pasangan.
+- Perbaikan: fungsi baru ytEnded(). HP yang sedang Join (gabung) tidak memilih sendiri, menunggu lagu dari pasangan (mPull segera, lalu 1,5 dtk, 4 dtk, 8 dtk; cadangan 20 dtk baru maju sendiri dan mengabari pasangan). HP yang dijoin (diikuti()) memilih lagu berikutnya lalu mengirimnya ke pasangan (ytKe kini mPush saat diikuti()). Tanpa Join, tiap HP tetap jalan sendiri.
+- Kedua HP perlu memuat versi ini. Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Tiga keadaan (sendiri, dijoin, Join) diuji dengan pemutar tiruan di Chromium komputer; belum diuji dengan dua HP asli dan YouTube sungguhan.
+
 === 2026-12-17: KARTU MUSIK: KARTU = BUKA HALAMAN, PIL = JOIN/KELUAR ===
 - Permintaan: di Home, ketuk kartu langsung pindah ke halaman Musik; Join/Keluar hanya lewat tombolnya. Di halaman Musik, ketuk kartu tidak terjadi apa-apa. Kalau pasangan tidak dengerin, ketuk kartu di Home tetap ke halaman Musik dan tombol Join tidak bisa ditekan. Tampilan tidak diubah.
 - Home: #hjn dari <button> jadi <div>, onclick nav('music'). Pil #hjA (Join/Keluar) jadi satu-satunya pemicu mGabung() (stopPropagation, jadi tidak ikut membuka Musik), dan hanya jalan kalau joinState() bukan kosong. owHjClick dihapus.
