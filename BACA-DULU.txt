@@ -1,3 +1,10 @@
+=== 2026-12-17: ALBUM: TOMBOL X DI ATUR HALAMAN ===
+- Keluhan: tombol X (batal edit) tidak rapi.
+- Penyebab: ikon X naik ke atas karena tombol memakai grid dan teks tersembunyi ikut jadi baris kedua. Sekarang flex, X di tengah.
+- Kepala Atur halaman dirapikan: tombol X diganti tulisan "Batal", ukurannya sama dengan Simpan (92x42), judul tepat di tengah.
+- Tombol Batal diberi isi abu-abu dan garis tepi, judul diberi garis tepi, supaya tidak menyatu dengan latar.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-17: ALBUM: BAYANGAN BINGKAI LEBIH MUDA DAN SEBENTUK ===
 - Keluhan: bayangan terlalu pekat dan bentuknya beda dengan bingkai.
 - Opasitas .2 jadi .09, geser 5px 7px (sedikit lebih lebar, tetap muda). Bingkai Perangko: gerigi dipotong dengan mask (bukan garis titik warna latar), bayangan di :after dengan bentuk yang sama.
