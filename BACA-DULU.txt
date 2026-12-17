@@ -1,3 +1,10 @@
+=== 2026-12-17: ALBUM: 3 FOTO PER BINGKAI ===
+- Tiap entri Album bisa berisi 3 foto. Album tetap menampilkan foto depan saja.
+- Popup (memOpen): 3 foto berbingkai; ketuk foto = owZoom() layar penuh (tombol Back menutup). Ketuk tepi kartu = balik.
+- Form (memForm): 3 kotak foto, bisa pilih beberapa sekaligus, foto 2/3 bisa dihapus.
+- Data: m.x = [id foto 2, id foto 3], m.hd = m.pid+"h" (foto depan versi 1280px). Disimpan di IndexedDB "owalbum" dan database p_<ROOM>_<id>; antrean unggah localStorage owAlUp (dikirim ulang saat sync).
+- Hanya www/data.bin (update kecil). Diuji di Chromium komputer termasuk sinkron dua HP dengan database tiruan; belum diuji di HP asli.
+
 === 2026-12-17: EDIT ALBUM: PILIHAN BINGKAI BERUPA GAMBAR ===
 - Permintaan: pilihan bingkai tampil sebagai bentuk bingkai, bukan tulisan; yang kembar dihapus.
 - owFrPilih(): grid 4 kolom, tiap tombol bingkai mini memakai foto yang sedang diedit dan warna pilihan.
