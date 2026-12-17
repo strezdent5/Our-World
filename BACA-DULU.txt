@@ -1,3 +1,14 @@
+=== 2026-12-17: ALBUM: FOTO TIDAK TERPOTONG DI BINGKAI ===
+- Keluhan: foto terpotong, tidak tampil penuh di bingkai.
+- Penyebab: rasio bingkai dibatasi 0.75-1.33 (owArSet, owEdAr). Sekarang 0.5-2, jadi foto 9:16 dan 16:9 tampil utuh. Bingkai Hati, Bulat, Bintang tetap memotong mengikuti bentuknya.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
+=== 2026-12-17: ALBUM: FILTER MOMEN (IKON DI ATAS) ===
+- Permintaan: filter Album jadi ikon di atas, berdasarkan momen (makan, nonton, main, jalan-jalan, dll), bisa tambah momen sendiri.
+- Ikon #owFlt di judul Album membuka daftar momen (catSheet). Deretan chip lama diganti satu pil "nama ✕" saat filter aktif. Momen tambahan di S.myCat (ikut sinkron; HP pasangan perlu memuat versi ini). Bisa dihapus, fotonya pindah ke Lainnya. Foto lama (kategori First/Silly/dll) tampil di Lainnya, datanya tidak diubah.
+- Pilihan momen di form Tambah/Ubah foto ikut daftar ini, ada "+ Momen baru...".
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli, sinkron antar HP belum diuji.
+
 === 2026-12-17: ALBUM: EDIT PANAH DIPERMUDAH ===
 - Keluhan: edit panah susah.
 - Penyebab: titik panah memakai touch-action pan-y juga saat sudah dipilih, jadi geser naik-turun direbut gulir halaman.
