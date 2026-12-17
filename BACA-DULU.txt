@@ -1,3 +1,7 @@
+=== 2026-12-17: ALBUM: CERITA SINGKAT DIHAPUS (diganti bubble) ===
+- Teks cerita singkat di belakang kartu foto dan kotak isiannya di form Tambah/Ubah foto dihapus. Data cerita lama tidak dihapus, hanya tidak ditampilkan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-17: ALBUM: BUBBLE ABII SAMA SEPERTI AYANGG ===
 - Permintaan: tampilan bubble cerita abii disamakan dengan bubble ayangg.
 - Aturan CSS .p2 di #owBbCss dihapus: kedua balon biru muda, teks gelap, garis foto dan titik balon sama.
