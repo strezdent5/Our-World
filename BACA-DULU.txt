@@ -1,3 +1,8 @@
+=== 2026-12-17: ALBUM: BUBBLE ABII SAMA SEPERTI AYANGG ===
+- Permintaan: tampilan bubble cerita abii disamakan dengan bubble ayangg.
+- Aturan CSS .p2 di #owBbCss dihapus: kedua balon biru muda, teks gelap, garis foto dan titik balon sama.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-17: ALBUM: 3 FOTO PER BINGKAI ===
 - Tiap entri Album bisa berisi 3 foto. Album tetap menampilkan foto depan saja.
 - Popup (memOpen): 3 foto berbingkai; ketuk foto = owZoom() layar penuh (tombol Back menutup). Ketuk tepi kartu = balik.
