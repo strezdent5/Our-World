@@ -1,3 +1,10 @@
+=== 2026-12-18: ALBUM: PERINGATAN HAPUS + PILIH MOMEN DIDESAIN ULANG ===
+- Permintaan: perbaiki tampilan peringatan hapus dan tampilan saat memilih daftar momen.
+- Peringatan hapus: owKonfirm(judul,teks,fn,ya) kotak sendiri (ikon sampah, Batal, Hapus merah) menggantikan confirm() bawaan untuk memDel (hapus foto) dan catDel (hapus momen). Konfirmasi di bagian lain (surat, impian, chat, stiker, dll.) masih confirm() bawaan.
+- Sheet Pilih momen (catSheet): baris dengan ikon, jumlah foto, tanda centang di yang aktif, tombol hapus ikon merah, tambah momen lewat kolom + tombol bulat navy.
+- Form Tambah/Ubah foto: dropdown #mc2 diganti chip momen (input tersembunyi #mc2 tetap dibaca memSave) dan "+ Momen baru" memakai kolom ketik di tempat (catFormBaru), bukan prompt(). Fungsi catForm lama tidak dipakai lagi.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (pilih chip, momen baru, simpan, filter, batal/hapus momen dan foto); belum diuji di HP asli.
+
 === 2026-12-18: POPUP TERBUKA = HALAMAN DI BELAKANG TIDAK BISA DIGULIR ===
 - Permintaan: selama popup Album terbuka, halaman Album tidak bisa digulir sampai popup ditutup.
 - #md (semua popup): MutationObserver menambah kelas owMo di <html> saat #md.on; CSS html.owMo,html.owMo body{overflow:hidden}; #md.on overscroll-behavior:contain; touchmove dan wheel di latar #md ditahan. Isi popup yang panjang tetap bisa digulir.
