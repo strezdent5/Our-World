@@ -1,3 +1,8 @@
+=== 2026-12-17: ALBUM: BAYANGAN BINGKAI LEBIH MUDA DAN SEBENTUK ===
+- Keluhan: bayangan terlalu pekat dan bentuknya beda dengan bingkai.
+- Opasitas .2 jadi .09, geser 5px 7px (sedikit lebih lebar, tetap muda). Bingkai Perangko: gerigi dipotong dengan mask (bukan garis titik warna latar), bayangan di :after dengan bentuk yang sama.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli (termasuk mask di WebView HP).
+
 === 2026-12-17: ALBUM: MODEL SELOTIP BARU ===
 - Permintaan: tambah beberapa model selotip.
 - 12 motif baru (tgaris, tdot, tkotak, thati, tbintang, tbunga, tawan, tombak, tjahit, trenda, tbening, tkraft), warna bisa diganti. Kategori stiker baru "Selotip" (termasuk selotip, washi, washi titik). Selotip bawaan foto tidak diubah. HP pasangan perlu memuat versi ini supaya motif baru tampil.
