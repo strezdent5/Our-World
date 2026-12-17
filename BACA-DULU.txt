@@ -1,3 +1,8 @@
+=== 2026-12-17: ALBUM: BAYANGAN DI BELAKANG BINGKAI (tanpa filter) ===
+- Permintaan: bingkai diberi sedikit bayangan supaya tidak menyatu dengan latar, jadi bagian bingkai, ringan, bukan filter.
+- Bayangan polos tanpa blur (geser 4px 5px). Bingkai kotak: box-shadow. Hati, Bulat, Bintang, Renda: bentuk yang sama di :after; filter drop-shadow lama dihapus.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-17: ALBUM: FOTO TIDAK TERPOTONG DI BINGKAI ===
 - Keluhan: foto terpotong, tidak tampil penuh di bingkai.
 - Penyebab: rasio bingkai dibatasi 0.75-1.33 (owArSet, owEdAr). Sekarang 0.5-2, jadi foto 9:16 dan 16:9 tampil utuh. Bingkai Hati, Bulat, Bintang tetap memotong mengikuti bentuknya.
