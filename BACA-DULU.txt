@@ -1,3 +1,8 @@
+=== 2026-12-18: ALBUM: BUBBLE TERKUNCI TANPA TANDA TANYA ===
+- Permintaan: tanda tanya "???" pada bubble dianggap jelek.
+- Bubble yang belum bisa dibaca sekarang berisi ikon gembok + "Menunggu <nama pasangan>" (kamu sudah menulis) atau "Isi ceritamu dulu" (pasangan sudah menulis). Setelah keduanya menulis, isi tampil seperti biasa. CSS .bbq diganti.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-18: ALBUM: BINGKAI POPUP 3 FOTO SAMA SEPERTI ALBUM ===
 - Permintaan: sistem bayangan bingkai di popup 3 foto disamakan dengan Album.
 - Bayangan datar bergeser sudah sama; yang beda hanya garis tipis tepi bingkai. Ditambahkan #mc .ow3p .afr{outline:1px solid #dbe5f5}, dimatikan untuk hati, bulat, bintang, renda, perangko (sama seperti Album).
