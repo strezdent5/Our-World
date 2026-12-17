@@ -1,3 +1,10 @@
+=== 2026-12-17: KARTU MUSIK: KARTU = BUKA HALAMAN, PIL = JOIN/KELUAR ===
+- Permintaan: di Home, ketuk kartu langsung pindah ke halaman Musik; Join/Keluar hanya lewat tombolnya. Di halaman Musik, ketuk kartu tidak terjadi apa-apa. Kalau pasangan tidak dengerin, ketuk kartu di Home tetap ke halaman Musik dan tombol Join tidak bisa ditekan. Tampilan tidak diubah.
+- Home: #hjn dari <button> jadi <div>, onclick nav('music'). Pil #hjA (Join/Keluar) jadi satu-satunya pemicu mGabung() (stopPropagation, jadi tidak ikut membuka Musik), dan hanya jalan kalau joinState() bukan kosong. owHjClick dihapus.
+- Halaman Musik: #joinBtn dari <button disabled> jadi <div> tanpa aksi; hanya pil #jnA yang memanggil mGabung(). Efek tekan (mengecil) dimatikan untuk kartu di halaman Musik.
+- Saat kosong tampilan tetap seperti sebelumnya (kartu putus-putus, pil kosong dan tersembunyi). Sempat dicoba abu-abu, dibatalkan atas permintaan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Tiga keadaan (siap, ikut, kosong) diuji di Chromium komputer (status ditiru); belum diuji di HP asli.
+
 === 2026-12-17: HOME MEMAKAI KARTU JOIN DARI HALAMAN MUSIK ===
 - Permintaan: kartu Dengerin Bareng di Home diganti tampilan Join yang ada di halaman Musik.
 - #hjn sekarang tombol .jn (tiga keadaan: kosong, siap, ikut/ditemani). #hjB, tombol play, dan batang equalizer di Home dihapus. Kartu di halaman Musik tetap ada. Ketuk saat kosong membuka halaman Musik.
