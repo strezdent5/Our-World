@@ -1,3 +1,8 @@
+=== 2026-12-17: ALBUM: MODEL SELOTIP BARU ===
+- Permintaan: tambah beberapa model selotip.
+- 12 motif baru (tgaris, tdot, tkotak, thati, tbintang, tbunga, tawan, tombak, tjahit, trenda, tbening, tkraft), warna bisa diganti. Kategori stiker baru "Selotip" (termasuk selotip, washi, washi titik). Selotip bawaan foto tidak diubah. HP pasangan perlu memuat versi ini supaya motif baru tampil.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-17: ALBUM: BAYANGAN DI BELAKANG BINGKAI (tanpa filter) ===
 - Permintaan: bingkai diberi sedikit bayangan supaya tidak menyatu dengan latar, jadi bagian bingkai, ringan, bukan filter.
 - Bayangan polos tanpa blur (geser 4px 5px). Bingkai kotak: box-shadow. Hati, Bulat, Bintang, Renda: bentuk yang sama di :after; filter drop-shadow lama dihapus.
