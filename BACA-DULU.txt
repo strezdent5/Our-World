@@ -805,3 +805,9 @@ CATATAN
 === 2026-12-16: ALBUM: LATAR PUTIH DAN GARIS TEPI ===
 - Latar halaman Album dan header jadi putih, titik-titik biru muda (#b7d0f5, jarak 20px) hanya di area timeline foto, bingkai foto dan kategori diberi garis tepi tipis.
 - Yang berubah hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-17: ALBUM: BUBBLE CERITA BERDUA ===
+- Di sisi belakang kartu foto ada dua balon awan (ayangg biru muda, abii biru pekat) dengan foto profil dan teks di tengah.
+- Cerita yang sudah diisi tampil "???" sampai keduanya mengisi; setelah disimpan tidak bisa diubah. Disembunyikan hanya di tampilan.
+- Data di database: dokumen terenkripsi bb_ROOM_WHO (tiap orang menulis miliknya sendiri), kunci per foto m.bid/m.pid. Fungsi owBb*, CSS #owBbCss.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Sinkron dua HP belum diuji.
