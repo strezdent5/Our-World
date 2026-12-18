@@ -1,3 +1,9 @@
+=== 2026-12-18: ALBUM: BINGKAI TANDA TANYA DI PALING BAWAH ===
+- Permintaan: di Album ditambah satu bingkai berisi tanda tanya di paling bawah, artinya bikin penasaran kegiatan selanjutnya; selalu jadi yang terakhir.
+- rMem: tampilan perjalanan (tlv) menambahkan .aqrow > .qcell > .afr.polaroid (isi "?" biru yang bergoyang pelan, tulisan "selanjutnya apa ya?") setelah baris foto terakhir, di tengah garis putus-putus. Sengaja BUKAN kelas .arow dan tanpa data-i, supaya panah antar foto (owArw), pengaturan halaman (owPgApply) dan mode Edit tidak menyentuhnya. Tampilan galeri (grid) menambahkan kotak .pl.qpl "?" di ujung. Selalu paling akhir, tidak ikut urutan/filter momen, hanya muncul kalau ada foto yang tampil.
+- Ketuk bingkai: toast "Kegiatan selanjutnya masih rahasia, tunggu ya" (owQm); tidak membuka form. Gerak goyang mati kalau HP minta kurangi animasi. CSS ditandai /*owQm*/ di <style> terakhir.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; sintaks semua skrip diperiksa dengan node. Belum dilihat di HP asli.
+
 === 2026-12-18: WISHLIST: KARTU IMPIAN DIPERBAIKI (PILIHAN A) ===
 - Permintaan: kartu-kartu di Wishlist dibuat lebih baik; dari 3 pilihan (A rapi + bayangan, B thumbnail foto, C kartu besar) dipilih A.
 - CSS baru di <style id="owDrCss"> (setelah .drTip, ditandai /*drRowA*/): .drRow tanpa garis tepi, bayangan lembut rgba(69,134,228,.16), radius 20px, padding lebih lega, garis aksen 5px di tepi kiri lewat ::before (biru #4586e4 untuk belum selesai, navy #14295c untuk selesai), latar kartu selesai jadi putih; ceklis 30px, judul 15.5px berbobot 600, jarak chip 8px. Markup drRow dan logika tidak diubah.
