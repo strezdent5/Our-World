@@ -1,10 +1,17 @@
+=== 2026-12-18: TOMBOL JOIN ABU-ABU DAN TIDAK BISA DITEKAN SAAT TIDAK ADA YANG DENGERIN ===
+- Permintaan: saat pasangan tidak dengerin musik, tombol Join tetap tampil tapi abu-abu dan tidak bisa ditekan (menggantikan keputusan 2026-12-17 yang menyembunyikan pil saat kosong).
+- gabUI: keadaan kosong sekarang berteks pil "Join" (sebelumnya kosong dan tersembunyi); aria-disabled dan tabindex ikut keadaan. CSS .jn.kosong em: abu-abu #dfe3ea, teks #98a1b3, cursor not-allowed, tanpa bayangan dan efek tekan. Kartu tetap putus-putus seperti sebelumnya.
+- Pil #jnA (halaman Musik) sekarang tidak memanggil mGabung() saat joinState()=='kosong' (pil Home #hjA sudah punya penjaga itu). Ketuk kartu di Home tetap membuka halaman Musik; ketuk pil abu-abu tidak melakukan apa-apa.
+- Diuji di Chromium komputer (status ditiru): kosong = abu-abu dan mGabung tidak terpanggil; siap = putih dan mGabung terpanggil. Belum diuji di HP asli.
+
 === 2026-12-18: MUSIK: PERBAIKAN JARINGAN (PLAYLIST TIDAK MUNCUL / MUSIK TIDAK TERPUTAR) ===
 - Keluhan: kadang internet bagus tapi musik tidak terputar dan playlist tidak muncul.
 - Penyebab (di kode): pembacaan playlist ke YouTube hanya dicoba sekali, satu kegagalan membuang seluruh playlist; skrip pemutar iframe_api tanpa batas waktu sehingga ytLoading bisa macet selamanya; pemutar yang tak pernah siap tidak dibuat ulang; event online tidak memuat ulang pemutar.
 - ytApi sekarang membungkus ytApi1 dengan retry 3x (jeda 0,8 dtk lalu 1,6 dtk). ytList: kalau halaman lanjutan gagal, lagu yang sudah terbaca tetap dipakai.
-- ytInit: batas waktu 12 dtk untuk iframe_api (lalu dicoba lagi otomatis), callback tidak membuat pemutar ganda. ytMake mencatat ytMakeAt; kalau pemutar belum siap >15 dtk dan internet ada, ytReload() otomatis. Event online: pemutar dimuat ulang kalau belum siap.
-- ytRecover(): playlist yang tersimpan tanpa daftar lagu (S.music.meta kosong) dibaca ulang di latar saat halaman Musik terbuka dan tidak sedang bunyi (tiap 30 dtk, maksimal 6x), lalu dipasang sebagai antrian ytq: dan dikirim ke pasangan seperti setMusic.
-- Belum diubah: versi klien YouTube YTV (2.20250120.01.00) masih sama; belum bisa diuji dari server karena YouTube tidak terjangkau dari sini. Kalau playlist masih gagal setelah ini, YTV kandidat berikutnya.
+- ytInit: batas waktu 12 dtk untuk iframe_api (lalu dicoba lagi otomatis), callback tidak membuat pemutar ganda. ytMake mencatat ytMakeAt; kalau pemutar belum siap >15 dtk dan internet ada, ytRetry() membuatnya ulang (tidak menyentuh mauPlay, jadi niat memutar/latar tidak berubah). Event online: pemutar disambung ulang kalau belum siap.
+- ytRecover(): playlist yang tersimpan tanpa daftar lagu (S.music.meta kosong) dibaca ulang di latar saat halaman Musik terbuka, tidak sedang bunyi dan tidak sedang Join (tiap 30 dtk, maksimal 6x), lalu dipasang sebagai antrian ytq: dan dikirim ke pasangan tanpa menjadi aksi (mPush aksi=false).
+- Belum diubah: versi klien YouTube YTV (2.20250120.01.00); belum bisa diuji dari server karena YouTube tidak terjangkau dari sini. Kalau playlist masih gagal, YTV kandidat berikutnya.
+- KOREKSI: commit 650e930 salah mengedit data.bin di akar repo (salinan lama, tidak dipakai aplikasi), bukan www/data.bin. Commit ini mengembalikan data.bin akar ke versi sebelumnya dan menerapkan perbaikan yang sama ke www/data.bin.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Logika retry dan pemulihan diuji dengan node (tiruan); belum diuji di HP asli dan belum diuji jaringan nyata.
 
 === 2026-12-18: ALBUM: PERINGATAN HAPUS + PILIH MOMEN DIDESAIN ULANG ===
