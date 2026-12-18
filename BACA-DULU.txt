@@ -1,3 +1,9 @@
+=== 2026-12-18: SURAT IMPIAN (WISHLIST) DISENADAKAN DENGAN HOME, ALBUM, MUSIK ===
+- Permintaan: halaman wishlist dibuat senada dengan halaman lain.
+- Halaman p-dreams: judul besar + tombol + bulat biru (seperti Album); kartu ringkasan putih berikon bintang biru dengan persen dan bar kemajuan; daftar dibagi "Belum kesampaian" dan "Sudah kesampaian"; ceklis bulat (navy saat selesai), teks dicoret dan tanggal "Kesampaian · 2 Nov 2026"; tombol hapus ikon bulat; kartu putus-putus "Tambah impian baru"; tampilan daftar kosong. CSS baru di <style id="owDrCss"> (kelas dr*), kelas .dream lama tidak dipakai lagi.
+- dreamDel memakai owKonfirm (kotak hapus seperti Album), cadangan confirm() kalau owKonfirm tidak ada. dreamToggle, dreamForm, dreamSave dan data S.dreams tidak berubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat dan diuji (centang, hapus, kosong) di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-18: CHAT: TIDAK ADA STATUS GAGAL, PESAN DIKIRIM ULANG OTOMATIS ===
 - Permintaan: tidak mau ada tanda gagal, semua pesan harus terkirim.
 - sOf: pesan yang belum terkirim selalu berstatus "mengirim" (jam); status 'f' (tanda seru merah) tidak pernah dipilih lagi. Toast "Gagal mengirim, ketuk pesan untuk coba lagi" dihapus. Ikon/CSS gagal masih ada di kode tapi tidak terpakai.
