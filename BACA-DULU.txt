@@ -1,3 +1,13 @@
+=== 2026-12-18: WISHLIST: KARTU IMPIAN DIPERBAIKI (PILIHAN A) ===
+- Permintaan: kartu-kartu di Wishlist dibuat lebih baik; dari 3 pilihan (A rapi + bayangan, B thumbnail foto, C kartu besar) dipilih A.
+- CSS baru di <style id="owDrCss"> (setelah .drTip, ditandai /*drRowA*/): .drRow tanpa garis tepi, bayangan lembut rgba(69,134,228,.16), radius 20px, padding lebih lega, garis aksen 5px di tepi kiri lewat ::before (biru #4586e4 untuk belum selesai, navy #14295c untuk selesai), latar kartu selesai jadi putih; ceklis 30px, judul 15.5px berbobot 600, jarak chip 8px. Markup drRow dan logika tidak diubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum dilihat di HP asli; yang dilihat baru ilustrasi pratinjau.
+
+=== 2026-12-18: WISHLIST: KETERANGAN "CENTANG IMPIAN..." DIHAPUS ===
+- Permintaan: kalimat kecil "Centang impian yang sudah kesampaian, lalu simpan foto kenangannya ke Album." di bawah kartu ringkasan Wishlist dihapus.
+- rDreams: bagian yang menambah <p class="drTip"> dibuang. Alur centang -> popup dokumentasi Album tidak berubah. CSS .drTip dibiarkan (tidak terpakai).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-18: WISHLIST: BATIK DIGANTI TRUNTUM ===
 - Permintaan: batik kawung di halaman Wishlist kurang bagus; ditawarkan 6 pilihan (parang, mega mendung, truntum, ceplok bunga, sisik, kawung tipis), dipilih no. 3 Truntum.
 - CSS body[data-p=dreams] (di <style> terakhir): gambar kawung 60px diganti truntum (bintang kecil + titik, SVG data URI, ubin 40px, garis biru #8aaae2 di atas #e4edfb); background-size jadi 100% 100vh,40px 40px. Gradasi putih dari atas, background-attachment fixed, dan html:has(...) tidak berubah. Hanya halaman Wishlist.
