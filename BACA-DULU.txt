@@ -1,3 +1,10 @@
+=== 2026-12-18: WISHLIST TERHUBUNG KE ALBUM (CEKLIS = ADA DOKUMENTASI) ===
+- Permintaan: mengceklis impian harus memunculkan popup tambah foto ke Album; ceklis wajib punya dokumentasi di Album.
+- dreamToggle: kalau belum selesai, membuka drAlbum(i) = memForm() Album dengan judul terisi nama impian dan tanggal hari ini (judul popup "Dokumentasi impian", ada keterangan). Impian baru done=true setelah memSave menyimpan foto baru; ditutup tanpa simpan = tetap belum tercentang. Penanda sementara: var owDrPend ({i,t}), dibersihkan di cl().
+- memSave: menangkap owDrPend di awal; kalau form dari wishlist dan foto baru tersimpan, impian diberi mid = pid foto Album, done=true, date=tanggal foto; lalu rDreams(), toast "Tersimpan di Album", confetti.
+- Baris impian selesai: tombol "Lihat di Album" (drLihat: nav ke Album lalu memOpen) kalau foto masih ada; kalau belum ada/foto dihapus/impian lama: tombol "Tambah dokumentasi" (drAlbum, tidak mengubah status selesai). Batalkan ceklis: konfirmasi owKonfirm (ikon panah balik), done=false, mid dihapus, foto Album tidak dihapus. Keterangan kecil di bawah kartu ringkasan.
+- Data baru di S.dreams[i].mid. Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (batal, simpan, lihat di Album, batalkan ceklis); belum diuji di HP asli maupun sinkron dua HP.
+
 === 2026-12-18: SURAT IMPIAN DIGANTI NAMA JADI WISHLIST ===
 - Permintaan: nama halaman "Surat Impian" diganti "Wishlist".
 - Diganti: judul halaman (h2), label menu di Home (2 tempat), nama halaman di peta judul navigasi (dreams), dan judul kartu ringkasan jadi "Wishlist kita". Teks isi (mis. "Tambah impian baru", "sudah kesampaian") masih memakai kata "impian". Id/kelas dan data S.dreams tidak berubah.
