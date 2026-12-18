@@ -1,3 +1,11 @@
+=== 2026-12-18: ALBUM: FOTO BARU SELALU DI PALING BAWAH ===
+- Permintaan: foto baru yang ditambah ke Album muncul paling bawah dan terus berlanjut ke bawah.
+- Penyebab: tampilan perjalanan (tlv) mengurutkan semua foto menurut tanggal, jadi foto baru bertanggal lama bisa muncul di tengah.
+- memSave: foto baru diberi m.ts = Date.now(). rMem (tlv): foto tanpa ts (lama) tetap diurut menurut tanggal seperti dulu dan ada di atas; foto ber-ts diurut menurut waktu ditambahkan, di bawah semua foto lama. Tampilan galeri (grid) tidak berubah (sudah urutan tambah).
+- Setelah menyimpan dari halaman Album, layar menggulir pelan ke foto baru (tidak dari alur Wishlist).
+- Label "Pertama"/"Terbaru" tetap dihitung dari foto bertanggal pertama/terakhir menurut urutan tampil, jadi "Terbaru" = foto bertanggal yang terakhir ditambahkan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (4 foto dengan tanggal acak tersusun menurut waktu tambah); belum diuji di HP asli maupun dengan sinkron dua HP.
+
 === 2026-12-18: WISHLIST: LATAR BATIK BIRU (ATAS PUTIH, MAKIN KE BAWAH MAKIN BERBATIK) ===
 - Permintaan: background halaman Wishlist terlalu polos; diberi motif batik biru yang halus (versi ramai dan versi memudar dari atas ditolak).
 - CSS di <style> terakhir: body[data-p=dreams] memakai motif kawung (SVG data URI, 60px) bertumpuk gradasi putih dari atas ke transparan di bawah, background-attachment fixed; html:has(body[data-p=dreams]) berwarna #e4edfb. Hanya halaman Wishlist; halaman lain tidak berubah. Kartu tetap putih.
