@@ -1,3 +1,8 @@
+=== 2026-12-18: SURAT IMPIAN DIGANTI NAMA JADI WISHLIST ===
+- Permintaan: nama halaman "Surat Impian" diganti "Wishlist".
+- Diganti: judul halaman (h2), label menu di Home (2 tempat), nama halaman di peta judul navigasi (dreams), dan judul kartu ringkasan jadi "Wishlist kita". Teks isi (mis. "Tambah impian baru", "sudah kesampaian") masih memakai kata "impian". Id/kelas dan data S.dreams tidak berubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer; belum diuji di HP asli.
+
 === 2026-12-18: SURAT IMPIAN (WISHLIST) DISENADAKAN DENGAN HOME, ALBUM, MUSIK ===
 - Permintaan: halaman wishlist dibuat senada dengan halaman lain.
 - Halaman p-dreams: judul besar + tombol + bulat biru (seperti Album); kartu ringkasan putih berikon bintang biru dengan persen dan bar kemajuan; daftar dibagi "Belum kesampaian" dan "Sudah kesampaian"; ceklis bulat (navy saat selesai), teks dicoret dan tanggal "Kesampaian · 2 Nov 2026"; tombol hapus ikon bulat; kartu putus-putus "Tambah impian baru"; tampilan daftar kosong. CSS baru di <style id="owDrCss"> (kelas dr*), kelas .dream lama tidak dipakai lagi.
