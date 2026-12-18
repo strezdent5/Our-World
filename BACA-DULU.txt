@@ -1,3 +1,8 @@
+=== 2026-12-18: WISHLIST: LATAR BATIK BIRU (ATAS PUTIH, MAKIN KE BAWAH MAKIN BERBATIK) ===
+- Permintaan: background halaman Wishlist terlalu polos; diberi motif batik biru yang halus (versi ramai dan versi memudar dari atas ditolak).
+- CSS di <style> terakhir: body[data-p=dreams] memakai motif kawung (SVG data URI, 60px) bertumpuk gradasi putih dari atas ke transparan di bawah, background-attachment fixed; html:has(body[data-p=dreams]) berwarna #e4edfb. Hanya halaman Wishlist; halaman lain tidak berubah. Kartu tetap putih.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer; belum diuji di HP asli (termasuk background-attachment fixed di WebView).
+
 === 2026-12-18: WISHLIST TERHUBUNG KE ALBUM (CEKLIS = ADA DOKUMENTASI) ===
 - Permintaan: mengceklis impian harus memunculkan popup tambah foto ke Album; ceklis wajib punya dokumentasi di Album.
 - dreamToggle: kalau belum selesai, membuka drAlbum(i) = memForm() Album dengan judul terisi nama impian dan tanggal hari ini (judul popup "Dokumentasi impian", ada keterangan). Impian baru done=true setelah memSave menyimpan foto baru; ditutup tanpa simpan = tetap belum tercentang. Penanda sementara: var owDrPend ({i,t}), dibersihkan di cl().
