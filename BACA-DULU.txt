@@ -1,3 +1,11 @@
+=== 2026-12-18: MUSIK: JARINGAN TIDAK STABIL (RETRY LEBIH SABAR + DAFTAR LAGU TERSIMPAN) ===
+- Keluhan: masih susah terhubung ke YouTube saat jaringan tidak stabil.
+- ytApi: retry naik dari 3x jadi 5x, jeda bertahap 0,8 / 1,6 / 3,2 / 6 dtk (+ acak sedikit). Kalau HP offline, menunggu event online (maks 20 dtk) sebelum mencoba, jadi percobaan tidak habis sia-sia. Galat permanen (kode 4xx selain 408 dan 429) tidak diulang. Pesan di halaman Musik: "Jaringan tersendat, mencoba lagi (n/5)...".
+- ytApi1 (mode web/fetch): ditambah batas waktu 20 dtk (AbortController). Di APK batas waktu CapacitorHttp sudah ada.
+- ytList dibungkus: daftar lagu yang berhasil dibaca disimpan di localStorage (kunci owYL_<id playlist>), tidak menimpa salinan yang lebih lengkap. Kalau YouTube tidak terjangkau, salinan itu dipakai dengan pesan "Jaringan bermasalah, memakai daftar lagu tersimpan". Fungsi aslinya jadi ytList0.
+- Belum diubah: versi klien YTV (2.20250120.01.00); kandidat berikutnya kalau masih gagal.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Logika retry dan salinan diuji dengan node (tiruan); belum diuji di HP asli dan belum diuji jaringan nyata.
+
 === 2026-12-18: TOMBOL JOIN ABU-ABU DAN TIDAK BISA DITEKAN SAAT TIDAK ADA YANG DENGERIN ===
 - Permintaan: saat pasangan tidak dengerin musik, tombol Join tetap tampil tapi abu-abu dan tidak bisa ditekan (menggantikan keputusan 2026-12-17 yang menyembunyikan pil saat kosong).
 - gabUI: keadaan kosong sekarang berteks pil "Join" (sebelumnya kosong dan tersembunyi); aria-disabled dan tabindex ikut keadaan. CSS .jn.kosong em: abu-abu #dfe3ea, teks #98a1b3, cursor not-allowed, tanpa bayangan dan efek tekan. Kartu tetap putus-putus seperti sebelumnya.
