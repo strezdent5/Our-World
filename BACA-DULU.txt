@@ -1,3 +1,11 @@
+=== 2026-12-19: PET: HALAMAN PET DIPERBARUI, EMOJI DIGANTI DOMBA ANIMASI ===
+- Permintaan: halaman Pet diperbaiki dan memakai domba milik user (video gif_tenang.mp4).
+- Video diubah jadi animasi WebP transparan (domba-tenang.webp, 300px, 12 fps, sekitar 1,4 MB, berulang terus) dan ditambahkan ke files di dalam data.bin.
+- rPet dirombak: kartu panggung bulat dengan domba, lencana tahap "Baby" (baru tampilan, aturan naik tahap belum ada), pil koin di tengah atas, bubble suasana hati di kanan atas, teks keterangan menurut keadaan (petTxt). Saat tidur domba diredupkan dan ada "Zzz". Outfit masih emoji yang ditempel di kepala domba.
+- Bar Lapar/Energi/Bersih diberi ikon dan persen; tombol ruangan jadi pil yang bisa digeser; ruang aktif tampil di kartu biru muda. CSS baru ditandai /*owPS*/ di <style> terakhir, hanya untuk #p-pet. petDecay, renderRoom, petFeed/Sleep/Bath/Outfit, mini game tidak diubah.
+- Baru satu ekspresi (tenang). Ekspresi lain (tertawa, sedih, tidur, dll) menyusul kalau videonya ada.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dirender di Chromium komputer dengan CSS asli aplikasi (keadaan biasa dan tidur); belum dilihat di HP asli.
+
 === 2026-12-18: ALBUM: BINGKAI TANDA TANYA DI PALING BAWAH ===
 - Permintaan: di Album ditambah satu bingkai berisi tanda tanya di paling bawah, artinya bikin penasaran kegiatan selanjutnya; selalu jadi yang terakhir.
 - rMem: tampilan perjalanan (tlv) menambahkan .aqrow > .qcell > .afr.polaroid (isi "?" biru yang bergoyang pelan, tulisan "selanjutnya apa ya?") setelah baris foto terakhir, di tengah garis putus-putus. Sengaja BUKAN kelas .arow dan tanpa data-i, supaya panah antar foto (owArw), pengaturan halaman (owPgApply) dan mode Edit tidak menyentuhnya. Tampilan galeri (grid) menambahkan kotak .pl.qpl "?" di ujung. Selalu paling akhir, tidak ikut urutan/filter momen, hanya muncul kalau ada foto yang tampil.
