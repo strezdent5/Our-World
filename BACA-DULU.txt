@@ -1,3 +1,12 @@
+=== 2026-12-20: PET: 15 EKSPRESI DOMBA DIBUAT ULANG LEBIH HD ===
+- Permintaan: pet dibuat lebih HD. Dasarnya 15 video gif_*.mp4 (1280x720) milik user, bukan WebP lama yang kecil.
+- Hasil: 15 berkas domba-*.webp (nama sama, jadi kode tidak diubah) diganti: kanvas 504x406 (lama 288x232; rasio sama, jadi ukuran tampil di halaman Pet tidak berubah), 12 fps, transparan, loop tanpa jeda.
+- Background dihapus ulang dari video (tepi bersih tanpa garis putih; Zzz, air mata, tanda marah, uap pipi ikut utuh). Ukuran domba disamakan di semua ekspresi (video tenang, ketawa, sedih aslinya zoom beda).
+- 12 video asli memotong kaki domba di tepi bawah; bagian bawahnya ditambal dari pose diam video tenang yang utuh.
+- Loop dirapikan: excited, liat_makanan, marah, sakit, tenang dipangkas sedikit di ujung supaya akhir nyambung ke awal; sedih (20 detik, 10 detik pertama cuma diam) dipotong jadi bagian sedihnya saja (sekitar 8,6 detik). ketawa kini dari ketawa.mp4 (bukan ketawa.gif lama, jadi tanpa percikan/air mata gif lama).
+- Konsekuensi ukuran: webp total sekitar 15 MB (lama 4,9 MB); data.bin jadi 30,6 MB (lama 16,2 MB), jadi unduhan OTA lebih berat. Kalau terlalu berat, bisa diturunkan (10 fps / kualitas lebih rendah, kira-kira 23 MB).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi (Python dan WebCrypto Node), berkas lain dan html tidak berubah. Dilihat di Chrome komputer (lama vs baru, 3x DPR); belum dilihat di HP asli.
+
 === 2026-12-19: PET: 15 EKSPRESI DOMBA DISIMPAN DI DATA.BIN (SIAP DIPANGGIL FITUR LAIN) ===
 - Permintaan: semua ekspresi domba milik user disimpan dulu di dalam aplikasi supaya fitur berikutnya tinggal memanggilnya.
 - Ditambahkan ke files di data.bin: domba-tenang, -ketawa, -excited, -manja, -malu, -liat-makanan, -lapar, -ngantuk, -tidur, -sedih, -kecewa, -cemberut, -ngambek, -marah, -sakit (.webp animasi transparan, kanvas 288x232, 7 fps; ketawa dari ketawa.gif 8 frame). gif_tenang_1.mp4 dilewati karena sama persis dengan gif_tenang.mp4. Total sekitar 4,9 MB; data.bin jadi 16,2 MB.
