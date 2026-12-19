@@ -1,3 +1,11 @@
+=== 2026-12-19: PET: 15 EKSPRESI DOMBA DISIMPAN DI DATA.BIN (SIAP DIPANGGIL FITUR LAIN) ===
+- Permintaan: semua ekspresi domba milik user disimpan dulu di dalam aplikasi supaya fitur berikutnya tinggal memanggilnya.
+- Ditambahkan ke files di data.bin: domba-tenang, -ketawa, -excited, -manja, -malu, -liat-makanan, -lapar, -ngantuk, -tidur, -sedih, -kecewa, -cemberut, -ngambek, -marah, -sakit (.webp animasi transparan, kanvas 288x232, 7 fps; ketawa dari ketawa.gif 8 frame). gif_tenang_1.mp4 dilewati karena sama persis dengan gif_tenang.mp4. Total sekitar 4,9 MB; data.bin jadi 16,2 MB.
+- Cara memanggil: const DOMBA={tenang:'domba-tenang.webp',...} (nama berkas diganti jadi blob oleh pemuat, jadi tulis nama persis seperti itu). Teks dan emoji tiap ekspresi ada di PEX[nama]. petExpr() memilih ekspresi menurut keadaan; petSay([[nama,ms],...]) menampilkan ekspresi sementara berurutan; petTap() dipanggil saat domba disentuh.
+- Pilihan otomatis (prioritas): tidur; sakit (semua bar rendah); marah (lapar <8); ngambek (2+ kebutuhan <25); lapar; cemberut (kotor); ngantuk; sedih (rata-rata <45); kecewa (ada bar <50); excited (semua >=85); selain itu tenang. Peristiwa: sentuh = manja; makan = liat-makanan lalu ketawa; mandi = malu; bangun = ngantuk; koin dari mini game = ketawa; ganti outfit = excited.
+- Domba pada halaman Pet kini gambar animasi per ekspresi (menggantikan satu animasi tenang). Logika petDecay, renderRoom, makan/tidur/mandi/outfit/mini game tidak diubah selain pemanggilan ekspresi.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer dengan CSS asli aplikasi (11 keadaan dan semua peristiwa, tanpa galat); belum dilihat di HP asli.
+
 === 2026-12-19: PET: HALAMAN PET DIPERBARUI, EMOJI DIGANTI DOMBA ANIMASI ===
 - Permintaan: halaman Pet diperbaiki dan memakai domba milik user (video gif_tenang.mp4).
 - Video diubah jadi animasi WebP transparan (domba-tenang.webp, 300px, 12 fps, sekitar 1,4 MB, berulang terus) dan ditambahkan ke files di dalam data.bin.
