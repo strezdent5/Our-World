@@ -986,3 +986,10 @@ CATATAN
 - Cerita yang sudah diisi tampil "???" sampai keduanya mengisi; setelah disimpan tidak bisa diubah. Disembunyikan hanya di tampilan.
 - Data di database: dokumen terenkripsi bb_ROOM_WHO (tiap orang menulis miliknya sendiri), kunci per foto m.bid/m.pid. Fungsi owBb*, CSS #owBbCss.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Sinkron dua HP belum diuji.
+
+=== 2026-12-20: TAB PET: TAMPILAN BARU GAYA POU ===
+- Tab Pet (rPet()/renderRoom()) dirombak total mengikuti pola UI game Pou: status lapar/energi/bersih jadi 3 lingkaran progress (ring) di atas, bukan bar panjang; domba berdiri di "kamar" dengan lantai+dinding yang ganti warna sesuai tab aktif (oranye=Makan, biru=Kamar, cyan=Mandi, hijau=Taman, ungu=Outfit) lengkap dekorasi kecil per ruangan; navigasi 5 tab jadi ikon bulat flat di bar bawah (kelas .nav2, bukan .nav global) dengan tab aktif dikasih pil warna; area aksi (tombol makan/tidur/mandi, grid minigame, grid outfit) dibungkus kartu .drawer dengan tombol besar .bigbtn.
+- Karakter domba (DOMBA{}, PEX{}, ekspresi) dan semua fungsi logika (petDecay, petExpr, petFeed, petSleep, petWake, petBath, petCoins, petOutfit, petPlay) TIDAK diubah sama sekali, cuma markup & CSS pembungkusnya.
+- CSS baru semua discope dengan prefix "#p-pet " supaya tidak bentrok ke halaman lain; class lama .bars/.br/.bar/.roomtabs/.stage/.chip/.mood/.dombaw(lama)/.dsh(lama) sudah tidak dipakai lagi di halaman Pet (beberapa definisi tema lama untuk nama kelas itu jadi tidak terpakai tapi tidak merusak apa pun). Class .coinbar dan .shop/.sitem (punya tema day/night) tetap dipakai apa adanya.
+- Sudah diuji render nyata (headless Chromium, bukan cuma mockup) dari hasil akhir kode yang di-push, kelima tab (Makan/Kamar/Mandi/Taman/Outfit) sudah dicek screenshotnya sebelum push.
+- Yang berubah hanya www/data.bin (update kecil, tidak perlu build APK baru). Byte 0-151 dipertahankan, iv konten baru, diuji buka dengan kedua sandi. Belum diuji di HP asli / belum dicek di WebView Android sungguhan.
