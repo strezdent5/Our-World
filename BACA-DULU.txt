@@ -1,3 +1,9 @@
+=== 2026-12-20: DAPUR PET: AMBANG JENDELA PUTIH DIHAPUS ===
+- Keluhan: ada warna putih keluar di jendela dapur.
+- Penyebab: ambang jendela putih yang ditambahkan di versi detail (rect x188 y170 lebar 120) lebih lebar dari bingkai dan menimpa dasar kedua tirai, jadi putihnya menonjol keluar.
+- Perbaikan: ambang putih itu dihapus. Rel tirai, lipatan tirai, dan pengikat tirai tetap.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html. Belum dilihat di HP asli.
+
 === 2026-12-20: DAPUR PET: TAPLAK MOTIF BUNGA, KARPET POLOS, MAKANAN LEBIH KE TENGAH ===
 - Permintaan: hapus titik-titik putus di karpet; ganti motif taplak meja; motif bunga dipilih (opsi C) dan harus ada juga di bagian atas meja; makanan kurang ke tengah.
 - Karpet (DP.a.f): cincin putus-putus putih dihapus, kembali polos (dua elips biru dan putih).
