@@ -1,3 +1,8 @@
+=== 2026-12-20: PET: GARIS TEPI LEBIH HALUS (LANJUTAN) ===
+- User bilang garis masih kurang halus. Perbaikan: siluet dan garis tepi dihaluskan lebih kuat, celah/serpihan krayon di garis ditutup, garis telinga ikut dimulus-kan, tanda marah merah tetap utuh.
+- Penyebab utama kasar sebelumnya: alpha WebP hanya 8 tingkat (alpha_quality 30). Sekarang alpha 256 tingkat (alpha_quality 100), kualitas warna 50.
+- Hanya www/data.bin; webp total sekitar 16 MB, data.bin sekitar 31 MB. Kalau terlalu berat bisa turun ke 10 fps. Byte 0-151 dipertahankan, iv baru, diuji kedua sandi.
+
 === 2026-12-20: PET: GARIS TEPI TIDAK LAGI KRAYON ===
 - Permintaan user: garis tepi gambar domba jangan bertekstur krayon.
 - Garis tepi bertekstur diganti garis mulus warna solid (cokelat), siluet juga dihaluskan. Mata, hidung, mulut, tanda marah merah, Zzz, air mata, uap, dan garis tipis di bulu tidak disentuh. Dikerjakan per frame sebelum diperkecil ke 504x406.
