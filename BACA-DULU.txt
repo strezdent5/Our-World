@@ -1,3 +1,10 @@
+=== 2026-12-20: DAPUR PET: TAPLAK MOTIF BUNGA, KARPET POLOS, MAKANAN LEBIH KE TENGAH ===
+- Permintaan: hapus titik-titik putus di karpet; ganti motif taplak meja; motif bunga dipilih (opsi C) dan harus ada juga di bagian atas meja; makanan kurang ke tengah.
+- Karpet (DP.a.f): cincin putus-putus putih dihapus, kembali polos (dua elips biru dan putih).
+- Taplak (owMejaHTML, svg .owMj): jahitan putus-putus dan garis tepi dalam permukaan dihapus. Ditambah <pattern id="tcFl"> (64x40): bunga putih kecil berinti kuning, dua bunga per ubin, dipakai di kain menjuntai dan permukaan atas meja (path yang sama dengan bentuk aslinya, ditaruh di atas fill biru).
+- Makanan: posisi vertikal naik (CSS .owFd top 8.5% jadi 0.5%) supaya duduk di tengah permukaan meja, tidak menempel di tepi depan; array xs [105,165,225,285] jadi [114,168,222,276] (sedikit lebih rapat, pusat tetap di tengah). Logika seret makanan tidak diubah.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html. Dirender di Chromium komputer (390x844) dengan SVG dan CSS asli dari data.bin; belum dilihat di HP asli.
+
 === 2026-12-20: DAPUR PET: FURNITUR DIPERKAYA DETAIL (VERSI N) ===
 - Permintaan: furnitur dapur terasa kurang detail dan terlalu polos. Dipilih "N (detail lebih banyak)" dari dua tingkat yang dicoba. Detail hanya pada bentuk furnitur, tanpa motif berulang baru (dinding dan lantai tidak diubah).
 - Kabinet atas: bingkai pintu, gagang batang (kenop bulat diganti), urat kayu tipis, list atas dan bawah. Kabinet bawah: laci dan pintu berbingkai (3 bagian), gagang, urat kayu, tepi meja kabinet, tapak bawah (kenop bulat diganti).
