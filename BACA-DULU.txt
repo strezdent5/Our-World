@@ -1,3 +1,9 @@
+=== 2026-12-20: PET: KAMAR: DOMBA DI ATAS KARPET, KASUR DIDORONG KE BELAKANG ===
+- Permintaan: posisi default domba lebih ke depan, yaitu di atas karpet di Kamar; kasur didorong ke belakang karena kasur besar tampak janggal dibanding lemari yang kecil.
+- Domba: rPet memberi kelas .pk pada .petcenter hanya saat petRoom=='tidur'; CSS /*owPK*/ menggeser pusatnya 18% tinggi panggung ke bawah (top: setengah tinggi dikurangi --nv, ditambah 18%), sehingga kaki domba di atas karpet. Ruangan lain tidak berubah. Bubble keinginan dan label nama ikut turun.
+- Kasur: dikecilkan dari lebar 58% jadi 42% dan dipindah rapat ke dinding sejajar dasar lemari (CSS /*owKK*/: kiri 3%, bawah 43%). Domba tidak lagi menutupi kasur kecuali sedikit di sudut kanan bawahnya. Bukaan kasur sekitar 125px (layar 390), jadi domba muat kalau nanti diskalakan sekitar 75-80% (belum otomatis masuk).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dirender di Chromium komputer (390x844 dan 360x640; lemari buka/tutup tetap jalan), tanpa galat skrip; belum dilihat di HP asli.
+
 === 2026-12-20: PET: KAMAR: KASUR HEWAN BESAR DI BAWAH JENDELA + LEMARI PAKAIAN BISA DIBUKA ===
 - Permintaan: kasur hewan model kubah bertelinga (contoh kasur kucing Lazada) berwarna senada kamar biru, diperbesar supaya domba muat masuk, dipindah ke bawah jendela; ditambah lemari pakaian di bawah rak yang terbuka saat diketuk.
 - Kasur (SVG .owKBk di KAMARB, hanya saat petRoom=='tidur'): badan biru muda, telinga biru berisi pink, bintik tapak biru tua, bibir krem, dalam navy, alas biru, pompom putih. CSS /*owKK*/: kiri 1%, bawah 34%, lebar 58% (bukaan sekitar 172px di layar 390 lebar; badan domba sekitar 161px). Domba belum otomatis masuk ke kasur; masih berdiri di tengah di depan kasur.
