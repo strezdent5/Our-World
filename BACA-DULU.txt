@@ -1089,3 +1089,15 @@ CATATAN
 - Kasur (.owKBk) hanya ada di ruang Kamar/Tidur. Kalau domba dilepas di atas kasur: domba mengecil dan masuk ke tengah kasur lalu otomatis tidur (petSleep(1)). Kalau dilepas di tempat lain: domba tetap di situ. Kalau domba sedang tidur di kasur lalu diseret keluar: domba bangun (petWake(1)) dan berdiri di tempat dilepas. Tombol Bangun / Tidur tetap mengembalikan domba ke tengah (petPos direset). Pindah ruang selain Kamar juga mereset posisi di kasur.
 - Posisi domba hanya disimpan di memori (tidak ke database), jadi kembali ke tengah kalau apk dibuka ulang. Logika pet lain (petDecay, petExpr, petFeed, petBath, petCoins, dst) tidak diubah.
 - Hanya www/data.bin (update kecil, tidak perlu build APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer 390x844 (geser bebas, masuk kasur, tarik keluar, ketuk biasa). Belum diuji di HP asli.
+
+=== 2026-12-20: PET DI KASUR: KEPALA TERTUTUP BIBIR KASUR ===
+- Permintaan: kepala domba sedikit tertutup bagian atas kasur supaya terlihat benar-benar di dalam kasur.
+- Saat domba masuk kasur, ada lapisan depan baru (.owKBf, dibuat oleh petBedFront() dari salinan SVG kasur .owKBk) yang menutupi bibir/atap kasur di depan domba. Lapisan ini dipotong (clipPath) supaya bagian dalam kasur yang gelap tidak ikut menutupi, jadi hanya bibir atas dan sisi kasur yang menutupi kepala dan telinga domba. Domba juga diatur lebih naik/besar sedikit (kaki di alas, puncak kepala di bawah bibir).
+- Lapisan hanya tampil ketika domba tidur di kasur (petPos.bed); hilang saat domba ditarik keluar atau bangun. Logika pet lain tidak diubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer 390x844, belum di HP asli.
+
+=== 2026-12-20: PET DI KASUR: BIBIR BAWAH JUGA MENUTUPI, POSISI LEBIH KE DALAM ===
+- Permintaan: bagian bawah domba juga tertutup bibir bawah kasur, dan posisi domba lebih ke dalam.
+- Lapisan depan kasur (.owKBf / petBedFront()) sekarang menutupi seluruh bagian luar lubang kasur (clipPath: seluruh SVG dikurangi elips dalam), jadi bibir atas, sisi, dan bibir bawah semuanya di depan domba; bagian dalam yang gelap tetap di belakang domba.
+- Posisi domba di kasur diturunkan (kaki masuk di bawah bibir bawah), ukurannya disesuaikan (tinggi sekitar 132/170 tinggi kasur) supaya puncak kepala tetap sedikit terselip di bawah bibir atas. Cuma di drop/posisi di kasur (petDragEnd); logika pet lain tidak diubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer 390x844, belum di HP asli.
