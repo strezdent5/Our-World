@@ -1138,3 +1138,9 @@ CATATAN
 - Lapisan depan kasur (.owKBf / petBedFront()) sekarang menutupi seluruh bagian luar lubang kasur (clipPath: seluruh SVG dikurangi elips dalam), jadi bibir atas, sisi, dan bibir bawah semuanya di depan domba; bagian dalam yang gelap tetap di belakang domba.
 - Posisi domba di kasur diturunkan (kaki masuk di bawah bibir bawah), ukurannya disesuaikan (tinggi sekitar 132/170 tinggi kasur) supaya puncak kepala tetap sedikit terselip di bawah bibir atas. Cuma di drop/posisi di kasur (petDragEnd); logika pet lain tidak diubah.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer 390x844, belum di HP asli.
+
+=== 2026-12-20: TAB PET: DAPUR BARU (BIRU) ===
+- Permintaan: perbaiki tampilan dapur (ruang Makan) di tab Pet, gayanya seperti Kamar, warna biru supaya senada.
+- Dapur sekarang digambar SVG (owDapurHTML(), CSS #owDpCss, kelas .dpA, .owDp, .owDpF): dinding biru muda dengan pita putih, kabinet atas, jendela bertirai biru, lampu gantung, ubin dan kompor dengan panci, meja dapur biru, kulkas, lantai kotak-kotak biru, karpet bundar dan mangkuk makan. Emoji lama (panci dan mangkuk) dihapus.
+- Domba di ruang Makan diturunkan sedikit (kelas pk, sama seperti Kamar) supaya perabot kelihatan. Karakter dan logika pet tidak diubah.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dicek render nyata (headless Chromium 390x844) untuk Dapur dan Kamar. Belum diuji di HP asli.
