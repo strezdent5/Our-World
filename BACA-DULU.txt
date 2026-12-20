@@ -1,3 +1,9 @@
+=== 2026-12-20: PET: PERGANTIAN EKSPRESI DOMBA HALUS (CROSSFADE) ===
+- Keluhan: perpindahan animasi antar ekspresi terlalu jelas kedip-kedipnya.
+- Penyebab: rPet membuat ulang <img> domba tiap dipanggil, jadi gambar dimuat dan animasinya mulai dari awal (berkedip) walau ekspresinya sama.
+- Perbaikan: rPet menyimpan <img> lama; kalau ekspresi sama, elemen lama dipakai lagi (animasi tidak terputus); kalau beda, gambar baru didecode dulu lalu pudar silang 0,45 dtk dengan gambar lama (kelas .domba.old, fungsi petImgSwap, tanda /*owPF*/).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (rPet berulang, petSay berurutan, tanpa galat); belum dilihat di HP asli.
+
 === 2026-12-20: PET: PET DI TENGAH, BAYANGAN DEKAT, NAVIGASI BAWAH JADI NAVIGASI PET, TOMBOL KEMBALI ===
 - Permintaan: pet belum di tengah, bayangan terlalu jauh dari kaki; navigasi bawah (Home, Album, Chat, Musik, Main) di halaman Pet diganti navigasi pet dengan desain sama (hanya ikon beda); tombol kembali ke Home di pojok kiri atas.
 - Navigasi: <nav> kini punya 5 tombol .pn (Makan, Tidur/Bangun, Mandi, Main, Outfit) di samping 5 tombol lama. CSS /*owPN*/ menyembunyikan tombol lama dan menampilkan tombol pn hanya saat body[data-p=pet]; desainnya memakai aturan nav yang sama (pil biru-navy saat aktif). Ikon garis baru: garpu-pisau, bulan (jadi matahari saat tidur), tetes air, gamepad, kaus. Fungsi petNavSync() (dipanggil di akhir rPet) mengatur tombol aktif dan label Tidur/Bangun. Bar aksi lama di dalam panggung dihapus.
