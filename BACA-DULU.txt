@@ -1,3 +1,10 @@
+=== 2026-12-20: DAPUR PET: FURNITUR DIPERKAYA DETAIL (VERSI N) ===
+- Permintaan: furnitur dapur terasa kurang detail dan terlalu polos. Dipilih "N (detail lebih banyak)" dari dua tingkat yang dicoba. Detail hanya pada bentuk furnitur, tanpa motif berulang baru (dinding dan lantai tidak diubah).
+- Kabinet atas: bingkai pintu, gagang batang (kenop bulat diganti), urat kayu tipis, list atas dan bawah. Kabinet bawah: laci dan pintu berbingkai (3 bagian), gagang, urat kayu, tepi meja kabinet, tapak bawah (kenop bulat diganti).
+- Jendela: rel tirai dengan ujung bulat, lipatan tirai, pengikat tirai, ambang jendela. Jam: penanda 12/3/6/9. Toples: tutup kayu dan label putih. Tanaman: bibir pot dan daun ketiga. Panci: kilap dan uap. Rel peralatan (sendok sayur, spatula, alat lain) di atas backsplash. Kulkas: bayangan sisi, garis pintu, dua magnet, secarik catatan.
+- Meja (owMejaHTML): tutup kaki, garis tepi dalam di permukaan, jahitan putus-putus di taplak. Karpet (DP.a.f): cincin putus-putus putih di dalam lingkaran biru.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html. Dirender di Chromium komputer (390x844) memakai SVG dan CSS asli dari data.bin; belum dilihat di HP asli.
+
 === 2026-12-20: DAPUR PET: LANTAI KAYU, SEMUA LEMARI KAYU ===
 - Permintaan: dapur pet terlalu ramai (dinding bertitik, ubin backsplash, lantai kotak-kotak). Dinding tidak diubah; fokus lantai. Dipilih lantai kayu dan semua lemari dari kayu (opsi L2: kabinet atas lebih terang, kabinet bawah lebih tua), tidak semua furnitur kayu.
 - Kode: CSS #owDpCss ".dpA .floor" diganti dari kotak-kotak conic-gradient jadi papan kayu: repeating-linear-gradient(180deg, garis #DCC29B tiap 28px) di atas #EBD8BC. DP.a.w: kabinet atas fill #E8C99B (garis #C9A06A, kenop #8A5A3A); kabinet bawah badan #D9AE74, meja kabinet #B98A52, garis pintu #B98A52, kenop #FFF8EC. Dinding bertitik, backsplash ubin, jendela, tirai, kulkas, toples, meja taplak, karpet tidak diubah.
