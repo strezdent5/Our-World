@@ -1,3 +1,9 @@
+=== 2026-12-20: PET: KAMAR JADI DESAIN B VERSI BIRU ===
+- Permintaan: kamar memakai desain B (pagi cerah) tapi warnanya biru. Dipilih setelah melihat pratinjau perbandingan kamar lama vs desain B biru.
+- Ruangan Kamar (petRoom tidur): emoji kasur dan bulan dihapus. Dinding bergaris biru muda dengan list putih di bawahnya, lantai biru dengan sinar terang, jendela (matahari + awan), rak berisi buku dan bingkai, tanaman, dan karpet biru tiga lapis di bawah nama domba. Dekorasi berupa SVG kecil (KAMARB: .owKBw untuk dinding, .owKBr untuk karpet) yang disisipkan rPet hanya saat petRoom=='tidur'. Ruangan lain tidak berubah.
+- CSS baru ditandai /*owKB*/ di <style> terakhir. Catatan: <style> terakhir itu berakhir dengan @media(prefers-reduced-motion:reduce){ yang tidak tertutup, jadi CSS baru diawali } supaya tidak ikut terjebak di dalam blok itu. Di layar pendek (tinggi <=700px) dekorasi dinding diperkecil 70% supaya tidak menabrak bubble.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dirender di Chromium komputer (390x844 dan 360x640, ruang Kamar dan Dapur), tanpa galat skrip; belum dilihat di HP asli.
+
 === 2026-12-20: PET: NAVIGASI PET JADI PINDAH RUANGAN (DAPUR, KAMAR, MANDI, R. SAKIT, TAMAN) ===
 - Permintaan: navigasi pet dipakai untuk berpindah ruangan: dapur/tempat makan, kamar tidur, kamar mandi + toilet digabung, rumah sakit, taman. Main nanti di taman, outfit nanti di kamar (dipikirkan belakangan).
 - Nav pet (tombol .pn): Dapur (petRoom makan), Kamar (tidur), Mandi (mandi, sudah termasuk toilet), R. Sakit (rs, baru), Taman (taman, baru). petAct(a) sekarang hanya pindah ruangan (menutup panel). Aksi tiap ruangan lewat tombol bulat navy di bawah (.pact, petActHTML/petDo): Dapur "Beri makan" (petFeed), Kamar "Tidur"/"Bangun" (petSleep/petWake), Mandi "Mandi & toilet" (petBath). R. Sakit dan Taman belum punya aksi.
