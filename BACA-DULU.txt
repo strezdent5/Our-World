@@ -1,3 +1,9 @@
+=== 2026-12-20: PET: KAMAR: JENDELA DIRATAKAN, POT DI ATAS RAK ===
+- Keluhan: bentuk 3D pada jendela kamar terlihat aneh dan pot tanaman melayang.
+- Jendela (SVG .owKBw di KAMARB): segitiga biru di sisi kiri (yang tampak seperti sisi 3D) dibuang; diganti batang tirai, dua tirai persegi di kiri dan kanan dengan garis lipatan, bingkai jendela datar, dan ambang jendela rata.
+- Rak: pot dan tanaman dipindah ke atas rak bawah (sebelumnya digambar di bawah rak sehingga tampak melayang), di sebelah bingkai foto yang kini berdiri di rak. Kedua rak diberi penyangga kecil supaya menempel ke dinding.
+- Hanya www/data.bin (update kecil); CSS dan logika tidak diubah. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dirender di Chromium komputer (390x844 dan 360x640), tanpa galat skrip; belum dilihat di HP asli.
+
 === 2026-12-20: PET: KOTAK UCAPAN DIGANTI BUBBLE PIKIRAN BERISI IKON KEINGINAN ===
 - Permintaan: kotak ucapan (teks seperti "Seneng banget hari ini!") diganti bubble yang hanya muncul saat domba ingin sesuatu, berisi ikon sesuai keinginannya (lapar, ngantuk, mau mandi, dst). Ikon main DITAHAN dulu (menunggu Taman punya aksi main).
 - Kode: petWants() menentukan keinginan, petBubbleHTML() membuat bubble (ganti <div class="bubble"> di template rPet). Aturan: makan jika hunger<50, tidur jika energy<50, mandi jika clean<50, urut dari yang paling rendah, maksimal 3 ikon; di bawah 25 ikon diberi lingkaran dan berdenyut (.urg). Kalau hunger<8 dan clean<25 dan energy<25 (sakit) hanya ikon R. Sakit. Saat tidur atau saat reaksi sementara (petExp aktif: ketawa, manja, malu, dll) tidak ada bubble; kalau tidak ada keinginan bubble tidak tampil sama sekali. Tidak ada tulisan; tiap ikon punya aria-label.
