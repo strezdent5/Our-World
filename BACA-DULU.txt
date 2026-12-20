@@ -1,3 +1,8 @@
+=== 2026-12-20: PET: GARIS TEPI TIDAK LAGI KRAYON ===
+- Permintaan user: garis tepi gambar domba jangan bertekstur krayon.
+- Garis tepi bertekstur diganti garis mulus warna solid (cokelat), siluet juga dihaluskan. Mata, hidung, mulut, tanda marah merah, Zzz, air mata, uap, dan garis tipis di bulu tidak disentuh. Dikerjakan per frame sebelum diperkecil ke 504x406.
+- Hanya www/data.bin (15 domba-*.webp); webp total sekitar 13 MB, data.bin sekitar 28 MB. Byte 0-151 dipertahankan, iv baru, diuji kedua sandi.
+
 === 2026-12-20: PET: 15 EKSPRESI DOMBA DIBUAT ULANG LEBIH HD ===
 - Permintaan: pet dibuat lebih HD. Dasarnya 15 video gif_*.mp4 (1280x720) milik user, bukan WebP lama yang kecil.
 - Hasil: 15 berkas domba-*.webp (nama sama, jadi kode tidak diubah) diganti: kanvas 504x406 (lama 288x232; rasio sama, jadi ukuran tampil di halaman Pet tidak berubah), 12 fps, transparan, loop tanpa jeda.
