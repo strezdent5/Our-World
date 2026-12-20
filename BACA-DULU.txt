@@ -1,3 +1,8 @@
+=== 2026-12-20: PET: GELOMBANG KECIL DI GARIS DIHAPUS ===
+- User minta gelombang kecil di garis tepi dihapus, gelombang besar (lekuk awan bulu) dipertahankan karena itu bentuk gambar.
+- Penghalus sekarang dihitung dalam piksel kanvas (bukan piksel video), jadi kekuatannya sama di semua ekspresi walau zoom video beda. Gelombang berperiode kecil hilang, lekuk besar tetap. Garis dan siluet dihaluskan dengan ukuran yang sama supaya tidak ada selisih.
+- Hanya www/data.bin (15 domba-*.webp, alpha 256 tingkat); data.bin sekitar 31 MB. Byte 0-151 dipertahankan, iv baru, diuji kedua sandi.
+
 === 2026-12-20: PET: GARIS TEPI LEBIH HALUS (LANJUTAN) ===
 - User bilang garis masih kurang halus. Perbaikan: siluet dan garis tepi dihaluskan lebih kuat, celah/serpihan krayon di garis ditutup, garis telinga ikut dimulus-kan, tanda marah merah tetap utuh.
 - Penyebab utama kasar sebelumnya: alpha WebP hanya 8 tingkat (alpha_quality 30). Sekarang alpha 256 tingkat (alpha_quality 100), kualitas warna 50.
