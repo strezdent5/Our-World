@@ -1,3 +1,10 @@
+=== 2026-12-20: PET: LAMPU/KEGELAPAN KAMAR TIDAK LAGI BERKEDIP SAAT PET DIKETUK ===
+- Keluhan: saat lampu mati dan pet di luar kasur, layar berkedip-kedip setiap pet diketuk.
+- Penyebab: overlay gelap .owNight punya animasi fade-in (owNg 0,5 dtk) dan ikut dibuat ulang tiap rPet (ketuk pet memanggil petSay yang menggambar ulang beberapa kali), sehingga kegelapan hilang lalu memudar masuk lagi. Diukur: opasitas overlay turun ke 0 lalu naik lagi sekitar 0,5 detik setiap ketuk.
+- Perbaikan: fade-in hanya ada pada kelas .owNight.fx, yang dipasang hanya sesaat setelah lampu benar-benar dimatikan (petLampFx diset di petLamp, otomatis padam 700 ms). Gambar ulang biasa (ketuk pet, ganti ekspresi, interval, pindah ruangan) menggambar overlay langsung penuh tanpa animasi. Efek mengurangi gerak tetap dihormati.
+- Diuji di Chromium komputer: ketuk pet saat lampu mati di luar kasur dan gambar ulang biasa, opasitas overlay tetap 1 tanpa turun; mematikan lampu tetap memudar halus; alur tidur/bangun/posisi kasur lolos uji ulang tanpa galat. Belum dilihat di HP asli.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html.
+
 === 2026-12-20: PET: POSISI PET TIDAK LAGI PINDAH-PINDAH ===
 - Keluhan: posisi default pet (di atas karpet) sering tidak konsisten; pet berpindah sendiri saat dikeluarkan dari kasur dan saat berada di kasur.
 - Penyebab 1: bubble keinginan (.ibub) ikut dihitung dalam tinggi wadah .petcenter yang dipusatkan, jadi tiap bubble muncul/hilang (saat ada kebutuhan, saat reaksi sementara, saat tidur) pet bergeser sekitar 34px di layar 390x844. Posisi seret/kasur yang disimpan dalam piksel ikut meleset.
