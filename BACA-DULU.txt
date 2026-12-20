@@ -1,3 +1,13 @@
+=== 2026-12-20: PET: PET DI TENGAH, BAYANGAN DEKAT, NAVIGASI BAWAH JADI NAVIGASI PET, TOMBOL KEMBALI ===
+- Permintaan: pet belum di tengah, bayangan terlalu jauh dari kaki; navigasi bawah (Home, Album, Chat, Musik, Main) di halaman Pet diganti navigasi pet dengan desain sama (hanya ikon beda); tombol kembali ke Home di pojok kiri atas.
+- Navigasi: <nav> kini punya 5 tombol .pn (Makan, Tidur/Bangun, Mandi, Main, Outfit) di samping 5 tombol lama. CSS /*owPN*/ menyembunyikan tombol lama dan menampilkan tombol pn hanya saat body[data-p=pet]; desainnya memakai aturan nav yang sama (pil biru-navy saat aktif). Ikon garis baru: garpu-pisau, bulan (jadi matahari saat tidur), tetes air, gamepad, kaus. Fungsi petNavSync() (dipanggil di akhir rPet) mengatur tombol aktif dan label Tidur/Bangun. Bar aksi lama di dalam panggung dihapus.
+- petAct untuk makan/tidur/mandi kini menutup panel Main/Outfit yang sedang terbuka (sebelumnya panel tetap terbuka).
+- Tombol kembali: .pback bulat putih di kiri atas panggung (mengosongkan petPanel lalu nav('home')); lapisan gelap panel tidak menutupinya (topstrip z-index 6). Tombol Back Android tetap lewat owBack.
+- Posisi: .petcenter berada di tengah area antara atas dan navigasi (top = setengah dari tinggi panggung dikurangi --nv); fitPetStage kini membuat panggung penuh sampai bawah dan menyimpan tinggi navigasi di --nv. Batas dinding/lantai 52/48 supaya kaki di atas lantai; dekorasi digeser di atas navigasi; panel Main/Outfit muncul tepat di atas navigasi.
+- Bayangan: .dsh ditarik naik (margin-top -8%, lebar 68%, sedikit ke kanan mengikuti pusat massa badan) sehingga menempel di bawah kaki; drop-shadow gambar dikecilkan. Gambar domba sendiri sudah di tengah (diukur: pusat 0,50 dari lebar), kaki di 97,5% tinggi gambar.
+- CSS baru ditandai /*owPN*/ dan /*owPN2*/ di <style> terakhir.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dirender di Chromium komputer (390x844 dan 360x640): halaman Pet, panel Outfit/Main, tidur/bangun, tombol kembali; tanpa galat skrip. Belum dilihat di HP asli.
+
 === 2026-12-20: PET: GELOMBANG KECIL DI GARIS DIHAPUS ===
 - User minta gelombang kecil di garis tepi dihapus, gelombang besar (lekuk awan bulu) dipertahankan karena itu bentuk gambar.
 - Penghalus sekarang dihitung dalam piksel kanvas (bukan piksel video), jadi kekuatannya sama di semua ekspresi walau zoom video beda. Gelombang berperiode kecil hilang, lekuk besar tetap. Garis dan siluet dihaluskan dengan ukuran yang sama supaya tidak ada selisih.
