@@ -1,3 +1,10 @@
+=== 2026-12-20: PET: KAMAR: KASUR HEWAN BESAR DI BAWAH JENDELA + LEMARI PAKAIAN BISA DIBUKA ===
+- Permintaan: kasur hewan model kubah bertelinga (contoh kasur kucing Lazada) berwarna senada kamar biru, diperbesar supaya domba muat masuk, dipindah ke bawah jendela; ditambah lemari pakaian di bawah rak yang terbuka saat diketuk.
+- Kasur (SVG .owKBk di KAMARB, hanya saat petRoom=='tidur'): badan biru muda, telinga biru berisi pink, bintik tapak biru tua, bibir krem, dalam navy, alas biru, pompom putih. CSS /*owKK*/: kiri 1%, bawah 34%, lebar 58% (bukaan sekitar 172px di layar 390 lebar; badan domba sekitar 161px). Domba belum otomatis masuk ke kasur; masih berdiri di tengah di depan kasur.
+- Lemari (tombol .owKBl, fungsi owKL() dipanggil di template rPet setelah KAMARB; SVG di konstanta LEMARI): kanan 4,5%, bawah 43%, lebar 29%, di bawah rak. Dua pintu kayu + dua laci; saat diketuk petWard() menambah kelas .open dan kedua pintu mengecil ke samping (transisi 0,4 dtk) memperlihatkan tiga baju (pink, biru, kuning) pada batang gantung. Status buka/tutup disimpan di petWardOpen jadi tidak hilang saat rPet() menggambar ulang. Belum terhubung ke panel Outfit (hanya tampilan buka/tutup).
+- Perbaikan area ketuk: .petcenter selebar layar menutupi lemari, jadi diberi pointer-events:none dengan anak-anaknya (domba, bubble, label nama) pointer-events:auto. Diuji: ketuk domba/bubble tetap bekerja, ketuk lemari membuka dan menutup.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dirender di Chromium komputer (390x844 dan 360x640), tanpa galat skrip; belum dilihat di HP asli.
+
 === 2026-12-20: PET: KAMAR: JENDELA DIRATAKAN, POT DI ATAS RAK ===
 - Keluhan: bentuk 3D pada jendela kamar terlihat aneh dan pot tanaman melayang.
 - Jendela (SVG .owKBw di KAMARB): segitiga biru di sisi kiri (yang tampak seperti sisi 3D) dibuang; diganti batang tirai, dua tirai persegi di kiri dan kanan dengan garis lipatan, bingkai jendela datar, dan ambang jendela rata.
