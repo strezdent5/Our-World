@@ -1247,3 +1247,7 @@ CATATAN
 - Busa yang kena air hilang sedikit demi sedikit (owRinse). Kalau semua busa sudah hilang saat kepala dilepas, petBath() jalan.
 - rPet() ditunda selama shower atau sabun sedang dipegang.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-21: KAMAR MANDI PET: TIANG SHOWER LAMA, KEPALA BISA DITARIK ===
+- Tiang shower (.owSH) kembali ke bentuk lama. Saat diam selang tidak terlihat. Saat kepala ditarik selang keluar dari ujung tiang; saat dilepas selang memendek dan kepala masuk lagi (owShReturn, 350 ms).
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
