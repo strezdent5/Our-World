@@ -1236,3 +1236,8 @@ CATATAN
 - Tombol "Mandi & toilet" lama dihapus. Fungsi baru ditandai /*owMD*/, CSS #owMdCss. petAct, petDragEnd, dan rPet diubah sedikit.
 - Posisi, busa, dan air TIDAK disinkronkan ke HP pasangan.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-21: KAMAR MANDI PET: SABUN DIAMBIL DARI RAK ===
+- Tombol Sabun di bawah dihapus. Sabun (OWSOAP, .owShelf) ada di rak dinding kiri, diambil lalu dioleskan ke badan pet; busa hanya muncul kalau pet di bathtub. Setelah dilepas, sabun kembali ke rak.
+- Urutan: bathtub -> oles sabun -> tombol Shower (bilas, petBath()).
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
