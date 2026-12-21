@@ -1251,3 +1251,7 @@ CATATAN
 === 2026-12-21: KAMAR MANDI PET: TIANG SHOWER LAMA, KEPALA BISA DITARIK ===
 - Tiang shower (.owSH) kembali ke bentuk lama. Saat diam selang tidak terlihat. Saat kepala ditarik selang keluar dari ujung tiang; saat dilepas selang memendek dan kepala masuk lagi (owShReturn, 350 ms).
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-21: KAMAR MANDI PET: TIANG SHOWER DIPERBESAR ===
+- Tiang (.owSH) lebih lebar (100px, stroke 11) dan lebih ke bawah; kepala shower 74x54; selang (.owHose) stroke 11/5, sedikit lebih kecil dari tiang.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
