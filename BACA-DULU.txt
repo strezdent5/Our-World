@@ -1,3 +1,8 @@
+=== 2026-12-21: KAMAR MANDI PET: PET BERDIRI DI LANTAI, BATHTUB DAN TOILET DIMUNDURKAN ===
+- Keluhan: pet terlihat seperti berdiri di dinding.
+- Perbaikan (CSS /*owMDF*/ di #owMdCss): bathtub, toilet, tiang shower, dan rak sabun dinaikkan; pet di kamar mandi (kelas .petcenter.md) diturunkan ke depan bathtub. Kelas .intub (dipasang petBubSync) membuat pet tetap di balik bibir bathtub saat di dalamnya. Area lepas untuk masuk bathtub/toilet dipersempit (owMandiDrop) supaya pet di depan tidak tersedot masuk. Layar pendek (<=700px): rak sabun diperkecil dan pindah ke bawah jendela.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (390x844 dan 360x640, seret ke bathtub/toilet); belum di HP asli.
+
 === 2026-12-21: PET: TIDAK BISA DISERET KE DINDING ===
 - Keluhan: pet bisa diseret sampai ke dinding.
 - Penyebab: batas seret di petDragMove() hanya layar (di bawah .topstrip dan di atas nav), tidak mengenal garis lantai.
