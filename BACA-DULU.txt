@@ -1241,3 +1241,9 @@ CATATAN
 - Tombol Sabun di bawah dihapus. Sabun (OWSOAP, .owShelf) ada di rak dinding kiri, diambil lalu dioleskan ke badan pet; busa hanya muncul kalau pet di bathtub. Setelah dilepas, sabun kembali ke rak.
 - Urutan: bathtub -> oles sabun -> tombol Shower (bilas, petBath()).
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-21: KAMAR MANDI PET: SHOWER BERSELANG ===
+- Tombol Shower dan owShower() dihapus. Kepala shower (.owHead) ditarik dengan jari, selang (.owHose) ikut memanjang, air keluar dari kepala selama ditahan.
+- Busa yang kena air hilang sedikit demi sedikit (owRinse). Kalau semua busa sudah hilang saat kepala dilepas, petBath() jalan.
+- rPet() ditunda selama shower atau sabun sedang dipegang.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
