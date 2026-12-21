@@ -1,3 +1,8 @@
+=== 2026-12-21: KAMAR MANDI PET: PET BASAH SETELAH MANDI, DILAP PAKAI HANDUK ===
+- Setelah busa habis dibilas, pet basah (owWet, owSoak). Keluarkan dari bathtub, tarik handuk di gantungan lalu gosokkan sampai tetesan habis; baru petBath() jalan. Kalau aplikasi ditutup sebelum kering, mandinya belum terhitung.
+- Handuk yang ditarik adalah simulasi kain di canvas (owCloth), desainnya sama dengan handuk di dinding. Pet ikut terpencet saat digosok. Fungsi/CSS baru ditandai /*owTW*/. Status basah tidak disinkronkan.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum di HP asli.
+
 === 2026-12-21: KAMAR MANDI PET: PET BERDIRI DI LANTAI, BATHTUB DAN TOILET DIMUNDURKAN ===
 - Keluhan: pet terlihat seperti berdiri di dinding.
 - Perbaikan (CSS /*owMDF*/ di #owMdCss): bathtub, toilet, tiang shower, dan rak sabun dinaikkan; pet di kamar mandi (kelas .petcenter.md) diturunkan ke depan bathtub. Kelas .intub (dipasang petBubSync) membuat pet tetap di balik bibir bathtub saat di dalamnya. Area lepas untuk masuk bathtub/toilet dipersempit (owMandiDrop) supaya pet di depan tidak tersedot masuk. Layar pendek (<=700px): rak sabun diperkecil dan pindah ke bawah jendela.
