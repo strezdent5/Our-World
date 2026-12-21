@@ -1,3 +1,10 @@
+=== 2026-12-21: PET: TIDAK BISA DISERET KE DINDING ===
+- Keluhan: pet bisa diseret sampai ke dinding.
+- Penyebab: batas seret di petDragMove() hanya layar (di bawah .topstrip dan di atas nav), tidak mengenal garis lantai.
+- Perbaikan: fungsi baru petFloorY(cx,cy,h) menahan titik tengah pet supaya kaki tetap di lantai: cy minimal = (puncak .floor) - 0.33 x tinggi pet. Dipakai di petDragMove(). Pengecualian: kalau pet berada di sekitar kasur (area yang sama dengan pengecekan inBed di petDragEnd) tidak ditahan, supaya tetap bisa dimasukkan ke kasur. petFitFloor() (dipanggil di akhir rPet() sebelum petBubSync()) menurunkan pet yang posisinya tersimpan di atas lantai, misalnya setelah pindah ruangan, kecuali pet sedang di kasur (petPos.bed).
+- Diuji di Chromium dengan CSS lantai asli dan fungsi asli di halaman mini: seret ke atas berhenti di batas lantai, seret ke bawah bebas, posisi basi ditarik turun ke batas. Belum dilihat di HP asli.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html.
+
 === 2026-12-21: PET: PESAN "SHH, X LAGI TIDUR" DIHAPUS ===
 - Lanjutan penghapusan pesan sementara: toast di petTap() yang muncul saat pet yang sedang tidur disentuh ("Shh, X lagi tidur 😴 Nyalakan lampu & keluarkan dari kasur buat bangunin") dihapus. Menyentuh pet yang tidur sekarang tidak melakukan apa-apa (return, sama seperti sebelumnya, hanya tanpa pesan).
 - Sisa toast terkait pet yang sengaja dibiarkan: "X udah bangun!", "X udah bersih & wangi", "Koinnya kurang nih".
