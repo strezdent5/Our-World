@@ -1,3 +1,8 @@
+=== 2026-12-21: PET: PESAN "SHH, X LAGI TIDUR" DIHAPUS ===
+- Lanjutan penghapusan pesan sementara: toast di petTap() yang muncul saat pet yang sedang tidur disentuh ("Shh, X lagi tidur 😴 Nyalakan lampu & keluarkan dari kasur buat bangunin") dihapus. Menyentuh pet yang tidur sekarang tidak melakukan apa-apa (return, sama seperti sebelumnya, hanya tanpa pesan).
+- Sisa toast terkait pet yang sengaja dibiarkan: "X udah bangun!", "X udah bersih & wangi", "Koinnya kurang nih".
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html.
+
 === 2026-12-21: PET: PESAN SEMENTARA (TOAST) KASUR DAN LAMPU DIHAPUS ===
 - Permintaan: pesan sementara dihapus.
 - Dihapus 7 toast petunjuk di Kamar: "Tidurnya di Kamar ya", "Matikan lampu dulu ya", "Seret X ke dalam kasur dulu ya" (petSleep); "Nyalakan lampu dulu ya", "Keluarkan X dari kasur dulu ya" (petWake); "Lampu mati... Seret X ke kasur ya" dan "Lampu nyala... Keluarkan X dari kasur biar bangun" (petLamp). Logika tidur/bangun tidak diubah (return false/true tetap sama), hanya tanpa pesan.
