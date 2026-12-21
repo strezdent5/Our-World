@@ -1,3 +1,10 @@
+=== 2026-12-21: PET: BUBBLE KEINGINAN DAN NAMA IKUT PET SAAT DIGESER ===
+- Keluhan: bubble pet tidak ikut pet.
+- Penyebab: pet bisa digeser bebas (petPos, transform di .dombaw lewat petTf()), tapi bubble keinginan (.ibub, ikon makan/tidur/mandi) dan label nama (.nm) berada di .petcenter di luar .dombaw dan tidak ikut transform. Saat digeser keduanya disembunyikan, lalu muncul lagi di posisi lama setelah pet dilepas.
+- Perbaikan: fungsi baru petBubSync() (di bawah petTf) memberi .ibub dan .nm geseran x,y yang sama dengan petPos. Dipanggil di akhir rPet() dan di petDragEnd() setelah petPos diset. Bubble dijepit supaya tidak naik ke bawah .topstrip kalau pet dibawa ke atas. Transisi transform .2s supaya bergeser halus seperti pet.
+- Diuji di Chromium dengan CSS dan fungsi asli di halaman mini: posisi tengah bubble dan nama sama dengan pet di 4 posisi (asli, kanan-bawah, kiri-atas, paling atas). Belum dilihat di HP asli.
+- Hanya www/data.bin (update kecil, tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi; isi JSON dan 108 file lampiran identik kecuali html.
+
 === 2026-12-20: DAPUR PET: AMBANG JENDELA PUTIH DIHAPUS ===
 - Keluhan: ada warna putih keluar di jendela dapur.
 - Penyebab: ambang jendela putih yang ditambahkan di versi detail (rect x188 y170 lebar 120) lebih lebar dari bingkai dan menimpa dasar kedua tirai, jadi putihnya menonjol keluar.
