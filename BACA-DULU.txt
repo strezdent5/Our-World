@@ -1,3 +1,7 @@
+=== 2026-12-22: MUSIK: DESAIN LIRIK PUTIH FOKUS ===
+- #lrBox jadi kartu putih, baris aktif besar di tengah, baris lain memudar (/*owLR2*/). Lirik tanpa waktu tampil semua tanpa dipudarkan.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum di HP asli.
+
 === 2026-12-22: PENGATURAN: CEK UPDATE MANUAL ===
 - Pengaturan > "Cek update sekarang" (owUpdateManual, /*owUPM*/): baca OTA.json, unduh data.bin, cek ukuran dan hash, simpan lewat window.OWOTA, tawarkan muat ulang.
 - Catatan: update otomatis (www/index.html) menunda muat ulang selama musik menyala.
