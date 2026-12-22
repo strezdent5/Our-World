@@ -1357,3 +1357,10 @@ CATATAN
 - Ambang putih di bawah jendela dihapus. Keset diganti karpet berumbai bermotif ombak (.owMTb).
 - Air bathtub diberi dua lapis gelombang animasi (clipPath #owAir di .owMTb).
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-22: KAMAR MANDI PET: KERAN, TIANG SHOWER, SIKAT TOILET ===
+- Keran kecil di bathtub (.owMTf) dihapus.
+- Tiang shower (.owSH) diperpanjang sampai lantai dan diberi dudukan + bayangan, tidak melayang lagi.
+- Sikat toilet dipindah ke wadah di dinding di antara bathtub dan toilet (.br + .brH).
+- Layar pendek: rak sabun dan sikat gigi (.owShelf) diturunkan supaya tidak menimpa jendela.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer (360x640, 390x844); belum di HP asli.
