@@ -1322,3 +1322,9 @@ CATATAN
 === 2026-12-21: KAMAR MANDI PET: DEKORASI DINDING DAN RAK SABUN BARU ===
 - Bingkai bebek, rak kayu dengan botol dan tanaman gantung, handuk bermotif hati, rak sabun bertatakan. Jendela tetap yang lama (bulat lonjong).
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-22: KAMAR MANDI PET: SIKAT GIGI ===
+- Sikat gigi di gelas di rak sabun (menggantikan botol hijau). Diseret ke dekat pet: pet membuka mulut, gigi bernoda; digosok sampai noda hilang.
+- Gigi kotor lagi tiap masuk ruang Mandi atau setelah 30 menit. Selesai mandi tanpa sikat gigi: muncul pengingat.
+- Tidak disinkronkan ke HP pasangan. Fungsi ditandai /*owSG*/ (OWBRUSH, owMulut, owBrStart/Move/End), CSS #owSgCss.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
