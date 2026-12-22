@@ -1342,3 +1342,8 @@ CATATAN
 - Lantai jadi kotak-kotak berperspektif (SVG di #owMdCss, .r-mandi .floor) supaya tidak terlihat rata. Batas dinding-lantai diberi lis keramik biru (/*owLT*/).
 - Bayangan bathtub dan toilet ditambahkan di dalam SVG .owMTb dan .owWC, jadi ikut posisi benda di semua ukuran layar.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer (360x640, 390x844, 412x915), belum di HP asli.
+
+=== 2026-12-22: KAMAR MANDI PET: DESAIN BARU (PUTIH KREM, AKSEN BIRU) ===
+- Dinding atas putih krem, dinding bawah ubin biru + lis (/*owLT*/ di #owMdCss, menggantikan lis keramik). Ubin lantai dibuat lebih muda.
+- Tambahan: tirai jendela (.owWall), keset (.owMTb), keran dan kilap (.owMTf), tanaman (.owWC). Sabun, sisir, handuk jadi biru.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer (360x640, 390x844, 412x915), belum di HP asli.
