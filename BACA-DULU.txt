@@ -1337,3 +1337,8 @@ CATATAN
 - Gambar pet adalah WebP animasi. Saat bulu acak / gigi disikat, pet digambar di kanvas (.owGr) per bingkai (ImageDecoder): jumbai belakang, pet, jumbai depan, mulut mengikuti posisi mata. Tanpa ImageDecoder pet digambar diam. Fungsi ditandai /*owGR*/.
 - Mulut terbuka menutupi mulut asli. Jumbai wol menggantikan helai cokelat (4 belakang, 4 depan). Saat disikat pet memakai pose tenang.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-22: KAMAR MANDI PET: LANTAI PERSPEKTIF + LIS KERAMIK ===
+- Lantai jadi kotak-kotak berperspektif (SVG di #owMdCss, .r-mandi .floor) supaya tidak terlihat rata. Batas dinding-lantai diberi lis keramik biru (/*owLT*/).
+- Bayangan bathtub dan toilet ditambahkan di dalam SVG .owMTb dan .owWC, jadi ikut posisi benda di semua ukuran layar.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer (360x640, 390x844, 412x915), belum di HP asli.
