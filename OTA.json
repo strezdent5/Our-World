@@ -1,9 +1,9 @@
 {
- "data": 188,
- "sha": "d55bed5d10768cee5406be53fc5cb2e8ba14ca77",
- "hash": "fcff5cf57231048f447adb896ac0d9451477b41b7545d692de698703335807f2",
- "size": 32149403,
+ "data": 189,
+ "sha": "26a43b82dc0be55c2a3e510249b416b5a3fb12b5",
+ "hash": "e55a78ac5eb890d4773ca6a15c2586e089e27e93f8cfe8e6478682adca6da219",
+ "size": 32151649,
  "apk": "2.7.13",
  "min_apk": "2.7.13",
- "base": "d55bed5d10768cee5406be53fc5cb2e8ba14ca77"
+ "base": "26a43b82dc0be55c2a3e510249b416b5a3fb12b5"
 }
