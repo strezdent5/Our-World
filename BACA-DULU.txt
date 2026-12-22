@@ -1,3 +1,7 @@
+=== 2026-12-22: MUSIK: TOMBOL TUTUP HASIL PENCARIAN DI ATAS ===
+- Tautan di bawah hasil diganti tombol pil (.ctutup) di bawah kolom cari.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum di HP asli.
+
 === 2026-12-22: MUSIK: CARI LAGU YOUTUBE DAN TAMBAHKAN KE DAFTAR ===
 - Halaman Musik > "Cari lagu" (ytApi search), tombol "+ Tambah". Tersimpan di S.music.tambah, jadi tidak hilang saat "Pasang"; masuk ke kedua HP. Playlist asli di YouTube tidak berubah. Lagu yang sedang jalan tidak diputus. Kode ditandai /*owCRI*/.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer dengan hasil pencarian tiruan; pencarian asli belum diuji di HP.
