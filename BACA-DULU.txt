@@ -1,3 +1,7 @@
+=== 2026-12-22: MUSIK: LIRIK LAGU ===
+- Tombol "Lirik" di pemutar. Lirik diambil dari lrclib.net (/api/search) berdasarkan judul+penyanyi dan durasi; baris berjalan hanya kalau durasinya cocok. Tidak disimpan permanen. Kode ditandai /*owLRK*/.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer dengan lirik tiruan; layanan asli belum diuji di HP.
+
 === 2026-12-22: MUSIK: TOMBOL TUTUP HASIL PENCARIAN DI ATAS ===
 - Tautan di bawah hasil diganti tombol pil (.ctutup) di bawah kolom cari.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer; belum di HP asli.
