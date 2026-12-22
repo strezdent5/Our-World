@@ -1,3 +1,9 @@
+=== 2026-12-22: PET: SETELAH MANDI TIDAK BISA DIKELUARKAN DARI BATHTUB ===
+- Penyebab 1: kalau layar pet digambar ulang (rPet) tepat di antara sentuhan dan geseran, petDrg nyangkut dan semua seretan berikutnya ditolak sampai aplikasi dibuka ulang. Setelah mandi ada beberapa gambar ulang otomatis (ekspresi malu).
+- Penyebab 2: tarikan ke atas atau ke samping dari bathtub tersedot masuk lagi.
+- Perbaikan (/*owKL2*/): rPet menunggu selama pet disentuh; seretan basi dibuang saat ada sentuhan baru; asal seretan (d.from) tidak menyedot balik kalau digeser lebih dari 60px, dan pet turun ke lantai.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji dengan sentuhan tiruan di Chromium komputer; belum di HP asli.
+
 === 2026-12-22: MUSIK: PENCARIAN LIRIK LEBIH TELITI ===
 - /*owLRK2*/: cari bertahap (penyanyi+judul bersih, dibalik, gabungan, judul saja); nama channel tidak wajib. Hasil dipakai hanya kalau judul cocok dan penyanyi atau durasi cocok.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji dengan data tiruan; lrclib.net asli belum diuji.
