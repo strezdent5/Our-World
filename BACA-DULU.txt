@@ -1,3 +1,8 @@
+=== 2026-12-22: KAMAR MANDI PET: TOILET BISA DIPAKAI ===
+- Tutup toilet bisa dibuka/tutup, pet bisa BAB, tuas untuk menyiram, sikat untuk membersihkan noda. Kode ditandai /*owTOI*/, CSS #owToCss.
+- Status toilet tidak disimpan dan tidak disinkronkan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji dengan sentuhan tiruan di Chromium komputer; belum di HP asli.
+
 === 2026-12-22: KAMAR MANDI PET: BENTUK BULU ACAK DIGANTI HELAI KERITING TIPIS ===
 - OWTUFT diganti helai keriting tipis (pilihan A). Logika sisir tidak berubah.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer; belum di HP asli.
