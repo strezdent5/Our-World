@@ -1,3 +1,8 @@
+=== 2026-12-22: PENGATURAN: CEK UPDATE MANUAL ===
+- Pengaturan > "Cek update sekarang" (owUpdateManual, /*owUPM*/): baca OTA.json, unduh data.bin, cek ukuran dan hash, simpan lewat window.OWOTA, tawarkan muat ulang.
+- Catatan: update otomatis (www/index.html) menunda muat ulang selama musik menyala.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (kasus sudah terbaru); unduhan asli belum diuji di HP.
+
 === 2026-12-22: MUSIK: LIRIK LAGU ===
 - Tombol "Lirik" di pemutar. Lirik diambil dari lrclib.net (/api/search) berdasarkan judul+penyanyi dan durasi; baris berjalan hanya kalau durasinya cocok. Tidak disimpan permanen. Kode ditandai /*owLRK*/.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer dengan lirik tiruan; layanan asli belum diuji di HP.
