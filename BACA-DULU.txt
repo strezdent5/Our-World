@@ -1347,3 +1347,8 @@ CATATAN
 - Dinding atas putih krem, dinding bawah ubin biru + lis (/*owLT*/ di #owMdCss, menggantikan lis keramik). Ubin lantai dibuat lebih muda.
 - Tambahan: tirai jendela (.owWall), keset (.owMTb), keran dan kilap (.owMTf), tanaman (.owWC). Sabun, sisir, handuk jadi biru.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer (360x640, 390x844, 412x915), belum di HP asli.
+
+=== 2026-12-22: KAMAR MANDI PET: KARPET BARU + AIR BERGELOMBANG ===
+- Ambang putih di bawah jendela dihapus. Keset diganti karpet berumbai bermotif ombak (.owMTb).
+- Air bathtub diberi dua lapis gelombang animasi (clipPath #owAir di .owMTb).
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
