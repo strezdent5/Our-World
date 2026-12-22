@@ -1364,3 +1364,8 @@ CATATAN
 - Sikat toilet dipindah ke wadah di dinding di antara bathtub dan toilet (.br + .brH).
 - Layar pendek: rak sabun dan sikat gigi (.owShelf) diturunkan supaya tidak menimpa jendela.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Dilihat di Chromium komputer (360x640, 390x844); belum di HP asli.
+
+=== 2026-12-22: PET TIDUR: MEJA DAPUR & BATHTUB TIDAK HILANG LAGI ===
+- Saat pet tidur dan ruangan lain dibuka, meja dapur (owMejaHTML) dan bagian depan bathtub (.owMTf) sekarang tetap tampil. Sebelumnya disembunyikan oleh syarat `away`.
+- Makanan yang diseret saat pet tidak ada akan kembali ke meja.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (390x844), belum di HP asli.
