@@ -1,3 +1,7 @@
+=== 2026-12-22: BUKA APLIKASI LEBIH CEPAT (APK BARU) ===
+- www/index.html, fungsi masuk() (/*owCPT*/): 108 file diubah dengan decoder bawaan dan namanya diganti sekali jalan. Berlaku untuk sidik jari, password, dan panggilan masuk.
+- data.bin tidak diubah. Diuji di Chromium komputer; belum di HP asli.
+
 === 2026-12-22: MUSIK: LIRIK TIGA BARIS DI BAWAH TOMBOL ===
 - #lrBox tanpa kotak: baris sebelum, baris yang dinyanyikan (besar, biru), dan baris berikutnya (/*owLR3*/, menggantikan owLR2). Lirik tanpa waktu tetap tampil semua (bisa digulir).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer dengan lirik contoh; belum di HP asli.

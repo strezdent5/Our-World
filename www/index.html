@@ -111,7 +111,12 @@ async function masuk(mk,who,buf){
  const bk=await crypto.subtle.importKey('raw',mk,AES,false,['decrypt']);
  const pt=await crypto.subtle.decrypt({...AES,iv:buf.slice(152,164)},bk,buf.slice(164));
  const d=JSON.parse(new TextDecoder().decode(pt));let h=d.html.split('__WHO__').join(who).split('__MK__').join(btoa(String.fromCharCode(...new Uint8Array(mk))));
- for(const n in d.files){const f=d.files[n],a=Uint8Array.from(atob(f.b),c=>c.charCodeAt(0));h=h.split(n).join(URL.createObjectURL(new Blob([a],{type:f.m})))}
+ /*owCPT: file diubah pakai decoder bawaan, semua nama diganti sekali jalan (dulu sekali per file, lambat di HP)*/
+ const url={},nama=Object.keys(d.files);
+ for(const n of nama){const f=d.files[n];let x;
+  try{x=await(await fetch('data:application/octet-stream;base64,'+f.b)).arrayBuffer()}catch(e){x=Uint8Array.from(atob(f.b),c=>c.charCodeAt(0))}
+  url[n]=URL.createObjectURL(new Blob([x],{type:f.m}))}
+ if(nama.length)h=h.replace(new RegExp(nama.sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'),n=>url[n]);
  try{N&&N.mintaIzin&&N.mintaIzin()}catch(e){}
  if(await window.owGate())return; /* update bisa ketahuan selagi membuka */
  window.OW_IN=true;
