@@ -1,3 +1,7 @@
+=== 2026-12-22: MUSIK: PENCARIAN LIRIK LEBIH TELITI ===
+- /*owLRK2*/: cari bertahap (penyanyi+judul bersih, dibalik, gabungan, judul saja); nama channel tidak wajib. Hasil dipakai hanya kalau judul cocok dan penyanyi atau durasi cocok.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji dengan data tiruan; lrclib.net asli belum diuji.
+
 === 2026-12-22: BUKA APLIKASI LEBIH CEPAT (APK BARU) ===
 - www/index.html, fungsi masuk() (/*owCPT*/): 108 file diubah dengan decoder bawaan dan namanya diganti sekali jalan. Berlaku untuk sidik jari, password, dan panggilan masuk.
 - data.bin tidak diubah. Diuji di Chromium komputer; belum di HP asli.
