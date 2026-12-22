@@ -1332,3 +1332,8 @@ CATATAN
 === 2026-12-22: KAMAR MANDI PET: SISIR DI RAK ATAS ===
 - Sisir dipindah ke rak atas (CSS #owCbRak); dua botol di rak itu dihapus, tanaman tetap.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
+
+=== 2026-12-22: KAMAR MANDI PET: BULU ACAK & MULUT IKUT BERGERAK ===
+- Gambar pet adalah WebP animasi. Saat bulu acak / gigi disikat, pet digambar di kanvas (.owGr) per bingkai (ImageDecoder): jumbai belakang, pet, jumbai depan, mulut mengikuti posisi mata. Tanpa ImageDecoder pet digambar diam. Fungsi ditandai /*owGR*/.
+- Mulut terbuka menutupi mulut asli. Jumbai wol menggantikan helai cokelat (4 belakang, 4 depan). Saat disikat pet memakai pose tenang.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji di browser komputer, belum di HP asli.
