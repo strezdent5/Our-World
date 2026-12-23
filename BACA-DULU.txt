@@ -1429,3 +1429,7 @@ CATATAN
 === 2026-12-23: KAMAR MANDI PET: KARPET AWAN ===
 - Karpet berumbai bermotif ombak (.owMTb) diganti karpet awan putih berwajah.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (390x844), belum di HP asli.
+
+=== 2026-12-23: KAMAR MANDI PET: DESAIN SHOWER PUTIH BIRU ===
+- Tiang (.owSH), kepala (.owHead) dan warna selang (.owHose, di #owMdCss) diganti putih bergaris biru, kepala bulat. Posisi dan cara tarik tidak berubah.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (390x844), belum di HP asli.
