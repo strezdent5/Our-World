@@ -1,3 +1,7 @@
+=== 2026-12-23: KAMAR MANDI PET: TUTUP TOILET TERBUKA LEBIH BESAR ===
+- Tutup toilet saat dibuka tadi terlihat kecil; sekarang selebar dudukan dan menutupi tangki.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: RAK SABUN DITURUNKAN ===
 - Rak sabun diturunkan 30px supaya tidak terlalu dekat dengan gorden dan jendela.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum dicek di HP asli.
