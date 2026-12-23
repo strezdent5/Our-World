@@ -1421,3 +1421,7 @@ CATATAN
 - Saat pet tidur dan ruangan lain dibuka, meja dapur (owMejaHTML) dan bagian depan bathtub (.owMTf) sekarang tetap tampil. Sebelumnya disembunyikan oleh syarat `away`.
 - Makanan yang diseret saat pet tidak ada akan kembali ke meja.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (390x844), belum di HP asli.
+
+=== 2026-12-23: KAMAR MANDI PET: RAK SABUN DIKECILKAN ===
+- Rak sabun + sikat gigi (.owShelf) diperkecil 10% dan diturunkan 16px (CSS scale/translate di #owSgCss).
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (360x640, 390x844), belum di HP asli.
