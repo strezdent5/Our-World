@@ -1,3 +1,9 @@
+=== 2026-12-23: BRUM BRUM: NAMA TEMPAT (UJI OSM) ===
+- Peta motor memakai ArcGIS open/osm-style (sebelumnya arcgis/navigation).
+- Satelit memakai lapisan nama open/hybrid/detail (sebelumnya arcgis/imagery/labels).
+- Belum diuji di HP asli. Kalau tidak cocok: pilihan B = Basemap Styles (vektor) dengan places=all. Versi sebelumnya ada di commit 1d13231.
+- Hanya www/data.bin. Diuji buka dengan kedua sandi.
+
 === 2026-12-23: BRUM BRUM: UJI PETA ARCGIS ===
 - "Peta motor" dan "Satelit" memakai peta ArcGIS dengan dua pin. Tombol "Google" dihapus; "Buka di Google Maps" tetap.
 - Kalau ubin ArcGIS ditolak: Peta motor kembali ke CARTO, Satelit kembali ke sematan Google. Kunci hanya ada di dalam data.bin.
