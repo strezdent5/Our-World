@@ -1,3 +1,7 @@
+=== 2026-12-23: KAMAR MANDI PET: TANGKI TOILET DITINGGIKAN ===
+- Kotak tangki toilet (tempat tuas siram) dibuat lebih tinggi, tutup terbuka ikut menyesuaikan, area ketuk tutup dan tuas ikut digeser.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: TUAS SIRAM DIGESER KE LUAR TANGKI ===
 - Tuas siram digeser ke sisi luar tangki supaya tidak menembus tutup toilet yang terbuka.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
