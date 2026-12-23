@@ -1,3 +1,9 @@
+=== 2026-12-23: BRUM BRUM: UJI PETA ARCGIS ===
+- "Peta motor" dan "Satelit" memakai peta ArcGIS dengan dua pin. Tombol "Google" dihapus; "Buka di Google Maps" tetap.
+- Kalau ubin ArcGIS ditolak: Peta motor kembali ke CARTO, Satelit kembali ke sematan Google. Kunci hanya ada di dalam data.bin.
+- Belum diuji di HP asli. Untuk kembali ke versi lama: kembalikan www/data.bin dari commit 18e0208.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: BRUM BRUM: PILIHAN PETA GOOGLE DAN SATELIT ===
 - Di atas peta ada pilihan "Peta motor" / "Google" / "Satelit". Google dan Satelit memakai sematan tanpa kunci (tidak resmi, bisa berhenti berfungsi), satu pin.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
