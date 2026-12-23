@@ -1475,3 +1475,8 @@ CATATAN
 - Kasur model kasur kucing kamar tidur, versi klinik (putih biru, palang). Masih hiasan, belum bisa dipakai pet.
 - Posisi pet di ruang ini diturunkan (.petcenter.hs).
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (360x640, 390x844), belum di HP asli.
+
+=== 2026-12-23: UPDATE OTOMATIS LEBIH CEPAT TERDETEKSI (BUTUH APK BARU) ===
+- OTA.json juga dicek lewat API GitHub tiap 2 menit, karena raw.githubusercontent bisa tertahan cache 5 menit.
+- Update yang sudah terunduh saat musik jalan tidak lagi menunggu diam-diam: muncul kotak "Muat ulang / Nanti".
+- Cek manual tetap: Pengaturan > "Cek update sekarang" (tidak diubah).
