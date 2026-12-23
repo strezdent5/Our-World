@@ -1,3 +1,8 @@
+=== 2026-12-23: BERANDA: TOMBOL CHAT DIGANTI BRUM BRUM ===
+- Tombol Chat di menu Beranda diganti Brum brum (Chat tetap ada di navigasi bawah). Kartu Brum brum di Beranda dihapus.
+- Titik merah muda di tombol menyala saat pasangan sedang berbagi lokasi.
+- Belum diuji di HP asli. Hanya www/data.bin. Diuji buka dengan kedua sandi.
+
 === 2026-12-23: BRUM BRUM: NAMA TEMPAT (UJI OSM) ===
 - Peta motor memakai ArcGIS open/osm-style (sebelumnya arcgis/navigation).
 - Satelit memakai lapisan nama open/hybrid/detail (sebelumnya arcgis/imagery/labels).
