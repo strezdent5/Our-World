@@ -1,3 +1,7 @@
+=== 2026-12-23: KAMAR MANDI PET: TUTUP TOILET BULAT, TUAS DI TANGKI ===
+- Tutup toilet terbuka kini oval bulat selebar lubang dudukan, berdiri di belakang tangki. Tuas siram dipindah ke permukaan depan tangki.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: TANGKI TOILET DITINGGIKAN ===
 - Kotak tangki toilet (tempat tuas siram) dibuat lebih tinggi, tutup terbuka ikut menyesuaikan, area ketuk tutup dan tuas ikut digeser.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
