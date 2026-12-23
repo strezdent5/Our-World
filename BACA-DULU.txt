@@ -1,3 +1,7 @@
+=== 2026-12-23: KAMAR MANDI PET: AIR BATHTUB LEBIH SEGAR ===
+- Warna air bathtub diganti biru muda segar, gelombang dibuat lebih landai dengan garis putih lembut (animasi tetap).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: TUTUP TOILET DIPERBESAR SEDIKIT ===
 - Tutup toilet terbuka diperbesar sedikit (selebar lubang), tangki dinaikkan sedikit supaya tuas tetap di atas tutup.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
