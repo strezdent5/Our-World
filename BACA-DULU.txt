@@ -1,3 +1,7 @@
+=== 2026-12-23: BRUM BRUM: TOMBOL "BUKA DI GOOGLE MAPS" ===
+- Saat pasangan sedang berbagi, ada tombol untuk membuka posisinya di aplikasi Google Maps (bangunan dan satelit). Tanpa kunci.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: BRUM BRUM: KUNCI PETA CARTO ===
 - Alamat ubin peta diberi kunci API supaya tulisan "API key required" hilang (kunci hanya ada di dalam data.bin).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
