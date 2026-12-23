@@ -1,3 +1,7 @@
+=== 2026-12-23: KAMAR MANDI PET: TUTUP TOILET TIDAK TERPOTONG ===
+- Tutup toilet terbuka dinaikkan sedikit supaya tidak terpotong dudukan; bentuk tetap bulat. Area ketuk ikut disesuaikan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: TUTUP TOILET DI DEPAN TANGKI ===
 - Tutup toilet terbuka bulat selebar lubang, bersandar di depan tangki (bukan di belakang). Tuas siram di bagian atas muka tangki, tidak tertutup.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
