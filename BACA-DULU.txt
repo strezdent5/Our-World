@@ -1,3 +1,10 @@
+=== 2026-12-23: FITUR BARU "BRUM BRUM" (BERBAGI LOKASI KE PASANGAN) ===
+- Kartu baru di Home membuka halaman peta. Pilih lama berbagi (15 menit / 1 jam / sampai dimatikan), tombol "Aku sudah sampai" dan "Berhenti saja".
+- Lokasi tetap terkirim saat aplikasi di latar belakang / layar mati, dengan notifikasi tetap yang ada tombol Berhenti (native/OwLoc.java).
+- Pasangan mendapat notifikasi "mulai brum brum" dan "sudah sampai". Lokasi dienkripsi; hanya posisi terakhir disimpan dan dihapus saat berhenti.
+- Izin baru: ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, FOREGROUND_SERVICE_LOCATION. Peta: Leaflet (di dalam data.bin) + ubin CARTO.
+- Berubah: native/ dan www/data.bin, jadi BUILD APK BARU (kedua HP perlu pasang). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: PINGGIRAN BELAKANG BATHTUB DITIPISKAN ===
 - Pinggiran bathtub sisi belakang dibuat lebih tipis.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.

@@ -1,12 +1,12 @@
 set -e
 f=android/app/src/main/AndroidManifest.xml
 P=""
-for k in RECORD_AUDIO MODIFY_AUDIO_SETTINGS CAMERA POST_NOTIFICATIONS WAKE_LOCK REQUEST_INSTALL_PACKAGES VIBRATE USE_FULL_SCREEN_INTENT FOREGROUND_SERVICE FOREGROUND_SERVICE_MEDIA_PLAYBACK; do
+for k in RECORD_AUDIO MODIFY_AUDIO_SETTINGS CAMERA POST_NOTIFICATIONS WAKE_LOCK REQUEST_INSTALL_PACKAGES VIBRATE USE_FULL_SCREEN_INTENT FOREGROUND_SERVICE FOREGROUND_SERVICE_MEDIA_PLAYBACK ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION FOREGROUND_SERVICE_LOCATION; do
   P="$P    <uses-permission android:name=\"android.permission.$k\" />\n"
 done
 P="$P    <uses-feature android:name=\"android.hardware.camera\" android:required=\"false\" />\n    <uses-feature android:name=\"android.hardware.microphone\" android:required=\"false\" />\n"
 sed -i "s#</manifest>#$P</manifest>#" $f
-sed -i 's#</application>#    <service android:name=".OwFcmService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter></service>\n    <receiver android:name=".OwAjak" android:exported="false" />\n    <service android:name=".OwMusic" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>#' $f
+sed -i 's#</application>#    <service android:name=".OwFcmService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter></service>\n    <receiver android:name=".OwAjak" android:exported="false" />\n    <service android:name=".OwMusic" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    <service android:name=".OwLoc" android:exported="false" android:foregroundServiceType="location" />\n    </application>#' $f
 # FileProvider: pakai bawaan Capacitor kalau sudah ada (dua provider bernama sama bikin bentrok); kalau belum ada, tambahkan.
 if ! grep -q "androidx.core.content.FileProvider" $f; then
   sed -i 's#</application>#    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.owfileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" /></provider>\n    </application>#' $f
@@ -23,6 +23,9 @@ grep -q OwFcmService $f || { echo "GAGAL PASANG LAYANAN PUSH (FCM)"; exit 1; }
 grep -q OwMusic $f || { echo "GAGAL PASANG LAYANAN MUSIK"; exit 1; }
 grep -q FOREGROUND_SERVICE_MEDIA_PLAYBACK $f || { echo "GAGAL PASANG IZIN MUSIK"; exit 1; }
 grep -q "androidx.core.content.FileProvider" $f || { echo "GAGAL PASANG FILEPROVIDER"; exit 1; }
+
+grep -q OwLoc $f || { echo "GAGAL PASANG LAYANAN LOKASI"; exit 1; }
+grep -q ACCESS_FINE_LOCATION $f || { echo "GAGAL PASANG IZIN LOKASI"; exit 1; }
 
 # Pustaka sidik jari
 printf '\ndependencies {\n    implementation "androidx.biometric:biometric:1.1.0"\n}\n' >> android/app/build.gradle

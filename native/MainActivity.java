@@ -15,6 +15,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
   // diisi saat tombol "Join" di notifikasi ditekan; dibaca halaman sesudah login
   static volatile boolean mauJoin;
+  static volatile boolean mauBrum;
   // dipakai layanan musik untuk meneruskan tombol notifikasi (putar/jeda/berikutnya/sebelumnya) ke halaman
   static MainActivity inst;
   static void js(final String kode) {
@@ -64,6 +65,19 @@ public class MainActivity extends BridgeActivity {
     // Musik tetap jalan di latar belakang (layanan latar depan + notifikasi)
     @JavascriptInterface public void musikMulai(String judul) { OwMusic.mulai(c, judul); }
     @JavascriptInterface public boolean ambilJoin() { boolean x = mauJoin; mauJoin = false; return x; }
+    // Brum brum (berbagi lokasi)
+    @JavascriptInterface public boolean brumBoleh() { return OwLoc.boleh(c); }
+    @JavascriptInterface public void brumIzin() {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> {
+        if (android.os.Build.VERSION.SDK_INT >= 23)
+          a.requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"}, 78);
+      });
+    }
+    @JavascriptInterface public boolean brumMulai(int menit) { return OwLoc.mulaiBagi(c, menit); }
+    @JavascriptInterface public void brumStop(String why) { OwLoc.berhenti(c, why); }
+    @JavascriptInterface public String brumStatus() { return OwLoc.status(); }
+    @JavascriptInterface public boolean ambilBrum() { boolean x = mauBrum; mauBrum = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
     // true selagi telepon berdering / tersambung: musik tidak boleh dipaksa bunyi
     @JavascriptInterface public boolean sibuk() {
@@ -192,6 +206,11 @@ public class MainActivity extends BridgeActivity {
     if (in != null && in.getBooleanExtra("ow_musik", false)) { // diketuk dari notifikasi / pulau musik
       in.removeExtra("ow_musik");
       penjaga.postDelayed(() -> js("window.owKeMusik&&owKeMusik()"), 250);
+    }
+    if (in != null && in.getBooleanExtra("ow_brum", false)) { // diketuk dari notifikasi brum brum
+      in.removeExtra("ow_brum");
+      mauBrum = true;
+      penjaga.postDelayed(() -> js("window.owKeBrum&&owKeBrum()"), 250);
     }
     if (in != null && in.getBooleanExtra("ow_join", false)) { // tombol "Join" di notifikasi ajakan
       in.removeExtra("ow_join");

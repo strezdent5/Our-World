@@ -66,7 +66,7 @@ public class OwService {
   }
 
   // Tulis satu dokumen terenkripsi ke Realtime Database.
-  private static boolean rtdbPut(String id, String d) {
+  static boolean rtdbPut(String id, String d) {
     HttpURLConnection c = null;
     try {
       c = (HttpURLConnection) new URL(DB + "/r/" + id + ".json").openConnection();
@@ -89,7 +89,7 @@ public class OwService {
     }
   }
 
-  private static String encLive(SecretKeySpec k, JSONObject live) throws Exception {
+  static String encLive(SecretKeySpec k, JSONObject live) throws Exception {
     byte[] iv = new byte[12];
     new SecureRandom().nextBytes(iv);
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
@@ -186,6 +186,11 @@ public class OwService {
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
+      if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
+        notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"));
+      return;
+    }
     if (isi.has("m")) { // musik: "ajak" = diajak dengerin bareng, "gabung" = pasangan sudah Join
       if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
         notifyMusik(c, p.getString("name", "Pasangan"), isi.optString("m"));
@@ -269,6 +274,18 @@ public class OwService {
     Intent in = new Intent(c, MainActivity.class)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(extra, true);
     return PendingIntent.getActivity(c, kode, in, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+  }
+
+  static void notifyBrum(Context c, String nama, String jenis) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
+    boolean sampai = "sampai".equals(jenis);
+    nm.notify(16, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
+        .setContentTitle(sampai ? "🏠 " + nama + " sudah sampai" : "🛵 " + nama + " mulai brum brum")
+        .setContentText(sampai ? "Sampai dengan selamat 💙" : "Ketuk untuk lihat di peta")
+        .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 53))
+        .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
 
   static void notifyMusik(Context c, String nama, String jenis) {

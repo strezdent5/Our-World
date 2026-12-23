@@ -1,0 +1,200 @@
+package com.kita.ourworld;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.util.Base64;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+
+/**
+ * "Brum brum": berbagi lokasi ke pasangan. Hanya jalan kalau pemilik HP menekan Mulai.
+ * Selama aktif selalu ada notifikasi dengan tombol Berhenti. Yang disimpan di database hanya posisi
+ * terakhir (terenkripsi), dan posisinya dihapus saat berbagi dihentikan.
+ */
+public class OwLoc extends Service implements LocationListener {
+  static volatile boolean aktif = false;
+  private static volatile long mulai = 0, sampai = 0; // sampai = 0: sampai dimatikan
+  private static volatile Location akhir;
+  private static volatile String alasan = "selesai";
+  private static final ExecutorService antre = Executors.newSingleThreadExecutor(); // tulisan database berurutan
+
+  private final Handler ui = new Handler(Looper.getMainLooper());
+  private LocationManager lm;
+  private PowerManager.WakeLock kunci;
+  private long terkirim = 0;
+
+  static boolean boleh(Context c) {
+    return Build.VERSION.SDK_INT < 23
+        || c.checkSelfPermission("android.permission.ACCESS_FINE_LOCATION") == PackageManager.PERMISSION_GRANTED
+        || c.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == PackageManager.PERMISSION_GRANTED;
+  }
+
+  static boolean mulaiBagi(Context c, int menit) {
+    try {
+      if (!boleh(c)) return false;
+      Intent in = new Intent(c, OwLoc.class).setAction("ow.MULAI").putExtra("menit", menit);
+      if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(in); else c.startService(in);
+      return true;
+    } catch (Exception e) { return false; }
+  }
+
+  static void berhenti(Context c, String why) {
+    if (!aktif) return;
+    alasan = why;
+    try { c.stopService(new Intent(c, OwLoc.class)); } catch (Exception e) { }
+  }
+
+  static String status() {
+    try {
+      JSONObject o = new JSONObject().put("on", aktif).put("start", mulai).put("until", sampai);
+      Location l = akhir;
+      if (aktif && l != null) o.put("lat", l.getLatitude()).put("lng", l.getLongitude()).put("t", l.getTime())
+          .put("h", l.hasBearing() ? l.getBearing() : -1);
+      return o.toString();
+    } catch (Exception e) { return "{}"; }
+  }
+
+  @Override public int onStartCommand(Intent in, int flags, int startId) {
+    String aksi = in == null ? null : in.getAction();
+    if ("ow.STOP".equals(aksi)) { alasan = "selesai"; stopSelf(); return START_NOT_STICKY; }
+    if (!"ow.MULAI".equals(aksi)) { stopSelf(); return START_NOT_STICKY; }
+    int menit = in.getIntExtra("menit", 0);
+    mulai = System.currentTimeMillis();
+    sampai = menit > 0 ? mulai + menit * 60000L : 0;
+    alasan = "selesai";
+    try {
+      Notification n = notif();
+      if (Build.VERSION.SDK_INT >= 29) startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+      else startForeground(7, n);
+      aktif = true;
+      pasang();
+    } catch (Exception e) { stopSelf(); return START_NOT_STICKY; }
+    if (kunci == null) {
+      kunci = ((PowerManager) getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ourworld:brum");
+      kunci.setReferenceCounted(false);
+    }
+    kunci.acquire(menit > 0 ? menit * 60000L + 60000L : 12 * 60 * 60 * 1000L);
+    ui.removeCallbacks(detak);
+    ui.postDelayed(detak, 15000);
+    return START_NOT_STICKY;
+  }
+
+  private void pasang() throws SecurityException {
+    lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+    lm.removeUpdates(this);
+    Location terbaik = null;
+    for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+      try {
+        if (!lm.getAllProviders().contains(p)) continue;
+        lm.requestLocationUpdates(p, 8000, 8f, this, Looper.getMainLooper());
+        Location l = lm.getLastKnownLocation(p);
+        if (l != null && System.currentTimeMillis() - l.getTime() < 120000 && (terbaik == null || l.getTime() > terbaik.getTime())) terbaik = l;
+      } catch (Exception e) { }
+    }
+    akhir = terbaik;
+    if (terbaik != null) kirim();
+  }
+
+  // cek batas waktu, dan kirim ulang tiap menit supaya pasangan tahu masih aktif walau sedang diam
+  private final Runnable detak = new Runnable() {
+    @Override public void run() {
+      if (!aktif) return;
+      long kini = System.currentTimeMillis();
+      if (sampai > 0 && kini >= sampai) { alasan = "selesai"; stopSelf(); return; }
+      if (akhir != null && kini - terkirim >= 60000) kirim();
+      ui.postDelayed(this, 15000);
+    }
+  };
+
+  @Override public void onLocationChanged(Location l) {
+    if (!aktif || l == null) return;
+    Location a = akhir;
+    // posisi kasar dari jaringan tidak boleh menimpa posisi GPS yang masih baru
+    if (a != null && l.getAccuracy() > a.getAccuracy() * 2 && l.getTime() - a.getTime() < 30000) return;
+    akhir = l;
+    if (System.currentTimeMillis() - terkirim >= 8000) kirim();
+  }
+
+  @Override public void onProviderEnabled(String p) { }
+  @Override public void onProviderDisabled(String p) { }
+  @Override public void onStatusChanged(String p, int s, Bundle b) { }
+
+  private void kirim() {
+    Location l = akhir;
+    if (l == null) return;
+    terkirim = System.currentTimeMillis();
+    try {
+      JSONObject o = new JSONObject().put("on", true).put("start", mulai).put("until", sampai)
+          .put("lat", l.getLatitude()).put("lng", l.getLongitude()).put("acc", Math.round(l.getAccuracy()))
+          .put("h", l.hasBearing() ? Math.round(l.getBearing()) : -1).put("t", terkirim);
+      tulis(getApplicationContext(), o, 1);
+    } catch (Exception e) { }
+  }
+
+  private static void tulis(final Context c, final JSONObject o, final int coba) {
+    antre.execute(() -> {
+      try {
+        SharedPreferences p = c.getSharedPreferences("ow", 0);
+        String mk = p.getString("mk", null);
+        if (mk == null) return;
+        String id = "loc_" + OwService.room(mk) + "_" + p.getInt("who", 1);
+        String d = OwService.encLive(new SecretKeySpec(Base64.decode(mk, Base64.DEFAULT), "AES"), o);
+        for (int i = 0; i < coba; i++) {
+          if (OwService.rtdbPut(id, d)) return;
+          Thread.sleep(3000);
+        }
+      } catch (Exception e) { }
+    });
+  }
+
+  private Notification notif() {
+    NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_brum", "Brum brum aktif", NotificationManager.IMPORTANCE_LOW));
+    Intent buka = new Intent(this, MainActivity.class)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("ow_brum", true);
+    PendingIntent bi = PendingIntent.getActivity(this, 51, buka, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    PendingIntent si = PendingIntent.getService(this, 52, new Intent(this, OwLoc.class).setAction("ow.STOP"),
+        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_brum") : new Notification.Builder(this);
+    return b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("🛵 Brum brum aktif")
+        .setContentText("Pasanganmu bisa melihat lokasimu").setContentIntent(bi).setOngoing(true)
+        .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Berhenti", si).build();
+  }
+
+  @Override public void onDestroy() {
+    boolean tadi = aktif;
+    aktif = false;
+    ui.removeCallbacks(detak);
+    try { if (lm != null) lm.removeUpdates(this); } catch (Exception e) { }
+    try { if (kunci != null && kunci.isHeld()) kunci.release(); } catch (Exception e) { }
+    akhir = null;
+    if (tadi) try { // posisi dihapus: hanya catatan "sudah berhenti" yang tersisa
+      tulis(getApplicationContext(), new JSONObject().put("on", false).put("why", alasan)
+          .put("start", mulai).put("t", System.currentTimeMillis()), 5);
+    } catch (Exception e) { }
+    stopForeground(true);
+    super.onDestroy();
+  }
+
+  @Override public IBinder onBind(Intent i) { return null; }
+}
