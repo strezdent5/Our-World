@@ -1,3 +1,7 @@
+=== 2026-12-23: BRUM BRUM: KUNCI PETA CARTO ===
+- Alamat ubin peta diberi kunci API supaya tulisan "API key required" hilang (kunci hanya ada di dalam data.bin).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: FITUR BARU "BRUM BRUM" (BERBAGI LOKASI KE PASANGAN) ===
 - Kartu baru di Home membuka halaman peta. Pilih lama berbagi (15 menit / 1 jam / sampai dimatikan), tombol "Aku sudah sampai" dan "Berhenti saja".
 - Lokasi tetap terkirim saat aplikasi di latar belakang / layar mati, dengan notifikasi tetap yang ada tombol Berhenti (native/OwLoc.java).
