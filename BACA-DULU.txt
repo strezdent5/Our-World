@@ -1433,3 +1433,9 @@ CATATAN
 === 2026-12-23: KAMAR MANDI PET: DESAIN SHOWER PUTIH BIRU ===
 - Tiang (.owSH), kepala (.owHead) dan warna selang (.owHose, di #owMdCss) diganti putih bergaris biru, kepala bulat. Posisi dan cara tarik tidak berubah.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (390x844), belum di HP asli.
+
+=== 2026-12-23: PET: DESAIN RUMAH SAKIT ===
+- Ruang R. Sakit (petRoom 'rs'): emoji diganti gambar SVG (.owHs, CSS #owHsCss): jendela, tanda hati, poster mata, rak obat, jam, infus, lemari obat, karpet, tanaman, troli P3K.
+- Kasur model kasur kucing kamar tidur, versi klinik (putih biru, palang). Masih hiasan, belum bisa dipakai pet.
+- Posisi pet di ruang ini diturunkan (.petcenter.hs).
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Dilihat di Chromium komputer (360x640, 390x844), belum di HP asli.
