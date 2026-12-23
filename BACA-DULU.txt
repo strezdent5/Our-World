@@ -1,3 +1,7 @@
+=== 2026-12-23: KAMAR MANDI PET: PINGGIRAN BELAKANG BATHTUB DITIPISKAN ===
+- Pinggiran bathtub sisi belakang dibuat lebih tipis.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-23: KAMAR MANDI PET: PINGGIRAN BATHTUB BELAKANG ===
 - Ditambah pinggiran bathtub sisi belakang (sebelumnya hanya sisi depan) dan permukaan air dikecilkan ke dalam pinggiran, supaya air tidak terlihat tumpah.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
