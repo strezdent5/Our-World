@@ -1504,3 +1504,8 @@ CATATAN
 - Berdua: WebRTC data channel, sinyal lewat fput/fget (dokumen lbro_/lbra_). Progres ruangan bersih disimpan di localStorage HP tuan rumah.
 - Layar tegak diputar 90 derajat lewat CSS (tanpa APK baru).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (dua halaman tersambung), belum di HP asli.
+
+=== 2026-12-24: DUNGEON BERDUA: 5 GELOMBANG, MONSTER LEBIH BANYAK ===
+- Tiap ruangan jadi 5 gelombang (sebelumnya 15). Monster per gelombang 5,6,7,8,9 (main berdua +2). Brokoli mulai gelombang 3 (2 ekor di gelombang 5).
+- Gelombang berikutnya muncul 3 detik setelah ruangan kosong (sebelumnya 12). Pemulihan HP tiap gelombang 8 jadi 15.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji main sendiri di Chromium komputer, belum di HP asli atau berdua.
