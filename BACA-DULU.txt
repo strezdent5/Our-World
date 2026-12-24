@@ -1,3 +1,8 @@
+=== 2026-12-24: DUNGEON BERDUA: MAP BARU ===
+- Tema ruangan: Penjara Tua, Gua Lumut, Kawah Bara, Gua Kristal; ruang bos Singgasana Raja. Pintu jeruji bergembok, obor bergerak.
+- Hiasan tidak menghalangi gerak. Latar digambar sekali per ruangan (buatLatar, TEMA di blok /*owLBR*/).
+- Dilihat di Chromium komputer, belum di HP asli. Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-24: DUNGEON BERDUA: MONSTER LEBIH SERAM DAN KUAT ===
 - Gambar baru: taring, mata menyala, aura, duri/cakar; bos bertanduk dan menggelap saat darah di bawah setengah.
 - Darah dan serangan dinaikkan. Wortel menerjang, brokoli menembak 3 peluru, bos menyeruduk dan mengamuk. Ada garis merah peringatan sebelum terjangan.
