@@ -1,3 +1,8 @@
+=== 2026-12-24: DUNGEON BERDUA: KARAKTER BARU ===
+- ayangg: rambut panjang, pita, gaun berenda, tongkat hati. abii: rambut jabrik, jubah, syal, sabuk, baju zirah bahu, tongkat kristal.
+- Garis tepi, mata lebih besar, lingkar warna di kaki. Hanya tampilan (gHero di blok /*owLBR*/).
+- Dilihat di Chromium komputer, belum di HP asli. Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-24: DUNGEON BERDUA: ANIMASI LEBIH HIDUP ===
 - Karakter: kaki dan tangan bergerak, napas, kedip, ayunan tongkat saat menyerang, debu, bayangan saat dodge, reaksi kena serang.
 - Monster: melompat/melangkah, ancang-ancang sebelum menerjang, reaksi kena tembak, muncul dari lantai, pecah saat mati.
