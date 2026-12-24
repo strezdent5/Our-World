@@ -1480,3 +1480,10 @@ CATATAN
 - OTA.json juga dicek lewat API GitHub tiap 2 menit, karena raw.githubusercontent bisa tertahan cache 5 menit.
 - Update yang sudah terunduh saat musik jalan tidak lagi menunggu diam-diam: muncul kotak "Muat ulang / Nanti".
 - Cek manual tetap: Pengaturan > "Cek update sekarang" (tidak diubah).
+
+=== 2026-12-24: GAME BARU "DUNGEON BERDUA" (VERSI PERCOBAAN) ===
+- Playground > Dungeon Berdua. Labirin acak 9 ruangan monster + 1 ruang bos; pintu terkunci sampai ruangan bersih; bos terbuka setelah 9 ruangan; portal ke labirin berikutnya.
+- Tiap ruangan 15 gelombang (sekitar 3 menit). Atur di konstanta WAVES, JEDA, MINJEDA (blok /*owLBR*/ di akhir html).
+- Berdua: WebRTC data channel, sinyal lewat fput/fget (dokumen lbro_/lbra_). Progres ruangan bersih disimpan di localStorage HP tuan rumah.
+- Layar tegak diputar 90 derajat lewat CSS (tanpa APK baru).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium komputer (dua halaman tersambung), belum di HP asli.
