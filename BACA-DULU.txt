@@ -1,3 +1,8 @@
+=== 2026-12-24: DUNGEON BERDUA: PERJALANAN ANTAR RUANGAN ===
+- Masuk pintu tidak langsung pindah ruangan: jalan dulu lewat Lorong Obor, Jembatan Gantung, Goa Berkelok, atau Hutan Jamur (blok /*owLBR*/: berangkat, tepi, batas, gambarJalan).
+- Sampai kalau salah satu pemain mencapai pintu di ujung. Belum diuji di HP asli dan belum diuji berdua.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-24: DUNGEON BERDUA: KARAKTER BARU ===
 - ayangg: rambut panjang, pita, gaun berenda, tongkat hati. abii: rambut jabrik, jubah, syal, sabuk, baju zirah bahu, tongkat kristal.
 - Garis tepi, mata lebih besar, lingkar warna di kaki. Hanya tampilan (gHero di blok /*owLBR*/).
