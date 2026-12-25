@@ -1688,3 +1688,10 @@ CATATAN
 - CSS #owMus3Css (/*owMUS3*/) di akhir body; CSS lama tidak diubah.
 - Diuji di Chromium dengan status contoh; belum di HP asli.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
+=== 2026-12-25: MUSIK: LAYAR PEMUTAR PUTIH + LIRIK PENUH ===
+- Layar "Sedang diputar": latar putih, sampul persegi, gelombang (hiasan, tetap bisa digeser) dan tombol play navy.
+- Lirik: tidak lagi otomatis terbuka; tombol lirik menyembunyikan sampul, judul pindah ke atas, lirik banyak baris di tengah.
+- CSS #owNpCss di akhir body; satu baris JS auto-buka lirik diganti komentar /*owNP*/.
+- Diuji di Chromium tanpa internet dengan contoh; YouTube, gulir lirik asli, dan HP asli belum diuji.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
