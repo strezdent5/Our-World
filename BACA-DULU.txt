@@ -1,3 +1,8 @@
+=== 2026-12-25: MUSIK: DIPASANG ULANG ===
+- Rombakan halaman Musik biru dan cari lagu dua mode (dari 9c3e719) digabung lagi (merge tiga arah); Dungeon dan Brum brum tetap.
+- Diuji terbuka di Chromium tanpa internet; pemutaran dan HP asli belum diuji.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: BRUM BRUM: DESAIN BARU + DIPASANG ULANG ===
 - PENTING: commit Dungeon de1e397/2bb7da2 dibuat dari data.bin lama sehingga Brum brum baru dan rombakan Musik (ddfc7aa, 9c3e719) HILANG. Selalu mulai dari main terbaru.
 - Brum brum dipasang ulang di atas data.bin terbaru (Dungeon tetap). Musik BELUM dipasang ulang.
