@@ -1,3 +1,10 @@
+=== 2026-12-25: STREAK HATI DI HOME ===
+- Bagian atas Home: latar biru tua, hati halaman login (berdetak), orbit, bintang, penanda abii/ayang. Foto hati + judul di Home disembunyikan (datanya tidak dihapus).
+- Streak naik kalau abii dan ayangg sama-sama kirim sesuatu di chat pada hari itu (riwayat call tidak dihitung). Dihitung dari chat di HP; hari tersimpan di localStorage owStreakDays.
+- Putus: abu-abu + garis retak; "Pulihkan" untuk kemarin, maks 3x per bulan (S.skR, ikut sinkron). Kode ditandai /*owSTREAK*/, CSS #owStreakCss, window.owMsgs.
+- Diuji di Chromium tanpa internet dengan pesan contoh (390x844 dan 360x740); HP asli dan sinkron dua HP belum diuji.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: BRUM BRUM: ZOOM PETA ===
 - Peta tidak lagi dipaskan ulang tiap 5 detik setelah di-zoom (tombol bidik untuk mengikuti lagi); garis rute digambar ulang hanya kalau berubah.
 - Diuji zoom roda mouse di Chromium; cubit di HP asli belum diuji.
