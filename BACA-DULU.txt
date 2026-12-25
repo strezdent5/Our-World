@@ -1597,3 +1597,25 @@ CATATAN
 - HP yang gabung menggerakkan karakternya sendiri (prediksi()); posisinya dipakai tuan rumah. Ketukan Dodge/Jurus dihitung supaya tidak hilang.
 - Sambungan putus: kedua HP menyambung lagi otomatis (ruangan yang belum bersih diulang).
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi. Diuji dua halaman Chromium dengan jaringan lambat tiruan, belum di HP asli. Kedua HP harus versi yang sama.
+
+=== (CATATAN SUSULAN, BELUM SEMPAT DITULIS SEBELUMNYA) DUNGEON BERDUA: ROMBAK TOTAL JADI LABIRIN PETA + TEKA-TEKI ===
+- Catatan: beberapa commit sebelum ini (karakter dungeon baru, perjalanan antar ruangan, peta eksplorasi, dunia balok isometrik, serangan pedang & kombo, variasi serangan monster, gaya bertarung tiap karakter) lupa dicatat di sini. Ringkasan supaya sesi berikutnya tidak perlu baca ulang seluruh kode:
+- Mode "gelombang di 1 ruangan" (WAVES/JEDA/MINJEDA) di atas SUDAH DIGANTI. Sekarang: peta isometrik (balok/voxel) dengan 9 ruangan + 1 ruang bos saling terhubung oleh lorong, pemain benar-benar jalan dari ruangan ke ruangan.
+- Alur: cari kunci emas (ruang 2) -> buka gerbang emas (antara ruang 7-4) -> di ruang 4 nyalakan 3 kristal warna sesuai urutan di prasasti dekat ruang 0 -> gerbang rune terbuka (ruang 4-1) -> kalahkan bos di ruang 1 -> portal ke labirin berikutnya (level naik, layout di-random ulang/cermin).
+- Monster saat itu: tomat (lompat), wortel (putar/dash), brokoli (tembak 3 proyektil/hentak), bos (kombinasi + burst proyektil + mode marah di bawah 50% HP).
+- Kombat: kombo 5 hit (urutan beda per karakter ayangg/abii), serangan dash, Jurus (ultimate area luas, cooldown 8dtk), Dodge/dash dengan invuln, sistem revive (dekat partner 3 detik).
+- Fog-of-war + minimap. Co-op tetap via WebRTC (lihat entri lama di atas), host authoritative.
+
+=== 2026-12-25: DUNGEON BERDUA: MONSTER BARU, FASE BOS, PARRY, RAGE, JURUS GABUNGAN, PERMATA, HAZARD RUANGAN ===
+- Monster baru: jamur (hentak jarak dekat, tinggalkan kabut spora yang menyakiti kalau diinjak terus), bawang (meledak jadi gas saat dikalahkan, bahaya kalau dipukul mati dari dekat), terong (tank lambat HP besar, tahan knockback seperti bos). Distribusi monster per ruangan sekarang bervariasi (pilihMusuh()), terong & jamur/bawang baru muncul mulai level 2-3 ke atas.
+- Bos: fase "putus asa" di bawah 25% HP - sesekali melakukan hentak raksasa radius besar + memanggil 2 monster sekaligus (sebelumnya cuma 1 wortel).
+- Kombo pemain: pukulan ke-5 (penutup kombo, bukan serangan dash) jadi "finishing move" - damage & dorongan lebih besar + efek cincin cahaya.
+- Parry baru: kalau dash pas menyentuh serangan musuh (bukan cuma dapat invuln biasa), otomatis menebas balik ke sekeliling + memotong sedikit cooldown dash.
+- Mode "marah" otomatis saat HP pemain di bawah 30: gerak & serang sedikit lebih cepat (comeback mechanic).
+- Jurus gabungan: kalau KEDUA pemain pakai Jurus dalam jeda <1.2 detik, meledak bonus di titik tengah mereka (damage area ke semua musuh dekat situ) + pesan "Jurus Gabungan!".
+- Mata uang baru "Permata Dungeon" (💎): +15 saat bos kalah, +3 tiap ruangan biasa dibersihkan. Ditampilkan di HUD & menu awal. Tersimpan per-HP (localStorage), TIDAK ikut ter-reset tiap ganti level.
+- Statistik baru per-HP: total musuh dikalahkan & waktu tercepat selesaikan 1 labirin (ditampilkan di menu awal).
+- Hazard ruangan baru per level (hanya di ruang 5 atau 6, dipilih acak tapi deterministik per level supaya kedua HP di co-op dapat layout sama): ruangan "licin" (lantai es, gerakan jadi meluncur/ada momentum) ATAU ruangan "duri" (2 titik duri yang muncul-tenggelam berkala, nyakitin kalau diinjak saat muncul). Ruangan hazard juga direskin visualnya (palet es biru-putih / batu retak cokelat) lewat sistem WARNA/jenis yang sudah ada (bukan TEMA/buatLatar lama yang sudah jadi kode mati sejak rombakan isometrik - TIDAK disentuh, biarkan mati seperti sebelumnya).
+- Save lama (sebelum update ini) tetap jalan tanpa error (field baru permata/stat/hazard default aman kalau belum ada), tapi hazard/permata baru aktif penuh mulai labirin berikutnya yang digenerate ulang.
+- Belum dikerjakan/follow-up yang masih bisa diminta lagi: outfit pet/karakter bertema dungeon yang bisa dibeli pakai Permata (baru dihitung currency-nya, belum ada toko/pemakaiannya), mode kesulitan terpisah.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi (python+pycryptodome, offline). Lolos cek sintaks JS (node --check). BELUM diuji jalan nyata di Chromium/HP (perubahan kali ini lebih besar dari biasanya - mohon dicoba pelan-pelan, terutama bagian ruangan hazard, parry, dan transisi antar level supaya Permata/statistik tidak hilang).
