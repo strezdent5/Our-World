@@ -1,3 +1,7 @@
+=== 2026-12-25: STREAK: 2 BULATAN DI ORBIT ===
+- Dua bulatan di garis orbit yang sama, berjarak setengah putaran (.owDot dan .owDot2).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum di HP asli.
+
 === 2026-12-25: STREAK: FOTO PROFIL DI LINGKARAN ===
 - Lingkaran abii dan ayangg memakai foto profil chat (S.prof[2] dan S.prof[1], bawaan bila kosong), digeser sedikit ke tengah.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum di HP asli.
