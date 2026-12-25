@@ -1,3 +1,8 @@
+=== 2026-12-25: BRUM BRUM: ZOOM PETA ===
+- Peta tidak lagi dipaskan ulang tiap 5 detik setelah di-zoom (tombol bidik untuk mengikuti lagi); garis rute digambar ulang hanya kalau berubah.
+- Diuji zoom roda mouse di Chromium; cubit di HP asli belum diuji.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: BRUM BRUM: PETA PENUH ===
 - Peta selebar layar, judul melayang di atas peta, kartu di panel putih melengkung.
 - Diuji di Chromium tanpa internet (peta abu-abu); HP asli belum diuji.
