@@ -1,3 +1,8 @@
+=== 2026-12-25: TOMBOL BIRU JADI NAVY ===
+- Latar tombol biru di CSS diganti #12265a (warna menu aktif navigasi); ikon menu Home, ikon Album Kenangan, kartu Truth or Dare, dan ikon Wishlist kita juga navy (#owNavyCss).
+- Tidak diubah: kartu catatan, ikon garis kepala chat, hiasan album, cincin dan koin Pet.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; pop-up, pemutar, telepon, editor foto, dan HP asli belum diperiksa.
+
 === 2026-12-25: MENU PENGATURAN DI NAVIGASI ===
 - Tombol "Main" di navigasi diganti "Pengaturan" (halaman baru #p-set); roda gigi di Home dihapus. Permainan tetap lewat tombol "Main" di menu Home.
 - owGear() membuka halaman itu; owSyncBack() tidak memindahkan kotak sinkron kalau sedang di #p-set.
