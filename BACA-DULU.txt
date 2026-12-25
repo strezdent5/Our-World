@@ -1,3 +1,8 @@
+=== 2026-12-25: DUNGEON BERDUA: SERANGAN PEDANG ===
+- Serang = tebasan jarak dekat (22, mementalkan musuh, menangkis peluru). Jurus = tebasan putar (75, jeda 8 dtk). Fungsi tebas; gambar pedang di gHero.
+- Diuji di Chromium mode sendiri; keseimbangan (terutama bos), HP asli, dan mode berdua belum diuji.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: DUNGEON BERDUA: DUNIA BALOK ISOMETRIK ===
 - Tampilan peta jadi miring isometrik bergaya balok (latarPeta, gambarPeta, iso, balok). Joystick disesuaikan dengan arah layar (gerak).
 - Alur teka-teki tidak berubah. Diuji di Chromium mode sendiri; belum di HP asli (kelancaran, joystick) dan belum berdua.
