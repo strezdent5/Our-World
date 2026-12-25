@@ -74,7 +74,14 @@ public class MainActivity extends BridgeActivity {
           a.requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"}, 78);
       });
     }
-    @JavascriptInterface public boolean brumMulai(int menit) { return OwLoc.mulaiBagi(c, menit); }
+    @JavascriptInterface public boolean brumMulai(int menit) {
+      boolean ok = OwLoc.mulaiBagi(c, menit);
+      final MainActivity a = (MainActivity) c;
+      if (ok && android.os.Build.VERSION.SDK_INT >= 23
+          && a.checkSelfPermission("android.permission.READ_PHONE_STATE") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+        a.runOnUiThread(() -> a.requestPermissions(new String[]{"android.permission.READ_PHONE_STATE"}, 79));
+      return ok;
+    }
     @JavascriptInterface public void brumStop(String why) { OwLoc.berhenti(c, why); }
     @JavascriptInterface public String brumStatus() { return OwLoc.status(); }
     @JavascriptInterface public boolean ambilBrum() { boolean x = mauBrum; mauBrum = false; return x; }

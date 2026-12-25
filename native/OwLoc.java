@@ -76,6 +76,34 @@ public class OwLoc extends Service implements LocationListener {
       for (double[] t : jejak) a.put(new org.json.JSONArray().put(t[0]).put(t[1]).put((long) t[2]));
     }
     o.put("j", a);
+    if (c != null) jaringan(c, o);
+  }
+
+  // jenis jaringan (n) dan batang sinyal 0-4 (s)
+  private static void jaringan(Context c, JSONObject o) {
+    if (Build.VERSION.SDK_INT < 23) return;
+    try {
+      android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+      android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+      if (nc == null) return;
+      if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) {
+        o.put("n", "Wi-Fi");
+        if (Build.VERSION.SDK_INT >= 29) {
+          int d = nc.getSignalStrength();
+          if (d > Integer.MIN_VALUE) o.put("s", d >= -55 ? 4 : d >= -65 ? 3 : d >= -75 ? 2 : 1);
+        }
+        return;
+      }
+      o.put("n", "Seluler");
+      android.telephony.TelephonyManager tm = (android.telephony.TelephonyManager) c.getSystemService(Context.TELEPHONY_SERVICE);
+      if (Build.VERSION.SDK_INT >= 28 && tm.getSignalStrength() != null) o.put("s", tm.getSignalStrength().getLevel());
+      if (Build.VERSION.SDK_INT >= 24) {
+        int t = tm.getDataNetworkType(); // butuh izin READ_PHONE_STATE
+        if (t == 20) o.put("n", "5G");
+        else if (t == 13) o.put("n", "4G");
+        else if (t == 3 || (t >= 8 && t <= 10) || t == 15) o.put("n", "3G");
+      }
+    } catch (Exception e) { /* tanpa izin: tetap "Seluler" */ }
   }
 
   private static void catat(Location l) {

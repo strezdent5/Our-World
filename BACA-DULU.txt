@@ -1,3 +1,9 @@
+=== 2026-12-25: BRUM BRUM: LABEL JARINGAN + BIRU SATU WARNA ===
+- Lencana jaringan pasangan (5G/4G/3G/Wi-Fi/Seluler + batang sinyal, "Tidak ada kabar" lewat 3 menit). Kartu status navy polos.
+- native: OwLoc.java mengirim n/s, MainActivity.java minta izin READ_PHONE_STATE saat mulai, patch-manifest.sh menambah izin. Perlu APK baru di kedua HP.
+- Tampilan diuji di Chromium dengan contoh; kompilasi APK dan HP asli belum diuji.
+- Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: MUSIK: DIPASANG ULANG ===
 - Rombakan halaman Musik biru dan cari lagu dua mode (dari 9c3e719) digabung lagi (merge tiga arah); Dungeon dan Brum brum tetap.
 - Diuji terbuka di Chromium tanpa internet; pemutaran dan HP asli belum diuji.
