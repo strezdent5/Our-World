@@ -1,3 +1,8 @@
+=== 2026-12-26: PLAYGROUND: PILIH GAME ALA KONSOL + COVER PIXEL ART ===
+- Deretan game digeser di atas, game terpilih tampil besar dengan keterangan dan tombol "Main". Latar gelap hanya saat daftar game terbuka.
+- 8 cover pixel art disimpan sebagai data URI (OWCV, OWART); rPlay() diganti, gaya di <style id="owGameCss">. Layar pendek (<=760px) memakai ukuran ringkas.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; isi permainan dan HP asli belum diuji.
+
 === 2026-12-26: BRUM BRUM: POP-UP SIMPAN ALAMAT DAN PILIH TUJUAN ===
 - Saat halaman dibuka dan belum punya alamat tersimpan: pop-up "Simpan alamat sekarang" (Rumah, Kampung, Kos, Kantor, Kampus, Lainnya), memakai posisi HP (navigator.geolocation).
 - Saat "Mulai brum brum": pop-up "Mau ke mana?" (alamat tersimpan berdua, atau berbagi tanpa tujuan). SOS tetap tanpa pop-up.
