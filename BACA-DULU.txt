@@ -1,3 +1,9 @@
+=== 2026-12-25: BRUM BRUM: DESAIN BARU + DIPASANG ULANG ===
+- PENTING: commit Dungeon de1e397/2bb7da2 dibuat dari data.bin lama sehingga Brum brum baru dan rombakan Musik (ddfc7aa, 9c3e719) HILANG. Selalu mulai dari main terbaru.
+- Brum brum dipasang ulang di atas data.bin terbaru (Dungeon tetap). Musik BELUM dipasang ulang.
+- Desain: tanpa kucing (ikon motor), kartu status biru tua, ikon Status/Tempat/SOS, tombol sampai berdampingan, atribusi peta kecil.
+- Diuji di Chromium tanpa internet; peta asli dan HP asli belum diuji. Byte 0-151 dipertahankan, iv baru, kedua sandi membuka.
+
 === 2026-12-25: MUSIK: HALAMAN DIROMBAK (BIRU) ===
 - Header biru berisi cari, kartu Join besar, daftar lagu, pemutar mini; layar "Sedang diputar" (sampul, lirik, kontrol). Navigasi bawah tidak diubah.
 - Elemen lama hanya dipindah (/*owMUS2*/, CSS #owMus2Css); tombol Kembali HP menutup layar pemutar.
