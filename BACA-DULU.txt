@@ -1619,3 +1619,8 @@ CATATAN
 - Save lama (sebelum update ini) tetap jalan tanpa error (field baru permata/stat/hazard default aman kalau belum ada), tapi hazard/permata baru aktif penuh mulai labirin berikutnya yang digenerate ulang.
 - Belum dikerjakan/follow-up yang masih bisa diminta lagi: outfit pet/karakter bertema dungeon yang bisa dibeli pakai Permata (baru dihitung currency-nya, belum ada toko/pemakaiannya), mode kesulitan terpisah.
 - Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi (python+pycryptodome, offline). Lolos cek sintaks JS (node --check). BELUM diuji jalan nyata di Chromium/HP (perubahan kali ini lebih besar dari biasanya - mohon dicoba pelan-pelan, terutama bagian ruangan hazard, parry, dan transisi antar level supaya Permata/statistik tidak hilang).
+
+=== 2026-12-25: DUNGEON BERDUA: BOS TIDAK LAGI NYAKITIN KALAU CUMA DIDEKATI ===
+- Sebelumnya bos (dan semua monster) punya damage sentuh pasif: berdiri menempel dekatnya saja sudah kena damage tiap ~0.7 detik, walau dia tidak sedang menyerang.
+- Sekarang KHUSUS bos: damage cuma lewat serangan bertelegraf (lompat/hentak/dash/proyektil), bukan cuma karena berdiri dekat. Monster biasa (tomat/wortel/brokoli/jamur/bawang/terong) TIDAK diubah, masih ada damage sentuh seperti biasa.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS. Belum diuji jalan nyata di HP/Chromium.
