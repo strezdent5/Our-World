@@ -1,3 +1,8 @@
+=== 2026-12-25: DUNGEON BERDUA: ANIMASI PEDANG ===
+- Kombo 3 tebasan (ketiga hantaman dari atas, 40), jejak ayunan, percikan balok, angka kerusakan, getaran layar (ayun, pedang, efek).
+- Efek dihitung di masing-masing HP. Diuji di Chromium mode sendiri; belum di HP asli dan belum berdua.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: DUNGEON BERDUA: SERANGAN PEDANG ===
 - Serang = tebasan jarak dekat (22, mementalkan musuh, menangkis peluru). Jurus = tebasan putar (75, jeda 8 dtk). Fungsi tebas; gambar pedang di gHero.
 - Diuji di Chromium mode sendiri; keseimbangan (terutama bos), HP asli, dan mode berdua belum diuji.
