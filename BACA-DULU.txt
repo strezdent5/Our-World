@@ -1,3 +1,9 @@
+=== 2026-12-26: BRUM BRUM: POP-UP SIMPAN ALAMAT DAN PILIH TUJUAN ===
+- Saat halaman dibuka dan belum punya alamat tersimpan: pop-up "Simpan alamat sekarang" (Rumah, Kampung, Kos, Kantor, Kampus, Lainnya), memakai posisi HP (navigator.geolocation).
+- Saat "Mulai brum brum": pop-up "Mau ke mana?" (alamat tersimpan berdua, atau berbagi tanpa tujuan). SOS tetap tanpa pop-up.
+- #bmPop + <style id="owBmPopCss">; simpanBx() sekarang mengembalikan true/false.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; simpan ke server, GPS asli, dan HP asli belum diuji.
+
 === 2026-12-25: BRUM BRUM: PETA LEBIH LEGA ===
 - 6 tombol kabar disembunyikan di balik tombol "Kirim kabar" (terbuka otomatis saat SOS aktif). Header sedikit dipendekkan.
 - Gaya dan skrip di owBrumLega, akhir body.
