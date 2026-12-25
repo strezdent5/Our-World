@@ -1,3 +1,9 @@
+=== 2026-12-25: DUNGEON BERDUA: PETA PENJELAJAHAN, TEKA-TEKI & KUNCI ===
+- Sistem ruangan dan jalur diganti satu peta 3x3 area dengan kabut, peta kecil, peti (blok /*owLBR*/: baru, bisa, batas, jelajah, latarPeta, gambarPeta).
+- Alur: kunci emas -> gerbang emas -> prasasti petunjuk -> 3 kristal berurutan -> bos -> portal.
+- Simpanan lama: hanya nomor labirin yang dibawa. Diuji otomatis mode sendiri di Chromium; belum di HP asli dan belum berdua.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-24: DUNGEON BERDUA: JALUR LEBIH HIDUP ===
 - Desain 4 jalur diganti (latarJalan) dan ditambah animasi (suasana) serta cahaya di sekitar pemain. Hanya tampilan.
 - Dilihat di Chromium komputer, belum di HP asli (kelancaran juga belum diuji).
