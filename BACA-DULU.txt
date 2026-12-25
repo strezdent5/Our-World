@@ -1,3 +1,8 @@
+=== 2026-12-25: MENU PENGATURAN DI NAVIGASI ===
+- Tombol "Main" di navigasi diganti "Pengaturan" (halaman baru #p-set); roda gigi di Home dihapus. Permainan tetap lewat tombol "Main" di menu Home.
+- owGear() membuka halaman itu; owSyncBack() tidak memindahkan kotak sinkron kalau sedang di #p-set.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; belum di HP asli.
+
 === 2026-12-25: BRUM BRUM: TAMPILAN NAVY SEPERTI CONTOH ===
 - Header navy (foto, nama, status, tombol Chat dan Telepon), 6 kotak kabar (Macet, Hujan, Bensin, Mampir, Di depan, SOS tahan), peta layar penuh.
 - Menit, jarak, baterai di kartu sendiri di bawah kotak kabar. Bar bawah bergaya navigasi aplikasi: Home, Brum, Tempat, Satelit, Maps (navigasi utama disembunyikan di halaman ini).
