@@ -1,3 +1,8 @@
+=== 2026-12-25: DUNGEON BERDUA: GAYA BERTARUNG TIAP KARAKTER ===
+- Kombo 5 gerakan. abii: tebas, tebas balik, lompat tebas, putar, hantam. ayangg: 2 tusukan, tebas, putar, hantam; Jurus ayangg + ledakan hati.
+- Diuji di Chromium (dua karakter, mode sendiri); belum di HP asli dan belum berdua.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: DUNGEON BERDUA: VARIASI SERANGAN ===
 - Karakter: kombo 4 (tebas, balik, tusuk, hantam); menyerang sehabis dodge langsung menusuk.
 - Monster (dengan lingkaran peringatan): tomat lompat, wortel putar, brokoli hentak tanah, bos lompat/hentak.
