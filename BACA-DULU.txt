@@ -1,3 +1,9 @@
+=== 2026-12-25: BRUM BRUM: PETA LEBIH LEGA ===
+- 6 tombol kabar disembunyikan di balik tombol "Kirim kabar" (terbuka otomatis saat SOS aktif). Header sedikit dipendekkan.
+- Gaya dan skrip di owBrumLega, akhir body.
+- Diuji di Chromium tanpa internet; peta asli, SOS sungguhan, dan HP asli belum diuji.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: TOMBOL BIRU JADI NAVY ===
 - Latar tombol biru di CSS diganti #12265a (warna menu aktif navigasi); ikon menu Home, ikon Album Kenangan, kartu Truth or Dare, dan ikon Wishlist kita juga navy (#owNavyCss).
 - Tidak diubah: kartu catatan, ikon garis kepala chat, hiasan album, cincin dan koin Pet.
