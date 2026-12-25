@@ -1,3 +1,10 @@
+=== 2026-12-25: MUSIK: HALAMAN DIROMBAK (BIRU) ===
+- Header biru berisi cari, kartu Join besar, daftar lagu, pemutar mini; layar "Sedang diputar" (sampul, lirik, kontrol). Navigasi bawah tidak diubah.
+- Elemen lama hanya dipindah (/*owMUS2*/, CSS #owMus2Css); tombol Kembali HP menutup layar pemutar.
+- Diuji tampilannya di Chromium tanpa internet dengan lagu contoh; YouTube, lirik, Join, dan HP asli belum diuji.
+- Untuk kembali ke tampilan lama: kembalikan www/data.bin dari commit sebelumnya.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: MUSIK: CARI LAGU DUA MODE, SATU KARTU DENGAN DAFTAR LAGU ===
 - Tab "Di playlist" (saring daftar saat mengetik) dan "Lagu baru" (cari di YouTube). Hasil pencarian menggantikan daftar di kartu yang sama.
 - Tombol tambah berupa + bulat, centang kalau sudah ada. Kode ditandai /*owCTAB*/, CSS #owCtabCss.
