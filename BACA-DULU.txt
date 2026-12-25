@@ -1,3 +1,11 @@
+=== 2026-12-25: BRUM BRUM: TAMPILAN BARU, TUJUAN, STATUS, JEJAK, SOS ===
+- Kecepatan di atas karakter kucing, lencana baterai pasangan, bendera titik awal, rumah/hati di tujuan, jejak rute.
+- Tempat tersimpan + jadikan tujuan (perkiraan tiba dihitung dari jarak lurus), stempel, riwayat perjalanan, cuaca (open-meteo), peringatan berhenti lama.
+- Status sekali ketuk (termasuk "Sudah di depan") dan tahan SOS. "Sampai otomatis" hanya bekerja saat aplikasi terbuka.
+- native/OwLoc.java mengirim kecepatan, baterai, jejak; OwService.java judul notifikasi baru. Perlu APK baru di kedua HP.
+- Diuji di Chromium tanpa internet (tampilan sendiri saja); peta asli, notifikasi, APK, dan HP asli belum diuji.
+- Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: DUNGEON BERDUA: GAYA BERTARUNG TIAP KARAKTER ===
 - Kombo 5 gerakan. abii: tebas, tebas balik, lompat tebas, putar, hantam. ayangg: 2 tusukan, tebas, putar, hantam; Jurus ayangg + ledakan hati.
 - Diuji di Chromium (dua karakter, mode sendiri); belum di HP asli dan belum berdua.

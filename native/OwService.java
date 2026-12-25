@@ -282,8 +282,8 @@ public class OwService {
       nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
     boolean sampai = "sampai".equals(jenis);
     nm.notify(16, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
-        .setContentTitle(sampai ? "🏠 " + nama + " sudah sampai" : "🛵 " + nama + " mulai brum brum")
-        .setContentText(sampai ? "Sampai dengan selamat 💙" : "Ketuk untuk lihat di peta")
+        .setContentTitle("sos".equals(jenis) ? "🆘 " + nama + " menekan SOS" : "depan".equals(jenis) ? "👋 " + nama + " sudah di depan" : "status".equals(jenis) ? "🛵 Kabar dari " + nama : sampai ? "🏠 " + nama + " sudah sampai" : "🛵 " + nama + " mulai brum brum")
+        .setContentText("sos".equals(jenis) ? "Buka sekarang dan hubungi dia" : sampai ? "Sampai dengan selamat 💙" : "Ketuk untuk lihat di peta")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 53))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }

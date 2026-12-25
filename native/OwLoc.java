@@ -63,12 +63,43 @@ public class OwLoc extends Service implements LocationListener {
     try { c.stopService(new Intent(c, OwLoc.class)); } catch (Exception e) { }
   }
 
+  private static final java.util.ArrayList<double[]> jejak = new java.util.ArrayList<>();
+
+  // kecepatan (km/j), baterai (%), dan jejak rute [lat, lng, detik]
+  private static void tambahan(Context c, JSONObject o, Location l) throws Exception {
+    o.put("v", l.hasSpeed() ? Math.round(l.getSpeed() * 3.6f) : -1);
+    if (c != null && Build.VERSION.SDK_INT >= 21)
+      o.put("b", ((android.os.BatteryManager) c.getSystemService(Context.BATTERY_SERVICE))
+          .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY));
+    org.json.JSONArray a = new org.json.JSONArray();
+    synchronized (jejak) {
+      for (double[] t : jejak) a.put(new org.json.JSONArray().put(t[0]).put(t[1]).put((long) t[2]));
+    }
+    o.put("j", a);
+  }
+
+  private static void catat(Location l) {
+    synchronized (jejak) {
+      if (!jejak.isEmpty()) {
+        double[] t = jejak.get(jejak.size() - 1);
+        float[] m = new float[1];
+        Location.distanceBetween(t[0], t[1], l.getLatitude(), l.getLongitude(), m);
+        if (m[0] < 40) return;
+      }
+      jejak.add(new double[]{Math.round(l.getLatitude() * 1e5) / 1e5, Math.round(l.getLongitude() * 1e5) / 1e5,
+          System.currentTimeMillis() / 1000});
+      // kalau terlalu panjang, buang titik selang-seling (titik awal tetap)
+      if (jejak.size() > 200) for (int i = jejak.size() - 2; i > 0; i -= 2) jejak.remove(i);
+    }
+  }
+
   static String status() {
     try {
       JSONObject o = new JSONObject().put("on", aktif).put("start", mulai).put("until", sampai);
       Location l = akhir;
       if (aktif && l != null) o.put("lat", l.getLatitude()).put("lng", l.getLongitude()).put("t", l.getTime())
           .put("h", l.hasBearing() ? l.getBearing() : -1);
+      if (aktif && l != null) tambahan(null, o, l);
       return o.toString();
     } catch (Exception e) { return "{}"; }
   }
@@ -81,6 +112,7 @@ public class OwLoc extends Service implements LocationListener {
     mulai = System.currentTimeMillis();
     sampai = menit > 0 ? mulai + menit * 60000L : 0;
     alasan = "selesai";
+    synchronized (jejak) { jejak.clear(); }
     try {
       Notification n = notif();
       if (Build.VERSION.SDK_INT >= 29) startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
@@ -111,6 +143,7 @@ public class OwLoc extends Service implements LocationListener {
       } catch (Exception e) { }
     }
     akhir = terbaik;
+    if (terbaik != null) catat(terbaik);
     if (terbaik != null) kirim();
   }
 
@@ -131,6 +164,7 @@ public class OwLoc extends Service implements LocationListener {
     // posisi kasar dari jaringan tidak boleh menimpa posisi GPS yang masih baru
     if (a != null && l.getAccuracy() > a.getAccuracy() * 2 && l.getTime() - a.getTime() < 30000) return;
     akhir = l;
+    catat(l);
     if (System.currentTimeMillis() - terkirim >= 8000) kirim();
   }
 
@@ -146,6 +180,7 @@ public class OwLoc extends Service implements LocationListener {
       JSONObject o = new JSONObject().put("on", true).put("start", mulai).put("until", sampai)
           .put("lat", l.getLatitude()).put("lng", l.getLongitude()).put("acc", Math.round(l.getAccuracy()))
           .put("h", l.hasBearing() ? Math.round(l.getBearing()) : -1).put("t", terkirim);
+      tambahan(getApplicationContext(), o, l);
       tulis(getApplicationContext(), o, 1);
     } catch (Exception e) { }
   }
