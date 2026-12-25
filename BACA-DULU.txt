@@ -1,3 +1,7 @@
+=== 2026-12-25: STREAK: ANGKA DI TENGAH HATI ===
+- Posisi angka digeser ke tengah hati. Diuji di Chromium; belum di HP asli.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: STREAK HATI DI HOME ===
 - Bagian atas Home: latar biru tua, hati halaman login (berdetak), orbit, bintang, penanda abii/ayang. Foto hati + judul di Home disembunyikan (datanya tidak dihapus).
 - Streak naik kalau abii dan ayangg sama-sama kirim sesuatu di chat pada hari itu (riwayat call tidak dihitung). Dihitung dari chat di HP; hari tersimpan di localStorage owStreakDays.
