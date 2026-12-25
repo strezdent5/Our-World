@@ -1,3 +1,9 @@
+=== 2026-12-25: DUNGEON BERDUA: VARIASI SERANGAN ===
+- Karakter: kombo 4 (tebas, balik, tusuk, hantam); menyerang sehabis dodge langsung menusuk.
+- Monster (dengan lingkaran peringatan): tomat lompat, wortel putar, brokoli hentak tanah, bos lompat/hentak.
+- Diuji di Chromium mode sendiri; keseimbangan, HP asli, dan berdua belum diuji.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
 === 2026-12-25: DUNGEON BERDUA: PANJANG LENGAN TETAP ===
 - Lengan tidak lagi melar saat menyerang (PL di pedang). Diuji di Chromium; belum di HP asli.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
