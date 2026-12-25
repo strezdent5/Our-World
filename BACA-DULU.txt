@@ -1,3 +1,9 @@
+=== 2026-12-25: BRUM BRUM: TAMPILAN NAVY SEPERTI CONTOH ===
+- Header navy (foto, nama, status, tombol Chat dan Telepon), 6 kotak kabar (Macet, Hujan, Bensin, Mampir, Di depan, SOS tahan), peta layar penuh.
+- Menit, jarak, baterai di kartu sendiri di bawah kotak kabar. Bar bawah bergaya navigasi aplikasi: Home, Brum, Tempat, Satelit, Maps (navigasi utama disembunyikan di halaman ini).
+- Tombol "Berhenti saja" dan "Status" dihapus. Gaya baru di <style id="owBrumNavy">.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; peta asli, telepon, dan HP asli belum diuji.
+
 === 2026-12-25: STREAK: 2 BULATAN DI ORBIT ===
 - Dua bulatan di garis orbit yang sama, berjarak setengah putaran (.owDot dan .owDot2).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum di HP asli.
