@@ -1682,3 +1682,9 @@ CATATAN
 - Sebelumnya bos (dan semua monster) punya damage sentuh pasif: berdiri menempel dekatnya saja sudah kena damage tiap ~0.7 detik, walau dia tidak sedang menyerang.
 - Sekarang KHUSUS bos: damage cuma lewat serangan bertelegraf (lompat/hentak/dash/proyektil), bukan cuma karena berdiri dekat. Monster biasa (tomat/wortel/brokoli/jamur/bawang/terong) TIDAK diubah, masih ada damage sentuh seperti biasa.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS. Belum diuji jalan nyata di HP/Chromium.
+
+=== 2026-12-25: MUSIK: HEADER NAVY + KARTU JOIN RINGKAS ===
+- Header halaman Musik jadi navy (senada Home), kolom cari putih. Kartu Join jadi ringkas: ikon headphone, status, tombol Join (putih saat belum bisa, biru muda saat bisa).
+- CSS #owMus3Css (/*owMUS3*/) di akhir body; CSS lama tidak diubah.
+- Diuji di Chromium dengan status contoh; belum di HP asli.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
