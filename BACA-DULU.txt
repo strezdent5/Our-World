@@ -1,3 +1,7 @@
+=== 2026-12-25: PERBAIKAN NAMA: abii dan ayangg ===
+- Nama ditulis persis huruf kecil: "abii" dan "ayangg" (penanda streak, toast, dan nama tidak lagi otomatis dikapitalkan).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum di HP asli.
+
 === 2026-12-25: HOME: LOGO HATI DI KEPALA DIHAPUS ===
 - Kepala Home hanya "Our World" + Pengaturan (logo disembunyikan lewat CSS). Diuji di Chromium; belum di HP asli.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
