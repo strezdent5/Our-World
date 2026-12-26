@@ -217,6 +217,10 @@ public class OwLoc extends Service implements LocationListener {
       long kini = System.currentTimeMillis();
       if (sampai > 0 && kini >= sampai) { alasan = "selesai"; stopSelf(); return; }
       if (akhir != null && kini - terkirim >= 60000) kirim();
+      // kabar otomatis: halaman yang menilai, di sini cukup membangunkannya tiap 15 detik
+      Location p = akhir;
+      if (p != null) MainActivity.js("window.owAuto&&owAuto(" + p.getLatitude() + "," + p.getLongitude() + ","
+          + (kini - p.getTime() > 30000 ? 0 : p.hasSpeed() ? Math.round(p.getSpeed() * 3.6f) : -1) + ")");
       ui.postDelayed(this, 15000);
     }
   };
