@@ -26,12 +26,12 @@ public class MainActivity extends BridgeActivity {
     });
   }
   // Selama call: layar tetap menyala. Call suara lewat earpiece: sensor telinga mematikan layar (seperti WhatsApp).
-  private boolean callAktif, callVideo;
+  private boolean callAktif, callVideo, pandu;
   private volatile int atasDp = -1; // berapa bagian WebView yang tertutup status bar (satuan CSS px)
   private android.os.PowerManager.WakeLock sensorTelinga;
 
   private void aturLayar() {
-    if (callAktif) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    if (callAktif || pandu) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     try {
       if (sensorTelinga == null) {
@@ -83,6 +83,11 @@ public class MainActivity extends BridgeActivity {
       return ok;
     }
     @JavascriptInterface public void brumStop(String why) { OwLoc.berhenti(c, why); }
+    @JavascriptInterface public void brumPandu(String json) { OwLoc.setPandu(json); }
+    @JavascriptInterface public void layarNyala(boolean nyala) {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> { a.pandu = nyala; a.aturLayar(); });
+    }
     @JavascriptInterface public String brumStatus() { return OwLoc.status(); }
     @JavascriptInterface public boolean ambilBrum() { boolean x = mauBrum; mauBrum = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }

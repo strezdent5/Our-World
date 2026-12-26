@@ -106,6 +106,36 @@ public class OwLoc extends Service implements LocationListener {
     } catch (Exception e) { /* tanpa izin: tetap "Seluler" */ }
   }
 
+  // petunjuk suara: [lat, lng, teks] dari halaman; tetap dibacakan saat aplikasi di latar
+  private static volatile org.json.JSONArray pandu = new org.json.JSONArray();
+  private static final java.util.HashSet<String> sudah = new java.util.HashSet<>();
+  private android.speech.tts.TextToSpeech suara;
+
+  static void setPandu(String json) {
+    try { pandu = new org.json.JSONArray(json); } catch (Exception e) { pandu = new org.json.JSONArray(); }
+  }
+
+  private void bicara(Location l) {
+    org.json.JSONArray a = pandu;
+    if (suara == null) return;
+    float[] m = new float[1];
+    for (int i = 0; i < Math.min(3, a.length()); i++) {
+      org.json.JSONArray s = a.optJSONArray(i);
+      if (s == null) continue;
+      Location.distanceBetween(l.getLatitude(), l.getLongitude(), s.optDouble(0), s.optDouble(1), m);
+      String k = s.optDouble(0) + "," + s.optDouble(1), teks = s.optString(2);
+      if (m[0] < 45) {
+        if (sudah.add(k + "d")) { sudah.add(k + "j"); ucap(teks); }
+      } else if (i == 0 && m[0] < 250 && !sudah.contains(k + "d") && sudah.add(k + "j")) {
+        ucap(Math.round(m[0] / 10) * 10 + " meter lagi, " + teks);
+      }
+    }
+  }
+
+  private void ucap(String t) {
+    try { suara.speak(t, android.speech.tts.TextToSpeech.QUEUE_ADD, null, "ow"); } catch (Exception e) { }
+  }
+
   private static void catat(Location l) {
     synchronized (jejak) {
       if (!jejak.isEmpty()) {
@@ -141,6 +171,11 @@ public class OwLoc extends Service implements LocationListener {
     sampai = menit > 0 ? mulai + menit * 60000L : 0;
     alasan = "selesai";
     synchronized (jejak) { jejak.clear(); }
+    sudah.clear();
+    pandu = new org.json.JSONArray();
+    if (suara == null) suara = new android.speech.tts.TextToSpeech(getApplicationContext(), st -> {
+      try { if (st == android.speech.tts.TextToSpeech.SUCCESS) suara.setLanguage(new java.util.Locale("id", "ID")); } catch (Exception e) { }
+    });
     try {
       Notification n = notif();
       if (Build.VERSION.SDK_INT >= 29) startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
@@ -193,6 +228,7 @@ public class OwLoc extends Service implements LocationListener {
     if (a != null && l.getAccuracy() > a.getAccuracy() * 2 && l.getTime() - a.getTime() < 30000) return;
     akhir = l;
     catat(l);
+    bicara(l);
     if (System.currentTimeMillis() - terkirim >= 8000) kirim();
   }
 
@@ -251,6 +287,8 @@ public class OwLoc extends Service implements LocationListener {
     try { if (lm != null) lm.removeUpdates(this); } catch (Exception e) { }
     try { if (kunci != null && kunci.isHeld()) kunci.release(); } catch (Exception e) { }
     akhir = null;
+    pandu = new org.json.JSONArray();
+    try { if (suara != null) { suara.shutdown(); suara = null; } } catch (Exception e) { }
     if (tadi) try { // posisi dihapus: hanya catatan "sudah berhenti" yang tersisa
       tulis(getApplicationContext(), new JSONObject().put("on", false).put("why", alasan)
           .put("start", mulai).put("t", System.currentTimeMillis()), 5);
