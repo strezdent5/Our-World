@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: HEADER SAAT BELUM JALAN LEBIH SEPI ===
+- Kalimat "Lokasi ... muncul di sini saat dibagikan." dihapus; #bmS kosong disembunyikan (owBrumSepi).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; HP asli belum diuji.
+
 === 2026-12-26: BRUM BRUM: KALIMAT HEADER LEBIH RINGKAS ===
 - "Kamu brum brum" di satu baris, "ke <tujuan>" di bawahnya. "diperbarui ..." hanya muncul kalau posisi lebih dari 3 menit tidak diperbarui.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; HP asli belum diuji.
