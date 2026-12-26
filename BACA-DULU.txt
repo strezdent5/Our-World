@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: PANEL BAWAH SAAT JALAN ===
+- Waktu tidak terlipat dua baris; di bawahnya "tiba HH.MM" (bukan "lagi sampai"); kolom rata tengah (/*owTIBA*/, #owTibaCss).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan data contoh; belum di HP asli.
+
 === 2026-12-26: BRUM BRUM: FOTO SESUAI PEMILIK PERJALANAN + SPEAKER BARU ===
 - Foto dan nama di kartu mengikuti perjalanan yang sedang dilihat (sendiri atau pasangan).
 - Foto di kartu petunjuk dihapus; tombol suara pakai ikon baru (#owSpkCss).
