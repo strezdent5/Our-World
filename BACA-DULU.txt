@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: PETA TETAP BERPUTAR SAAT DISENTUH + BIDIK OTOMATIS ===
+- Disentuh/digeser, peta tetap menghadap depan (arah geser dikoreksi). Setelah 8 detik tidak disentuh dan jalan lagi (>5 km/j, pindah >20 m), peta membidik arah lagi (/*owBIDIK*/).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium; cubit dua jari dan HP asli belum diuji.
+
 === 2026-12-26: BRUM BRUM: KABAR OTOMATIS (APK BARU) + TOMBOL KABAR MANUAL DIHAPUS ===
 - Kabar otomatis (/*owAUTO*/): berhenti 5 menit (radius 60 m; nama tempat dari OpenStreetMap), macet (<10 km/j 3 menit tapi maju), hujan (Open-Meteo). Tidak menimpa SOS selama 30 menit. OwLoc membangunkan halaman tiap 15 dtk; di APK lama hanya jalan saat aplikasi terbuka.
 - Tombol "Kirim kabar" dan pilihan kabar manual dihilangkan; SOS tetap ada sebagai tombol bulat kecil (tahan 1,5 dtk).
