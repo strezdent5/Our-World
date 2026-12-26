@@ -1815,3 +1815,7 @@ CATATAN
 === 2026-12-26: MUSIK: HASIL CARI HANYA LAGU ===
 - "Lagu baru" sekarang mencari lewat YouTube Music (client WEB_REMIX, saringan Lagu). Kalau gagal/kosong, jatuh ke pencarian lama (/*owLAGU*/).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Baru diuji dengan respons contoh, BELUM dengan YouTube asli / HP.
+
+=== 2026-12-26: LIRIK: BARIS AKTIF TIDAK PINDAH BARIS LAGI ===
+- Semua baris 17px/700 (susunan kata sama); baris aktif diperbesar dengan transform scale(1.18) + warna (CSS #owLirikCss).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
