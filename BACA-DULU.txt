@@ -1,3 +1,7 @@
+=== 2026-12-26: STREAK: DIHITUNG DARI INTERAKSI BERDUA ===
+- Selain chat berdua: call tersambung, dengerin bareng, Dungeon Berdua tersambung, pantau brum brum pasangan. Lewat window.owBersama(), tanggalnya disimpan di S.skI (tersinkron).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum diuji dua HP.
+
 === 2026-12-26: BRUM BRUM: SATELIT SERING GAGAL ===
 - Ubin yang gagal dicoba ulang 3x; cadangan hanya setelah 4 ubin gagal total tanpa satu pun berhasil. Citra satelit maxNativeZoom 17.
 - Cadangan satelit: Esri publik (World_Imagery + World_Transportation) di Leaflet, bukan sematan Google. Ketuk Peta/Satelit mencoba satelit utama lagi.
