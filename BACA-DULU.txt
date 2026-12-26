@@ -1,3 +1,8 @@
+=== 2026-12-26: BRUM BRUM: SATELIT SERING GAGAL ===
+- Ubin yang gagal dicoba ulang 3x; cadangan hanya setelah 4 ubin gagal total tanpa satu pun berhasil. Citra satelit maxNativeZoom 17.
+- Cadangan satelit: Esri publik (World_Imagery + World_Transportation) di Leaflet, bukan sematan Google. Ketuk Peta/Satelit mencoba satelit utama lagi.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji dengan server tiruan; server asli dan HP asli belum diuji, penyebab masih dugaan.
+
 === 2026-12-26: BRUM BRUM: NAMA TEMPAT DI ATAS PETA ===
 - Nama tempat (amenity, shop, tourism, leisure, office) dari OpenStreetMap lewat Overpass, tampil saat zoom >= 15; peta dasar tidak diganti. Kode /*owPOI*/, gaya owPoiCss.
 - Area peta yang dilihat dikirim ke overpass-api.de.
