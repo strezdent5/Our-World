@@ -1840,3 +1840,7 @@ CATATAN
 === 2026-12-26: PENGATURAN: BILAH UNDUHAN UPDATE ===
 - "Cek update sekarang" menampilkan bilah, persen, dan MB saat mengunduh (/*owBAR*/).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: CARI LAGU: DENGAR DULU SEBELUM DITAMBAHKAN ===
+- Ketuk gambar/judul hasil cari untuk memutar lagu di pemutar biasa tanpa menambahkan; next/previous mati, habis = berhenti (tetap sinkron dengan pasangan). Habis = berhenti, tidak lanjut (/*owCOBA*/).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
