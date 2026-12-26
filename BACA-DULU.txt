@@ -1,3 +1,7 @@
+=== 2026-12-26: MUSIK: TOMBOL TITIK TIGA DIHAPUS ===
+- Tombol di header disembunyikan (CSS). Ganti playlist tetap lewat "Ganti playlist & pengaturan" di bawah daftar.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: MUSIK: GAYA SEPERTI HOME, LEBIH KALEM ===
 - Header navy berbintang + awan seperti Home, judul di tengah, status pasangan dalam kapsul. Bentuk kartu Join tetap.
 - Tab, cari, dan daftar lagu dalam satu panel; tombol play hanya di lagu aktif (baris lain tetap bisa diketuk); ikon hapus samar.
