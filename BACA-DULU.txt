@@ -2084,3 +2084,8 @@ CATATAN
 === 2026-12-27: TOMBOL SAMPAI TERPOTONG ===
 - Panel diciutkan: slider sampai pindah ke baris sendiri selebar panel (dulu melebihi layar); #bmBt overflow-x hidden. Belum dicek di HP.
 - Diganti: saat panel diciutkan tombol sampai disembunyikan, hanya waktu dan jarak; tarik panel ke atas untuk menggeser.
+
+=== 2026-12-27: BRUM BRUM: TOMBOL "SUDAH SAMPAI" IKUT DIKUNCI ===
+- Bug: saat tab Tempat/alamat dibuka di tengah perjalanan, tombol "Geser kalau sudah sampai" (#bmOn/#bmArr) tetap kelihatan & bisa disentuh, padahal kunci anti-goyang kotak putih (owGeserCss) sengaja dilepas di state itu (supaya daftar Tempat bisa discroll) - jadi bug "kotak putih ikut goyang" bisa muncul lagi khusus di kombinasi state ini.
+- Diperbaiki: #p-brum.owAlamat #bmOn{display:none!important} ditambahkan di owAlamatCss, jadi tombol "sudah sampai" ikut disembunyikan total (tidak bisa disentuh) tiap kali tab Tempat/alamat dibuka, sama seperti tombol #bmGo.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check, 26 blok script). Belum diuji jalan nyata di HP.
