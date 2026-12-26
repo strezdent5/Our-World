@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: KALIMAT POPUP "KHAWATIR" DIPENDEKKAN ===
+- Jadi "Yuk, pergi ke lokasinya."
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: TOMBOL KE LOKASI PASANGAN DI HEADER ===
 - Tombol ketiga (pin hati) di samping Chat dan Telepon (#bmKeH, #owKeHdCss); membuka popup "Khawatir sama <nama>?". Sebelumnya tombol "Ke lokasi" tersembunyi oleh tampilan peta lapang.
 - Ketuk motor pasangan di peta tidak lagi membuka popup itu (dipindah ke tombol header).
