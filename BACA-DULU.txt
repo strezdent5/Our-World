@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: DESAIN JALAN RAYA SAAT DIAM ===
+- Header jadi kartu navy melayang bergaris jalan + motor; kartu bawah navy melayang, tombol mulai putih dengan panah di tengah (/*owRAYA*/, #owRayaCss). Panel Tempat dan tampilan saat jalan tidak diubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: BRUM BRUM: BUKA TUTUP KARTU BAWAH LEBIH HALUS ===
 - Kartu ikut jari (bisa digeser dari seluruh kartu), lalu meluncur ke terbuka/tertutup; usapan cepat ikut arah. Tombol samping ikut bergerak (/*owLICIN*/, #owLicinCss).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji geser/klik mouse di Chromium; sentuhan di HP asli belum diuji.
