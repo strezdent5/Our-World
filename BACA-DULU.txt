@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: ALAMAT BAWAAN DI "MAU KE MANA?" ===
+- Satu alamat "Rumah" ditanam di data.bin sebagai bawaan; alamat yang disimpan sendiri lewat aplikasi tetap didahulukan. Popup simpan alamat tidak muncul untuk pemiliknya.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; HP asli belum diuji.
+
 === 2026-12-26: BRUM BRUM: RUMAH BERDUA DI "MAU KE MANA?" ===
 - Alamat "Rumah" diberi nama pemilik (Rumah abii / Rumah ayangg); alamat lain diberi nama hanya kalau namanya sama. Ikon tetap mengikuti jenisnya.
 - Tombol "Batal" diluruskan (bentrok dengan .ps milik owGameCss, lihat owBmBatalCss).
