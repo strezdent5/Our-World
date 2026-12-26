@@ -1,3 +1,7 @@
+=== 2026-12-26: STREAK: BINTANG PADAM SAAT OFF ===
+- Bintang (kerlip di hati dan bintang latar) memudar saat streak berhenti/putus, muncul lagi saat menyala.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: STREAK: HATI TERBELAH TIPIS SAAT PUTUS ===
 - Saat putus, garis retak tergambar lalu hati membelah tipis (dua belahan dengan clipPath owBl0/owBl1); menyatu lagi saat streak baru.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
