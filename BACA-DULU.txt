@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: KE LOKASI PASANGAN ===
+- Saat pasangan berbagi lokasi muncul tombol "Ke lokasi <nama>" (petunjuk arah Google Maps, motor). Ketuk motornya di peta dan tombol Maps melakukan hal yang sama. Sebelum membuka Maps muncul popup "Khawatir sama <nama>?" (berlaku di kedua akun).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: HAPUS SEMUA ALAMAT ===
 - Alamat siapa pun bisa dihapus (ketuk dua kali); tanda hapus disimpan di bxA.ubah dan berlaku di kedua akun. Daftar dimuat ulang saat data pasangan masuk.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
