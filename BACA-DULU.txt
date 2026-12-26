@@ -2089,3 +2089,8 @@ CATATAN
 - Bug: saat tab Tempat/alamat dibuka di tengah perjalanan, tombol "Geser kalau sudah sampai" (#bmOn/#bmArr) tetap kelihatan & bisa disentuh, padahal kunci anti-goyang kotak putih (owGeserCss) sengaja dilepas di state itu (supaya daftar Tempat bisa discroll) - jadi bug "kotak putih ikut goyang" bisa muncul lagi khusus di kombinasi state ini.
 - Diperbaiki: #p-brum.owAlamat #bmOn{display:none!important} ditambahkan di owAlamatCss, jadi tombol "sudah sampai" ikut disembunyikan total (tidak bisa disentuh) tiap kali tab Tempat/alamat dibuka, sama seperti tombol #bmGo.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check, 26 blok script). Belum diuji jalan nyata di HP.
+
+=== 2026-12-27: BRUM BRUM: RIWAYAT TIDAK LAGI KEHILANGAN NAMA TUJUAN ===
+- Bug: di fungsi stop() (dipicu geser "sudah sampai"), variabel tujuan (tj) diambil dari bxA SEBELUM baris yang memuat ulang bxA kalau belum sempat tersinkron (if(!bxA.muat)await ambilBx()). Kalau pasangan buka app lalu langsung geser "sudah sampai" sebelum sempat sinkron sekali pun (misal servis lokasi masih jalan di latar belakang sejak sebelum app dibuka ulang), tujuan yang baru selesai dimuat tidak kepakai - riwayat tersimpan tanpa nama tujuan (tampil "Perjalanan" generik).
+- Diperbaiki: pengambilan tj (const tj=bxA.tujuan) dipindah ke SETELAH baris if(!bxA.muat)await ambilBx(), jadi selalu pakai data tujuan yang sudah pasti termuat.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check, 26 blok script). Belum diuji jalan nyata di HP.
