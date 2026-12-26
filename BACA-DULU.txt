@@ -1828,3 +1828,7 @@ CATATAN
 - Lirik diperbarui tiap 0,2 dtk saat lagu jalan (sebelumnya ikut putaran UI yang lebih lambat).
 - Intro non-musik pada video digeser otomatis memakai data SponsorBlock (music_offtopic) (/*owSINK*/). Tombol geser manual tetap ada.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Baru diuji dengan respons contoh, belum di HP asli.
+
+=== 2026-12-26: PEMUTAR: TOMBOL KEMBALI DIRAPIKAN ===
+- Tombol kembali jadi bulat dengan panah CSS di tengah; judul pada mode lirik diberi jarak 52px (CSS #owBackCss).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
