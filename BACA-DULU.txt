@@ -1,3 +1,10 @@
+=== 2026-12-26: BRUM BRUM: PETUNJUK JALAN ===
+- Garis titik-titik diganti rute jalan (Valhalla motor, cadangan OSRM) dengan sampai 3 pilihan. Rute terpendek pekat, lainnya pudar; pindah jalan = yang dilewati jadi pekat; balik arah = merah; keluar rute = dicari ulang.
+- Jalan yang sudah dilalui garis utuh, yang akan dilalui garis putus-putus.
+- Jalan alternatif dicari ulang dari posisi motor tiap maju 40 m (paling cepat 8 dtk) supaya cabang di persimpangan ikut terbaca; rute lebih dari 1,5x rute terpendek disembunyikan.
+- Jarak dan waktu mengikuti rute (/*owRUTE*/). Kalau layanan rute gagal, tetap garis titik-titik.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Logika diuji dengan rute contoh; belum dengan layanan rute asli / HP.
+
 === 2026-12-26: MUSIK: TOMBOL HAPUS DI KARTU LAGU, TAHAN HANYA UNTUK GESER ===
 - Ikon hapus tampil di kartu lagu tanpa ditahan; di lagu yang diputar diganti tombol play. Tahan lagu hanya untuk geser urutan.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan daftar contoh; belum di HP asli.
