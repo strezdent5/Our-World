@@ -1819,3 +1819,12 @@ CATATAN
 === 2026-12-26: LIRIK: BARIS AKTIF TIDAK PINDAH BARIS LAGI ===
 - Semua baris 17px/700 (susunan kata sama); baris aktif diperbesar dengan transform scale(1.18) + warna (CSS #owLirikCss).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: LIRIK: TOMBOL GESER WAKTU ===
+- Di layar lirik tersinkron ada Perlambat / Percepat (0,5 dtk); ketuk angka untuk reset. Tersimpan per lagu di HP masing-masing (localStorage owLG_<videoId>) (/*owGSR*/).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: LIRIK: SINKRON OTOMATIS ===
+- Lirik diperbarui tiap 0,2 dtk saat lagu jalan (sebelumnya ikut putaran UI yang lebih lambat).
+- Intro non-musik pada video digeser otomatis memakai data SponsorBlock (music_offtopic) (/*owSINK*/). Tombol geser manual tetap ada.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Baru diuji dengan respons contoh, belum di HP asli.
