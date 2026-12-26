@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: WAKTU PAKAI JAM ===
+- 60 menit ke atas ditampilkan "2 jam 5 mnt" (sisa waktu, lama berhenti, riwayat).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: NAMA RUMAH DI PILIHAN TUJUAN ===
 - Alamat yang tersimpan sebagai "rumah" (huruf kecil) kini diberi nama pemiliknya seperti "Rumah".
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
