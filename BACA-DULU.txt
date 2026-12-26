@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: KALIMAT HEADER LEBIH RINGKAS ===
+- "Kamu brum brum" di satu baris, "ke <tujuan>" di bawahnya. "diperbarui ..." hanya muncul kalau posisi lebih dari 3 menit tidak diperbarui.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; HP asli belum diuji.
+
 === 2026-12-26: PLAYGROUND: PILIH GAME ALA KONSOL + COVER PIXEL ART ===
 - Deretan game digeser di atas, game terpilih tampil besar dengan keterangan dan tombol "Main". Latar gelap hanya saat daftar game terbuka.
 - 8 cover pixel art disimpan sebagai data URI (OWCV, OWART); rPlay() diganti, gaya di <style id="owGameCss">. Layar pendek (<=760px) memakai ukuran ringkas.
