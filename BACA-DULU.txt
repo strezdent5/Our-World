@@ -2067,3 +2067,10 @@ CATATAN
 === 2026-12-27: BRUM BRUM PAKAI GESER ===
 - Mulai (#bmGo) dan sampai (#bmArr): geser bulatan motor sampai menyentuh panah, fungsi geser() di html data.bin, gaya owGeserCss.
 - Update kecil (hanya data.bin). Dicek di browser komputer, belum di HP asli.
+
+=== 2026-12-27: KOTAK GESER BRUM BRUM DIKUNCI ===
+- Laporan: di HP kotak putih ikut goyang saat motor digeser. Tidak muncul di browser komputer (sentuhan tiruan); dikunci di owGeserCss dan touchmove dicegah. Belum dicek di HP.
+
+=== 2026-12-27: TOMBOL SAMPAI TERPOTONG ===
+- Panel diciutkan: slider sampai pindah ke baris sendiri selebar panel (dulu melebihi layar); #bmBt overflow-x hidden. Belum dicek di HP.
+- Diganti: saat panel diciutkan tombol sampai disembunyikan, hanya waktu dan jarak; tarik panel ke atas untuk menggeser.
