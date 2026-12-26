@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: EDIT ALAMAT ===
+- Tombol hapus diganti tombol edit: ganti nama atau hapus (ketuk dua kali).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: RIWAYAT DIPISAH ===
 - Kartu Tempat punya tab Tempat / Riwayat; riwayat dikelompokkan per orang (5 terakhir).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
