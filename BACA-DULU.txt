@@ -1,3 +1,8 @@
+=== 2026-12-26: BRUM BRUM: PERJALANAN SENDIRI + TOMBOL PINDAH ===
+- Kalau dua-duanya jalan, tiap HP menampilkan perjalanan sendiri; tombol "Perjalananku | Perjalanan <nama>" untuk pindah. Kalau cuma satu yang jalan, langsung tampil itu. Panduan suara tetap jalan saat melihat pasangan (/*owDUA*/).
+- "Sampai otomatis" kini memakai jejak sendiri, bukan jejak yang sedang ditampilkan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium dengan data contoh; belum diuji di HP asli.
+
 === 2026-12-26: DUNGEON BERDUA: BOS DITURUNKAN (HP TERLALU TEBAL, SERANGAN TERLALU SAKIT) ===
 - Keluhan: HP bos kerasa kebanyakan dan sekali kena serangannya (lompat/hentak) sakit banget dibanding HP pemain (100).
 - HP dasar bos (D.bos di fungsi musuh()) diturunkan dari 8000+level*1200 jadi 5200+level*750 (sekitar -35%). Di level 1 main berdua: 9200 jadi 5950; sendirian (dikali 0.75): 6900 jadi 4462.
