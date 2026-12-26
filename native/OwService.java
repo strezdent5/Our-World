@@ -188,7 +188,7 @@ public class OwService {
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
-        notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"));
+        notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"), isi.optString("tx"));
       return;
     }
     if (isi.has("m")) { // musik: "ajak" = diajak dengerin bareng, "gabung" = pasangan sudah Join
@@ -276,14 +276,14 @@ public class OwService {
     return PendingIntent.getActivity(c, kode, in, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
   }
 
-  static void notifyBrum(Context c, String nama, String jenis) {
+  static void notifyBrum(Context c, String nama, String jenis, String teks) {
     NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
     if (Build.VERSION.SDK_INT >= 26)
       nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
     boolean sampai = "sampai".equals(jenis);
     nm.notify(16, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
         .setContentTitle("sos".equals(jenis) ? "🆘 " + nama + " menekan SOS" : "depan".equals(jenis) ? "👋 " + nama + " sudah di depan" : "status".equals(jenis) ? "🛵 Kabar dari " + nama : sampai ? "🏠 " + nama + " sudah sampai" : "🛵 " + nama + " mulai brum brum")
-        .setContentText("sos".equals(jenis) ? "Buka sekarang dan hubungi dia" : sampai ? "Sampai dengan selamat 💙" : "Ketuk untuk lihat di peta")
+        .setContentText("sos".equals(jenis) ? "Buka sekarang dan hubungi dia" : sampai ? "Sampai dengan selamat 💙" : "status".equals(jenis) && !teks.isEmpty() ? teks : "Ketuk untuk lihat di peta")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 53))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
