@@ -1,3 +1,7 @@
+=== 2026-12-26: MUSIK: LAGU DITAHAN TIDAK BISA DIGESER ===
+- Penyebab (diuji dengan sentuhan tiruan): halaman ikut tergulir saat lagu digeser. Gulir dikunci selama lagu ditahan (html.owSeret), dilepas saat jari diangkat.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: SEMUA HALAMAN: TAMPILAN SERAGAM DI SEMUA HP (APK BARU) ===
 - Lebar rancangan 386: meta viewport di www/index.html dan data.bin; MainActivity menyalakan useWideViewPort + loadWithOverviewMode, textZoom 100, dan atas() dihitung dalam satuan 386.
 - Halaman baru jangan bergantung pada lebar layar HP; innerWidth sekarang selalu 386.
