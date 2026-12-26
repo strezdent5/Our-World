@@ -153,7 +153,7 @@ public class MainActivity extends BridgeActivity {
     int bar = in.getInsets(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.displayCutout()).top;
     int[] pos = new int[2];
     w.getLocationInWindow(pos);
-    atasDp = Math.round(Math.max(0, bar - pos[1]) / getResources().getDisplayMetrics().density);
+    atasDp = Math.round(Math.max(0, bar - pos[1]) * 386f / w.getWidth()); // CSS px pada lebar rancangan 386
   }
 
   // Keyboard: isi aplikasi dinaikkan setinggi keyboard, supaya kolom ketik tidak tertutup
@@ -178,6 +178,11 @@ public class MainActivity extends BridgeActivity {
     inst = this;
     wake(getIntent());
     aturKeyboard();
+    // Tampilan seragam di semua HP: halaman dirancang selebar 386 lalu diskalakan ke lebar layar
+    android.webkit.WebSettings ws = getBridge().getWebView().getSettings();
+    ws.setUseWideViewPort(true);
+    ws.setLoadWithOverviewMode(true);
+    ws.setTextZoom(100); // ukuran huruf HP tidak mengubah susunan
     getBridge().getWebView().addOnLayoutChangeListener((v, l, t, r, bt, ol, ot, or2, ob) -> hitungAtas());
     getBridge().getWebView().addJavascriptInterface(new Js(this), "OWNative");
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

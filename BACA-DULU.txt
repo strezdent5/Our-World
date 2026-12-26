@@ -1,3 +1,8 @@
+=== 2026-12-26: SEMUA HALAMAN: TAMPILAN SERAGAM DI SEMUA HP (APK BARU) ===
+- Lebar rancangan 386: meta viewport di www/index.html dan data.bin; MainActivity menyalakan useWideViewPort + loadWithOverviewMode, textZoom 100, dan atas() dihitung dalam satuan 386.
+- Halaman baru jangan bergantung pada lebar layar HP; innerWidth sekarang selalu 386.
+- Update BESAR (build APK). Byte 0-151 data.bin dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium; Java belum dikompilasi lokal, belum diuji di HP asli (cek juga keyboard chat dan peta brum brum).
+
 === 2026-12-26: HOME: HEADER TERPOTONG DI SEBAGIAN HP ===
 - Langit navy tidak lagi memakai 100vw; dilebarkan melewati tepi layar. Awan dipindah ke CSS dan menempel di tepi kiri/kanan (#owHomeSkyCss).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium lebar 360, 386, 412; belum di HP asli. Garis putih di samping navy tidak bisa ditiru di Chromium.
