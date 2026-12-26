@@ -189,9 +189,11 @@ public class OwService {
     if (fg && !"sos".equals(isi.optString("bb"))) return; // SOS tetap berbunyi walau aplikasi terbuka
     if ("sos".equals(isi.optString("bb"))) { // darurat: dering khusus, tembus mode diam
       long t = isi.optLong("t", 0);
-      if (Math.abs(System.currentTimeMillis() - t) < 600000 && t != p.getLong("sosT", 0)) {
+      if (t != p.getLong("sosT", 0)) { // kiriman ulang tidak membunyikan dua kali
         p.edit().putLong("sosT", t).apply();
-        OwSos.mulai(c, p.getString("name", "Pasangan"), t, isi.optDouble("la", 0), isi.optDouble("ln", 0));
+        if (Math.abs(System.currentTimeMillis() - t) < 600000)
+          OwSos.mulai(c, p.getString("name", "Pasangan"), t, isi.optDouble("la", 0), isi.optDouble("ln", 0));
+        else notifySosTelat(c, p.getString("name", "Pasangan"), t); // terlambat sampai: tanpa sirene, tapi tidak hilang
       }
       return;
     }
@@ -294,6 +296,18 @@ public class OwService {
         .setContentTitle("sos".equals(jenis) ? "🆘 " + nama + " menekan SOS" : "depan".equals(jenis) ? "👋 " + nama + " sudah di depan" : "status".equals(jenis) ? "🛵 Kabar dari " + nama : sampai ? "🏠 " + nama + " sudah sampai" : "🛵 " + nama + " mulai brum brum")
         .setContentText("sos".equals(jenis) ? "Buka sekarang dan hubungi dia" : sampai ? "Sampai dengan selamat 💙" : "status".equals(jenis) && !teks.isEmpty() ? teks : "Ketuk untuk lihat di peta")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 53))
+        .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
+  }
+
+  static void notifySosTelat(Context c, String nama, long t) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
+    String jam = new java.text.SimpleDateFormat("HH.mm", java.util.Locale.US).format(new java.util.Date(t));
+    nm.notify(18, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.stat_sys_warning)
+        .setContentTitle("SOS dari " + nama + " pukul " + jam)
+        .setContentText("Pesannya terlambat sampai. Segera hubungi dia.")
+        .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 54))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
 

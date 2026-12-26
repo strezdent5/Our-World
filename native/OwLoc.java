@@ -41,6 +41,14 @@ public class OwLoc extends Service implements LocationListener {
   private LocationManager lm;
   private PowerManager.WakeLock kunci;
   private long terkirim = 0;
+  private Location posKirim; // posisi & keadaan yang terakhir dikirim
+  private boolean hilangKirim, jalanKirim;
+
+  // Tidak ada posisi baru lebih dari 45 detik = sinyal GPS hilang (bukan berhenti).
+  private static boolean hilang(Location l) {
+    return (android.os.SystemClock.elapsedRealtimeNanos() - l.getElapsedRealtimeNanos()) / 1000000L > 45000;
+  }
+  private static boolean jalan(Location l) { return l.hasSpeed() && l.getSpeed() * 3.6f > 2; }
 
   static boolean boleh(Context c) {
     return Build.VERSION.SDK_INT < 23
@@ -68,6 +76,7 @@ public class OwLoc extends Service implements LocationListener {
   // kecepatan (km/j), baterai (%), dan jejak rute [lat, lng, detik]
   private static void tambahan(Context c, JSONObject o, Location l) throws Exception {
     o.put("v", System.currentTimeMillis() - l.getTime() > 30000 ? 0 : l.hasSpeed() ? Math.round(l.getSpeed() * 3.6f) : -1);
+    if (hilang(l)) o.put("g", 0);
     if (c != null && Build.VERSION.SDK_INT >= 21)
       o.put("b", ((android.os.BatteryManager) c.getSystemService(Context.BATTERY_SERVICE))
           .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY));
@@ -137,6 +146,7 @@ public class OwLoc extends Service implements LocationListener {
   }
 
   private static void catat(Location l) {
+    if (l.hasAccuracy() && l.getAccuracy() > 60) return; // posisi kasar membuat jarak melompat
     synchronized (jejak) {
       if (!jejak.isEmpty()) {
         double[] t = jejak.get(jejak.size() - 1);
@@ -171,6 +181,8 @@ public class OwLoc extends Service implements LocationListener {
     sampai = menit > 0 ? mulai + menit * 60000L : 0;
     alasan = "selesai";
     synchronized (jejak) { jejak.clear(); }
+    getSharedPreferences("ow", 0).edit().remove("brumOff").apply(); // sesi baru: kabar "berhenti" lama dibuang
+    posKirim = null;
     sudah.clear();
     pandu = new org.json.JSONArray();
     if (suara == null) suara = new android.speech.tts.TextToSpeech(getApplicationContext(), st -> {
@@ -200,7 +212,7 @@ public class OwLoc extends Service implements LocationListener {
     for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
       try {
         if (!lm.getAllProviders().contains(p)) continue;
-        lm.requestLocationUpdates(p, 8000, 8f, this, Looper.getMainLooper());
+        lm.requestLocationUpdates(p, 8000, 0f, this, Looper.getMainLooper());
         Location l = lm.getLastKnownLocation(p);
         if (l != null && System.currentTimeMillis() - l.getTime() < 120000 && (terbaik == null || l.getTime() > terbaik.getTime())) terbaik = l;
       } catch (Exception e) { }
@@ -216,10 +228,10 @@ public class OwLoc extends Service implements LocationListener {
       if (!aktif) return;
       long kini = System.currentTimeMillis();
       if (sampai > 0 && kini >= sampai) { alasan = "selesai"; stopSelf(); return; }
-      if (akhir != null && kini - terkirim >= 60000) kirim();
+      if (akhir != null && (kini - terkirim >= 60000 || hilang(akhir) != hilangKirim)) kirim();
       // kabar otomatis: halaman yang menilai, di sini cukup membangunkannya tiap 15 detik
       Location p = akhir;
-      if (p != null) MainActivity.js("window.owAuto&&owAuto(" + p.getLatitude() + "," + p.getLongitude() + ","
+      if (p != null && !hilang(p)) MainActivity.js("window.owAuto&&owAuto(" + p.getLatitude() + "," + p.getLongitude() + ","
           + (kini - p.getTime() > 30000 ? 0 : p.hasSpeed() ? Math.round(p.getSpeed() * 3.6f) : -1) + ")");
       ui.postDelayed(this, 15000);
     }
@@ -233,7 +245,9 @@ public class OwLoc extends Service implements LocationListener {
     akhir = l;
     catat(l);
     bicara(l);
-    if (System.currentTimeMillis() - terkirim >= 8000) kirim();
+    if (System.currentTimeMillis() - terkirim < 8000) return;
+    if (posKirim == null || l.distanceTo(posKirim) >= 8f || jalan(l) != jalanKirim || hilangKirim
+        || System.currentTimeMillis() - terkirim >= 60000) kirim();
   }
 
   @Override public void onProviderEnabled(String p) { }
@@ -244,6 +258,9 @@ public class OwLoc extends Service implements LocationListener {
     Location l = akhir;
     if (l == null) return;
     terkirim = System.currentTimeMillis();
+    posKirim = l;
+    hilangKirim = hilang(l);
+    jalanKirim = jalan(l);
     try {
       JSONObject o = new JSONObject().put("on", true).put("start", mulai).put("until", sampai)
           .put("lat", l.getLatitude()).put("lng", l.getLongitude()).put("acc", Math.round(l.getAccuracy()))
@@ -267,6 +284,20 @@ public class OwLoc extends Service implements LocationListener {
         }
       } catch (Exception e) { }
     });
+  }
+
+  /** Kirim kabar "berhenti" yang masih tertunda. true = tidak ada lagi yang perlu dikirim. */
+  static synchronized boolean kirimOff(Context c) {
+    try {
+      SharedPreferences p = c.getSharedPreferences("ow", 0);
+      String isi = p.getString("brumOff", null), mk = p.getString("mk", null);
+      if (isi == null || mk == null || aktif) return true;
+      String id = "loc_" + OwService.room(mk) + "_" + p.getInt("who", 1);
+      String d = OwService.encLive(new SecretKeySpec(Base64.decode(mk, Base64.DEFAULT), "AES"), new JSONObject(isi));
+      if (!OwService.rtdbPut(id, d)) return false;
+      if (isi.equals(p.getString("brumOff", null))) p.edit().remove("brumOff").apply();
+      return true;
+    } catch (Exception e) { return false; }
   }
 
   private Notification notif() {
@@ -294,8 +325,10 @@ public class OwLoc extends Service implements LocationListener {
     pandu = new org.json.JSONArray();
     try { if (suara != null) { suara.shutdown(); suara = null; } } catch (Exception e) { }
     if (tadi) try { // posisi dihapus: hanya catatan "sudah berhenti" yang tersisa
-      tulis(getApplicationContext(), new JSONObject().put("on", false).put("why", alasan)
-          .put("start", mulai).put("t", System.currentTimeMillis()), 5);
+      getSharedPreferences("ow", 0).edit().putString("brumOff", new JSONObject().put("on", false).put("why", alasan)
+          .put("start", mulai).put("t", System.currentTimeMillis()).toString()).apply();
+      final Context c = getApplicationContext();
+      antre.execute(() -> { if (!kirimOff(c)) OwLocOff.jadwalkan(c); });
     } catch (Exception e) { }
     stopForeground(true);
     super.onDestroy();

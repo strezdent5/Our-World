@@ -1,3 +1,10 @@
+=== 2026-12-27: BRUM BRUM: 7 PERBAIKAN (APK BARU) ===
+- SOS: "terkirim" hanya kalau server menerima, diulang 5 menit (/*owKIRIMSOS*/). SOS terlambat >10 menit: notifikasi tanpa sirene.
+- Kabar "berhenti" yang gagal terkirim dikirim ulang lewat OwLocOff (JobScheduler).
+- GPS hilang >45 dtk ditulis "GPS hilang" (field g=0). Lokasi diminta dengan jarak minimum 0, kirim saat diam tetap tiap menit.
+- Posisi akurasi >60 m tidak masuk jejak; dokumen milik sendiri tidak dibaca berulang; cari nama tempat diulang paling cepat 2 menit.
+- data.bin + native. Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: LAYAR SOS TERKUNCI SAMA SEPERTI DI APLIKASI (APK BARU) ===
 - OwSosActivity: peta kecil (petak Esri digambar native), baterai dan jaringan pasangan, tombol Telepon / Buka peta / Tutup.
 - Hanya native. Java belum dikompilasi lokal; belum diuji di HP asli.
