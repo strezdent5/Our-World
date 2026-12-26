@@ -1832,3 +1832,7 @@ CATATAN
 === 2026-12-26: PEMUTAR: TOMBOL KEMBALI DIRAPIKAN ===
 - Tombol kembali jadi bulat dengan panah CSS di tengah; judul pada mode lirik diberi jarak 52px (CSS #owBackCss).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: CARI LAGU: HASIL DIURUTKAN ULANG ===
+- Saringan Lagu saja membuat lagu yang dicari tidak naik. Sekarang gabungan pencarian YouTube biasa + YouTube Music, video non-lagu dibuang, diurutkan menurut kecocokan kata (/*owURUT*/). Durasi format 4.05 ikut terbaca.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Baru diuji dengan respons contoh, belum dengan YouTube asli.
