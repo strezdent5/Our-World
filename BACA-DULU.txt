@@ -1,3 +1,7 @@
+=== 2026-12-26: MUSIK: LAYAR PEMUTAR LATAR PUTIH ===
+- Layar "Sedang diputar" dan lirik berlatar putih polos; tulisan dan tombol navy, lirik tidak aktif abu (#owNpPutihCss).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan contoh; belum di HP asli.
+
 === 2026-12-26: MUSIK: TOMBOL TITIK TIGA DIHAPUS ===
 - Tombol di header disembunyikan (CSS). Ganti playlist tetap lewat "Ganti playlist & pengaturan" di bawah daftar.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
