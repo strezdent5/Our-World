@@ -1,3 +1,11 @@
+=== 2026-12-26: BRUM BRUM: NAMA RUMAH DI PILIHAN TUJUAN ===
+- Alamat yang tersimpan sebagai "rumah" (huruf kecil) kini diberi nama pemiliknya seperti "Rumah".
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: BRUM BRUM: TOMBOL MAPS ===
+- Dulu hanya aktif saat pasangan berbagi lokasi. Sekarang saat kamu sendiri brum brum, membuka petunjuk arah Google Maps ke tujuan; kalau belum ada tujuan muncul pesan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: PETUNJUK JALAN ===
 - Garis titik-titik diganti rute jalan (Valhalla motor, cadangan OSRM) dengan sampai 3 pilihan. Rute terpendek pekat, lainnya pudar; pindah jalan = yang dilewati jadi pekat; balik arah = merah; keluar rute = dicari ulang.
 - Jalan yang sudah dilalui garis utuh, yang akan dilalui garis putus-putus.
