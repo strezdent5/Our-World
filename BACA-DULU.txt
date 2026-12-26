@@ -1,3 +1,8 @@
+=== 2026-12-26: BRUM BRUM: NAMA TEMPAT DI ATAS PETA ===
+- Nama tempat (amenity, shop, tourism, leisure, office) dari OpenStreetMap lewat Overpass, tampil saat zoom >= 15; peta dasar tidak diganti. Kode /*owPOI*/, gaya owPoiCss.
+- Area peta yang dilihat dikirim ke overpass-api.de.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan data contoh; server Overpass asli dan HP asli belum diuji.
+
 === 2026-12-26: BRUM BRUM: ALAMAT BAWAAN DI "MAU KE MANA?" ===
 - Satu alamat "Rumah" ditanam di data.bin sebagai bawaan; alamat yang disimpan sendiri lewat aplikasi tetap didahulukan. Popup simpan alamat tidak muncul untuk pemiliknya.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; HP asli belum diuji.
