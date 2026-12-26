@@ -1,3 +1,7 @@
+=== 2026-12-26: HOME: HEADER TERPOTONG DI SEBAGIAN HP ===
+- Langit navy tidak lagi memakai 100vw; dilebarkan melewati tepi layar. Awan dipindah ke CSS dan menempel di tepi kiri/kanan (#owHomeSkyCss).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium lebar 360, 386, 412; belum di HP asli. Garis putih di samping navy tidak bisa ditiru di Chromium.
+
 === 2026-12-26: HOME: KARTU JOIN JADI NAVY ===
 - Kartu "lagi dengerin" di Home jadi navy #13265a, ikon dan tombol Join ikut navy (#owHomeNavyCss). Keadaan ikut/ditemani bergaris navy. Keadaan kosong tidak diubah.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium tanpa internet; belum di HP asli.
