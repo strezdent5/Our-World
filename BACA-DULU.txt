@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: PETA BERPUTAR, DEPAN DI ATAS ===
+- Saat ada petunjuk arah, peta diputar mengikuti arah jalan (GPS saat bergerak, arah rute saat diam); motor diberi panah arah. Disentuh = kembali utara di atas, tombol bidik = ikuti lagi (/*owPUTAR*/).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium tanpa gambar peta; belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: PERJALANAN SENDIRI + TOMBOL PINDAH ===
 - Kalau dua-duanya jalan, tiap HP menampilkan perjalanan sendiri; tombol "Perjalananku | Perjalanan <nama>" untuk pindah. Kalau cuma satu yang jalan, langsung tampil itu. Panduan suara tetap jalan saat melihat pasangan (/*owDUA*/).
 - "Sampai otomatis" kini memakai jejak sendiri, bukan jejak yang sedang ditampilkan.
