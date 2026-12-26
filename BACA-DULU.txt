@@ -1860,3 +1860,7 @@ CATATAN
 === 2026-12-26: GAME: TOMBOL MAIN TIDAK TERTUTUP ===
 - Tinggi halaman Game disesuaikan dengan posisi menu bawah (/*owMAIN*/).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: MUSIK: KARTU JOIN TETAP PUTIH ===
+- Kartu Join tidak berubah warna saat pasangan mendengarkan; hanya tombol Join (#owJoinPutihCss).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
