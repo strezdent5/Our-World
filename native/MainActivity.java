@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
   // diisi saat tombol "Join" di notifikasi ditekan; dibaca halaman sesudah login
   static volatile boolean mauJoin;
   static volatile boolean mauBrum;
+  static volatile boolean mauTelp; // tombol "Telepon sekarang" di layar SOS
   // dipakai layanan musik untuk meneruskan tombol notifikasi (putar/jeda/berikutnya/sebelumnya) ke halaman
   static MainActivity inst;
   static void js(final String kode) {
@@ -90,6 +91,8 @@ public class MainActivity extends BridgeActivity {
     }
     @JavascriptInterface public String brumStatus() { return OwLoc.status(); }
     @JavascriptInterface public boolean ambilBrum() { boolean x = mauBrum; mauBrum = false; return x; }
+    @JavascriptInterface public void sosDiam() { OwSos.berhenti(c); }
+    @JavascriptInterface public boolean ambilTelp() { boolean x = mauTelp; mauTelp = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
     // true selagi telepon berdering / tersambung: musik tidak boleh dipaksa bunyi
     @JavascriptInterface public boolean sibuk() {
@@ -129,6 +132,18 @@ public class MainActivity extends BridgeActivity {
         if (android.os.Build.VERSION.SDK_INT >= 33) a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
         if (android.os.Build.VERSION.SDK_INT >= 34 && !a.getSystemService(NotificationManager.class).canUseFullScreenIntent()) {
           try { a.startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", android.net.Uri.parse("package:" + a.getPackageName()))); } catch (Exception e) { }
+        }
+        // Supaya SOS tetap berbunyi saat mode Jangan Ganggu: minta izin sekali saja
+        SharedPreferences p = c.getSharedPreferences("ow", 0);
+        if (android.os.Build.VERSION.SDK_INT >= 23 && !p.getBoolean("sosTanya", false)
+            && !a.getSystemService(NotificationManager.class).isNotificationPolicyAccessGranted()) {
+          p.edit().putBoolean("sosTanya", true).apply();
+          new android.app.AlertDialog.Builder(a).setTitle("Izin untuk SOS")
+              .setMessage("Supaya dering darurat tetap bunyi saat Jangan Ganggu, nyalakan akses untuk Our World.")
+              .setPositiveButton("Buka pengaturan", (d, w) -> {
+                try { a.startActivity(new Intent("android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS")); } catch (Exception e) { }
+              })
+              .setNegativeButton("Nanti", null).show();
         }
       });
     }
@@ -228,6 +243,11 @@ public class MainActivity extends BridgeActivity {
       in.removeExtra("ow_brum");
       mauBrum = true;
       penjaga.postDelayed(() -> js("window.owKeBrum&&owKeBrum()"), 250);
+    }
+    if (in != null && in.getBooleanExtra("ow_sos_telp", false)) { // dari layar SOS
+      in.removeExtra("ow_sos_telp");
+      mauTelp = true;
+      penjaga.postDelayed(() -> js("window.owSosTelp&&owSosTelp()"), 250);
     }
     if (in != null && in.getBooleanExtra("ow_join", false)) { // tombol "Join" di notifikasi ajakan
       in.removeExtra("ow_join");

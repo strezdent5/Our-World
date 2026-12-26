@@ -187,6 +187,14 @@ public class OwService {
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
     if (fg && !"sos".equals(isi.optString("bb"))) return; // SOS tetap berbunyi walau aplikasi terbuka
+    if ("sos".equals(isi.optString("bb"))) { // darurat: dering khusus, tembus mode diam
+      long t = isi.optLong("t", 0);
+      if (Math.abs(System.currentTimeMillis() - t) < 600000 && t != p.getLong("sosT", 0)) {
+        p.edit().putLong("sosT", t).apply();
+        OwSos.mulai(c, p.getString("name", "Pasangan"), t, isi.optDouble("la", 0), isi.optDouble("ln", 0));
+      }
+      return;
+    }
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
         notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"), isi.optString("tx"));

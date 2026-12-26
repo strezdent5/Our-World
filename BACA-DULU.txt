@@ -1,3 +1,9 @@
+=== 2026-12-27: SOS DARURAT: DERING KHUSUS + DESAIN KARTU (APK BARU) ===
+- APK: SOS memutar sirene khusus di jalur alarm (volume dipaksa penuh, getar), walau HP senyap atau aplikasi tertutup; berhenti lewat tombol atau 3 menit (native/OwSos.java, OwSosActivity.java).
+- Izin baru ACCESS_NOTIFICATION_POLICY (diminta sekali) supaya tembus Jangan Ganggu; volume dan mode dikembalikan sesudahnya.
+- Peringatan di aplikasi ganti desain kartu bawah + peta kecil (/*owSOSIN*/). Push SOS membawa la/ln.
+- data.bin + native. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: BRUM BRUM: PERBAIKAN 5 BUG ===
 - SOS saat belum jalan tidak lagi ditimpa notifikasi "mulai", dan tidak memakai tujuan lama.
 - Kabar otomatis memakai judul "Kabar dari ..." (isi kabar belum tampil di notifikasi; butuh APK baru).
