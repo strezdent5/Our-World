@@ -2,6 +2,22 @@ package com.kita.ourworld;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.util.Base64;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -16,6 +32,8 @@ import android.widget.TextView;
 
 /** Layar SOS di atas layar kunci (desain kartu bawah). */
 public class OwSosActivity extends Activity {
+  private double lat, lng;
+
   private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
   private GradientDrawable bulat(int warna, int r) {
@@ -59,11 +77,14 @@ public class OwSosActivity extends Activity {
 
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); tampil(); }
 
+  private int sesi; // supaya hasil muat dari SOS lama tidak dipakai
+
   private void tampil() {
     final String nama = getIntent().getStringExtra("nama");
     final long t = getIntent().getLongExtra("t", System.currentTimeMillis());
-    final double la = getIntent().getDoubleExtra("la", 0), ln = getIntent().getDoubleExtra("ln", 0);
-    int navy = Color.rgb(19, 38, 90), merah = Color.rgb(216, 54, 76);
+    lat = getIntent().getDoubleExtra("la", 0);
+    lng = getIntent().getDoubleExtra("ln", 0);
+    int navy = Color.rgb(19, 38, 90), merah = Color.rgb(216, 54, 76), muda = Color.rgb(238, 241, 248);
 
     LinearLayout latar = new LinearLayout(this);
     latar.setOrientation(LinearLayout.VERTICAL);
@@ -75,26 +96,175 @@ public class OwSosActivity extends Activity {
     GradientDrawable g = bulat(Color.WHITE, 32);
     g.setCornerRadii(new float[]{dp(32), dp(32), dp(32), dp(32), 0, 0, 0, 0});
     kartu.setBackground(g);
-    kartu.setPadding(dp(22), dp(26), dp(22), dp(36));
+    kartu.setPadding(dp(18), dp(14), dp(18), dp(28));
 
-    teks(kartu, "SOS", 34, merah, true);
-    teks(kartu, nama + " butuh bantuan", 22, navy, true);
-    teks(kartu, "Dikirim pukul " + new java.text.SimpleDateFormat("HH.mm", java.util.Locale.US).format(new java.util.Date(t)),
-        14, Color.rgb(107, 120, 154), false).setPadding(0, dp(4), 0, dp(14));
+    View gagang = new View(this);
+    gagang.setBackground(bulat(Color.rgb(213, 219, 234), 9));
+    LinearLayout.LayoutParams pg = new LinearLayout.LayoutParams(dp(42), dp(5));
+    pg.gravity = Gravity.CENTER_HORIZONTAL;
+    pg.bottomMargin = dp(16);
+    kartu.addView(gagang, pg);
+
+    LinearLayout kepala = new LinearLayout(this);
+    kepala.setGravity(Gravity.CENTER_VERTICAL);
+    TextView lencana = new TextView(this);
+    lencana.setText("SOS");
+    lencana.setTextSize(14);
+    lencana.setTypeface(Typeface.DEFAULT_BOLD);
+    lencana.setTextColor(merah);
+    lencana.setGravity(Gravity.CENTER);
+    lencana.setBackground(bulat(Color.rgb(255, 233, 236), 18));
+    kepala.addView(lencana, new LinearLayout.LayoutParams(dp(52), dp(52)));
+    LinearLayout judul = new LinearLayout(this);
+    judul.setOrientation(LinearLayout.VERTICAL);
+    judul.setPadding(dp(12), 0, 0, 0);
+    teks(judul, nama + " butuh bantuan", 19, navy, true).setGravity(Gravity.START);
+    teks(judul, "Dikirim pukul " + new java.text.SimpleDateFormat("HH.mm", java.util.Locale.US).format(new java.util.Date(t)),
+        13, Color.rgb(107, 120, 154), false).setGravity(Gravity.START);
+    kepala.addView(judul, new LinearLayout.LayoutParams(0, -2, 1));
+    kartu.addView(kepala, new LinearLayout.LayoutParams(-1, -2));
+
+    Peta peta = new Peta();
+    peta.setVisibility(View.GONE);
+    LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, dp(230));
+    pp.topMargin = dp(14);
+    kartu.addView(peta, pp);
+
+    LinearLayout info = new LinearLayout(this);
+    info.setPadding(0, dp(12), 0, 0);
+    kartu.addView(info, new LinearLayout.LayoutParams(-1, -2));
 
     tombol(kartu, "Telepon sekarang", merah, Color.WHITE, v -> { OwSos.berhenti(this); bukaApp("ow_sos_telp"); finish(); });
-    tombol(kartu, "Buka peta", navy, Color.WHITE, v -> {
+
+    LinearLayout baris = new LinearLayout(this);
+    tombol(baris, "Buka peta", navy, Color.WHITE, v -> {
       OwSos.berhenti(this);
-      boolean ada = la != 0 || ln != 0;
       try {
-        if (!ada) throw new Exception();
-        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + la + "," + ln + "?q=" + la + "," + ln)));
+        if (lat == 0 && lng == 0) throw new Exception();
+        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + lat + "," + lng + "?q=" + lat + "," + lng)));
       } catch (Exception e) { bukaApp("ow_brum"); }
       finish();
     });
-    tombol(kartu, "Matikan dering", Color.rgb(238, 241, 248), navy, v -> { OwSos.berhenti(this); finish(); });
+    tombol(baris, "Tutup", muda, navy, v -> { OwSos.berhenti(this); finish(); });
+    for (int i = 0; i < 2; i++) {
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+      lp.topMargin = dp(10);
+      if (i == 1) lp.leftMargin = dp(10);
+      baris.getChildAt(i).setLayoutParams(lp);
+    }
+    kartu.addView(baris, new LinearLayout.LayoutParams(-1, -2));
 
     latar.addView(kartu, new LinearLayout.LayoutParams(-1, -2));
     setContentView(latar);
+    muat(++sesi, peta, info);
+  }
+
+  // Ambil posisi, baterai, dan jaringan pasangan. Diulang karena posisi bisa baru terkirim beberapa detik sesudah SOS.
+  private void muat(final int ini, final Peta peta, final LinearLayout info) {
+    if (lat != 0 || lng != 0) peta.pasang(lat, lng);
+    new Thread(() -> {
+      for (int coba = 0; coba < 8 && ini == sesi && !isDestroyed(); coba++) {
+        try {
+          final JSONObject o = posisi();
+          if (o != null) {
+            runOnUiThread(() -> {
+              if (ini != sesi || isDestroyed()) return;
+              info.removeAllViews();
+              if (o.optInt("b", 0) > 0) chip(info, "Baterai " + o.optInt("b") + "%");
+              if (o.optString("n").length() > 0) chip(info, o.optString("n"));
+              if (o.has("lat")) { lat = o.optDouble("lat"); lng = o.optDouble("lng"); peta.pasang(lat, lng); }
+            });
+            if (o.has("lat")) return;
+          }
+        } catch (Exception e) { }
+        try { Thread.sleep(3000); } catch (InterruptedException e) { return; }
+      }
+    }).start();
+  }
+
+  private JSONObject posisi() throws Exception {
+    SharedPreferences p = getSharedPreferences("ow", 0);
+    String mk = p.getString("mk", null);
+    if (mk == null) return null;
+    String d = OwService.rtdbGet("loc_" + OwService.room(mk) + "_" + (3 - p.getInt("who", 1)));
+    if (d == null) return null;
+    String[] ab = d.split("\\.");
+    Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+    ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(Base64.decode(mk, Base64.DEFAULT), "AES"),
+        new GCMParameterSpec(128, Base64.decode(ab[0], Base64.DEFAULT)));
+    JSONObject o = new JSONObject(new String(ci.doFinal(Base64.decode(ab[1], Base64.DEFAULT)), "UTF-8"));
+    return Math.abs(System.currentTimeMillis() - o.optLong("t", 0)) < 600000 ? o : null; // posisi lama diabaikan
+  }
+
+  private void chip(LinearLayout ke, String s) {
+    TextView c = new TextView(this);
+    c.setText(s);
+    c.setTextSize(12);
+    c.setTypeface(Typeface.DEFAULT_BOLD);
+    c.setTextColor(Color.rgb(19, 38, 90));
+    c.setBackground(bulat(Color.rgb(240, 243, 250), 99));
+    c.setPadding(dp(12), dp(7), dp(12), dp(7));
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+    lp.rightMargin = dp(8);
+    ke.addView(c, lp);
+  }
+
+  /** Peta kecil: petak gambar peta di sekitar titik pasangan, dengan penanda merah di tengah. */
+  private class Peta extends View {
+    private static final int Z = 16;
+    private final Paint cat = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final Map<String, Bitmap> petak = new ConcurrentHashMap<>();
+    private double px, py; // posisi dalam satuan petak
+
+    Peta() {
+      super(OwSosActivity.this);
+      setBackground(bulat(Color.rgb(232, 238, 249), 22));
+      setClipToOutline(true);
+    }
+
+    void pasang(double la, double ln) {
+      int n = 1 << Z;
+      double r = Math.toRadians(la);
+      px = (ln + 180) / 360 * n;
+      py = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+      setVisibility(VISIBLE);
+      invalidate();
+      final int tx = (int) px, ty = (int) py;
+      new Thread(() -> {
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+          String k = (tx + dx) + "/" + (ty + dy);
+          if (petak.containsKey(k)) continue;
+          try {
+            HttpURLConnection c = (HttpURLConnection) new URL("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/"
+                + Z + "/" + (ty + dy) + "/" + (tx + dx)).openConnection();
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(8000);
+            try (InputStream in = c.getInputStream()) {
+              Bitmap b = BitmapFactory.decodeStream(in);
+              if (b != null) { petak.put(k, b); postInvalidate(); }
+            } finally { c.disconnect(); }
+          } catch (Exception e) { }
+        }
+      }).start();
+    }
+
+    @Override protected void onDraw(Canvas k) {
+      super.onDraw(k);
+      float u = dp(256), cx = getWidth() / 2f, cy = getHeight() / 2f;
+      for (Map.Entry<String, Bitmap> e : petak.entrySet()) {
+        String[] xy = e.getKey().split("/");
+        float x = (float) (cx + (Integer.parseInt(xy[0]) - px) * u), y = (float) (cy + (Integer.parseInt(xy[1]) - py) * u);
+        k.drawBitmap(e.getValue(), null, new RectF(x, y, x + u + 1, y + u + 1), cat);
+      }
+      cat.setColor(Color.argb(50, 216, 54, 76));
+      k.drawCircle(cx, cy, dp(26), cat);
+      cat.setColor(Color.WHITE);
+      k.drawCircle(cx, cy, dp(13), cat);
+      cat.setColor(Color.rgb(216, 54, 76));
+      k.drawCircle(cx, cy, dp(9), cat);
+      cat.setColor(Color.rgb(90, 100, 125));
+      cat.setTextSize(dp(8));
+      k.drawText("Esri, \u00a9 OpenStreetMap", dp(14), getHeight() - dp(8), cat);
+    }
   }
 }

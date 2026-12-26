@@ -1,3 +1,7 @@
+=== 2026-12-27: LAYAR SOS TERKUNCI SAMA SEPERTI DI APLIKASI (APK BARU) ===
+- OwSosActivity: peta kecil (petak Esri digambar native), baterai dan jaringan pasangan, tombol Telepon / Buka peta / Tutup.
+- Hanya native. Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: SOS DARURAT: DERING KHUSUS + DESAIN KARTU (APK BARU) ===
 - APK: SOS memutar sirene khusus di jalur alarm (volume dipaksa penuh, getar), walau HP senyap atau aplikasi tertutup; berhenti lewat tombol atau 3 menit (native/OwSos.java, OwSosActivity.java).
 - Izin baru ACCESS_NOTIFICATION_POLICY (diminta sekali) supaya tembus Jangan Ganggu; volume dan mode dikembalikan sesudahnya.

@@ -56,7 +56,7 @@ public class OwService {
   static final String DB = "https://cufanda-default-rtdb.asia-southeast1.firebasedatabase.app";
 
   // Baca satu dokumen terenkripsi dari Realtime Database (null kalau belum ada).
-  private static String rtdbGet(String id) throws Exception {
+  static String rtdbGet(String id) throws Exception {
     String body = http(DB + "/r/" + id + ".json");
     if (body == null) return null;
     body = body.trim();
