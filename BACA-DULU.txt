@@ -2160,3 +2160,9 @@ CATATAN
 - Tulisan "terkirim" hanya kalau server menerima. Penerima menampilkan kabar telat (sampai: s.d. 6 jam) dengan jam kirimnya.
 - Jejak disimpan di HP tiap 15 detik (brumAkhir), dipakai riwayat kalau berhenti saat aplikasi tertutup.
 - data.bin + native (APK baru). Alur antrean diuji dengan tiruan di node; Java hanya dicek sebagian dengan SDK 23; belum diuji di HP.
+
+=== 2026-12-27: BRUM BRUM: SUARA BELOK, LOKASI SOS, KABAR "MULAI" ===
+- Suara belok (OwLoc.bicara): jendela 3 belokan bergeser mengikuti yang sudah dilewati, tidak lagi diam setelah 3 belokan di latar.
+- SOS tanpa lokasi: lokasi disusulkan ke dokumen sos_ begitu GPS terbaca (maks 5 menit).
+- Berhenti sebelum kabar "mulai" terkirim: kabar itu dibatalkan (halaman dan Android).
+- data.bin + native (APK baru). Logika suara diuji dengan simulasi; belum diuji di HP.

@@ -36,6 +36,15 @@ public class OwKirim extends JobService {
     }
   }
 
+  static void batalkan(Context c, String kunci, String jenis) {
+    synchronized (DATA) {
+      try {
+        String s = prefs(c).getString(kunci, null);
+        if (s != null && jenis.equals(new JSONObject(s).optString("jenis"))) prefs(c).edit().remove(kunci).apply();
+      } catch (Exception e) { }
+    }
+  }
+
   static boolean ada(Context c, String kunci, String id) {
     try {
       String s = prefs(c).getString(kunci, null);
@@ -78,6 +87,8 @@ public class OwKirim extends JobService {
   private static boolean simpanDok(Context c, JSONObject o) throws Exception {
     JSONObject isi = o.optJSONObject("isi");
     if (isi == null) return true;
+    android.location.Location l = OwLoc.posisi();
+    if (l != null && !isi.has("la") && isi.optLong("aman") == 0) isi.put("la", l.getLatitude()).put("ln", l.getLongitude());
     SharedPreferences p = c.getSharedPreferences("ow", 0);
     String mk = p.getString("mk", null);
     if (mk == null) return false;

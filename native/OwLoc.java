@@ -128,18 +128,36 @@ public class OwLoc extends Service implements LocationListener {
     org.json.JSONArray a = pandu;
     if (suara == null) return;
     float[] m = new float[1];
-    for (int i = 0; i < Math.min(3, a.length()); i++) {
+    // mulai dari belokan pertama yang belum dilewati, supaya tetap jalan walau daftar dari halaman tidak diperbarui
+    int awal = 0;
+    while (awal < a.length() && sudah.contains(kunciBelok(a, awal) + "d")) awal++;
+    for (int i = awal; i < Math.min(awal + 3, a.length()); i++) {
       org.json.JSONArray s = a.optJSONArray(i);
       if (s == null) continue;
       Location.distanceBetween(l.getLatitude(), l.getLongitude(), s.optDouble(0), s.optDouble(1), m);
-      String k = s.optDouble(0) + "," + s.optDouble(1), teks = s.optString(2);
+      String k = kunciBelok(a, i), teks = s.optString(2);
       if (m[0] < 45) {
-        if (sudah.add(k + "d")) { sudah.add(k + "j"); ucap(teks); }
-      } else if (i == 0 && m[0] < 250 && !sudah.contains(k + "d") && sudah.add(k + "j")) {
-        ucap(Math.round(m[0] / 10) * 10 + " meter lagi, " + teks);
+        if (sudah.add(k + "d")) {
+          for (int h = awal; h < i; h++) sudah.add(kunciBelok(a, h) + "d");
+          sudah.add(k + "j");
+          ucap(teks);
+        }
+        return;
       }
+      if (i != awal) continue;
+      if (m[0] < 250) {
+        if (sudah.add(k + "j")) ucap(Math.round(m[0] / 10) * 10 + " meter lagi, " + teks);
+      } else if (sudah.contains(k + "j")) sudah.add(k + "d"); // sudah diperingatkan lalu menjauh = terlewati
     }
   }
+
+  private static String kunciBelok(org.json.JSONArray a, int i) {
+    org.json.JSONArray s = a.optJSONArray(i);
+    return s == null ? "-" + i : s.optDouble(0) + "," + s.optDouble(1);
+  }
+
+  // posisi terakhir (null kalau belum terbaca), untuk melengkapi SOS
+  static Location posisi() { return aktif ? akhir : null; }
 
   private void ucap(String t) {
     try { suara.speak(t, android.speech.tts.TextToSpeech.QUEUE_ADD, null, "ow"); } catch (Exception e) { }
@@ -335,6 +353,7 @@ public class OwLoc extends Service implements LocationListener {
     try { if (lm != null) lm.removeUpdates(this); } catch (Exception e) { }
     try { if (kunci != null && kunci.isHeld()) kunci.release(); } catch (Exception e) { }
     if (tadi) simpanJejak(getApplicationContext());
+    if (tadi) OwKirim.batalkan(getApplicationContext(), "brum", "mulai"); // sudah berhenti: kabar "mulai" tidak perlu lagi
     akhir = null;
     pandu = new org.json.JSONArray();
     try { if (suara != null) { suara.shutdown(); suara = null; } } catch (Exception e) { }
