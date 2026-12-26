@@ -90,6 +90,11 @@ public class MainActivity extends BridgeActivity {
       final MainActivity a = (MainActivity) c;
       a.runOnUiThread(() -> { a.pandu = nyala; a.aturLayar(); });
     }
+    @JavascriptInterface public void antre(String kunci, String isi) { OwKirim.tambah(c, kunci, isi); }
+    @JavascriptInterface public void antreHapus(String kunci, String id) { OwKirim.hapus(c, kunci, id); }
+    @JavascriptInterface public boolean antreAda(String kunci, String id) { return OwKirim.ada(c, kunci, id); }
+    @JavascriptInterface public String brumAkhir() { return c.getSharedPreferences("ow", 0).getString("brumAkhir", ""); }
+    @JavascriptInterface public void brumAkhirHapus() { c.getSharedPreferences("ow", 0).edit().remove("brumAkhir").apply(); }
     @JavascriptInterface public String brumStatus() { return OwLoc.status(); }
     @JavascriptInterface public boolean ambilBrum() { boolean x = mauBrum; mauBrum = false; return x; }
     @JavascriptInterface public void sosSudah(String t) {

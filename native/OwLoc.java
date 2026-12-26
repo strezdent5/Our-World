@@ -161,6 +161,18 @@ public class OwLoc extends Service implements LocationListener {
     }
   }
 
+  // salinan jejak di HP, supaya riwayat tetap utuh walau halaman aplikasi sudah ditutup
+  private static void simpanJejak(Context c) {
+    try {
+      org.json.JSONArray a = new org.json.JSONArray();
+      synchronized (jejak) {
+        for (double[] t : jejak) a.put(new org.json.JSONArray().put(t[0]).put(t[1]).put((long) t[2]));
+      }
+      if (a.length() > 1) c.getSharedPreferences("ow", 0).edit()
+          .putString("brumAkhir", new JSONObject().put("start", mulai).put("j", a).toString()).apply();
+    } catch (Exception e) { }
+  }
+
   static String status() {
     try {
       JSONObject o = new JSONObject().put("on", aktif).put("start", mulai).put("until", sampai);
@@ -229,6 +241,7 @@ public class OwLoc extends Service implements LocationListener {
       long kini = System.currentTimeMillis();
       if (sampai > 0 && kini >= sampai) { alasan = "selesai"; stopSelf(); return; }
       if (akhir != null && (kini - terkirim >= 60000 || hilang(akhir) != hilangKirim)) kirim();
+      simpanJejak(getApplicationContext());
       // kabar otomatis: halaman yang menilai, di sini cukup membangunkannya tiap 15 detik
       Location p = akhir;
       if (p != null && !hilang(p)) MainActivity.js("window.owAuto&&owAuto(" + p.getLatitude() + "," + p.getLongitude() + ","
@@ -321,6 +334,7 @@ public class OwLoc extends Service implements LocationListener {
     ui.removeCallbacks(detak);
     try { if (lm != null) lm.removeUpdates(this); } catch (Exception e) { }
     try { if (kunci != null && kunci.isHeld()) kunci.release(); } catch (Exception e) { }
+    if (tadi) simpanJejak(getApplicationContext());
     akhir = null;
     pandu = new org.json.JSONArray();
     try { if (suara != null) { suara.shutdown(); suara = null; } } catch (Exception e) { }

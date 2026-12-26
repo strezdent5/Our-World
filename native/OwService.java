@@ -193,8 +193,14 @@ public class OwService {
     }
     if ("aman".equals(isi.optString("bb"))) { OwSosData.aman(c, isi.optLong("id", 0)); return; }
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
-      if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
-        notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"), isi.optString("tx"));
+      String bb = isi.optString("bb"), tx = isi.optString("tx");
+      long umur = Math.abs(System.currentTimeMillis() - isi.optLong("t", 0));
+      // kiriman yang diulang bisa datang terlambat: tetap ditampilkan, dengan jamnya
+      long batas = "sampai".equals(bb) ? 21600000L : "mulai".equals(bb) ? 600000L : 1800000L;
+      if (umur >= 600000 && umur < batas) tx = (tx.length() > 0 ? tx + " · " : "") + "dikirim pukul "
+          + new java.text.SimpleDateFormat("HH.mm", java.util.Locale.US).format(new java.util.Date(isi.optLong("t", 0)));
+      if (umur < batas)
+        notifyBrum(c, p.getString("name", "Pasangan"), bb, tx);
       return;
     }
     if (isi.has("m")) { // musik: "ajak" = diajak dengerin bareng, "gabung" = pasangan sudah Join
@@ -289,7 +295,7 @@ public class OwService {
     boolean sampai = "sampai".equals(jenis);
     nm.notify(16, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
         .setContentTitle("sos".equals(jenis) ? "🆘 " + nama + " menekan SOS" : "depan".equals(jenis) ? "👋 " + nama + " sudah di depan" : "status".equals(jenis) ? "🛵 Kabar dari " + nama : sampai ? "🏠 " + nama + " sudah sampai" : "🛵 " + nama + " mulai brum brum")
-        .setContentText("sos".equals(jenis) ? "Buka sekarang dan hubungi dia" : sampai ? "Sampai dengan selamat 💙" : "status".equals(jenis) && !teks.isEmpty() ? teks : "Ketuk untuk lihat di peta")
+        .setContentText("sos".equals(jenis) ? "Buka sekarang dan hubungi dia" : sampai ? "Sampai dengan selamat 💙" + (teks.isEmpty() ? "" : " · " + teks) : "status".equals(jenis) && !teks.isEmpty() ? teks : "Ketuk untuk lihat di peta")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 53))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }

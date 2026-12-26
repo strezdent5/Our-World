@@ -2154,3 +2154,9 @@ CATATAN
 - Bug: sinyal "layar jangan mati dulu" (layarNyala, dipakai saat dipandu suara) cuma dikirim/dimatikan dari dalam fungsi pandu(). Saat pindah tab ke "Perjalanan [nama pasangan]" (dua&&lihatDia), kode sengaja melewati pandu() sama sekali - jadi kalau sebelumnya layar lagi "dikunci nyala" karena dipandu suara, statusnya nyangkut terus selama tab pasangan ditampilkan, boros baterai.
 - Diperbaiki: di cabang dua&&lihatDia, pdOn direset ke false dan layarNyala(false) ikut dipanggil kalau sebelumnya aktif.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check, 26 blok script). Belum diuji jalan nyata di HP.
+
+=== 2026-12-27: BRUM BRUM: KIRIM ULANG WALAU APLIKASI DITUTUP + JEJAK UTUH ===
+- SOS, "sudah sampai", mulai, dan kabar cepat: gagal terkirim diulang (/*owANTRE*/) dan dititipkan ke native/OwKirim.java (JobScheduler). Alamat/kunci push diberikan halaman saat berjalan, tidak ditulis di repo.
+- Tulisan "terkirim" hanya kalau server menerima. Penerima menampilkan kabar telat (sampai: s.d. 6 jam) dengan jam kirimnya.
+- Jejak disimpan di HP tiap 15 detik (brumAkhir), dipakai riwayat kalau berhenti saat aplikasi tertutup.
+- data.bin + native (APK baru). Alur antrean diuji dengan tiruan di node; Java hanya dicek sebagian dengan SDK 23; belum diuji di HP.
