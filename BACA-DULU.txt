@@ -1852,3 +1852,7 @@ CATATAN
 === 2026-12-26: CARI LAGU: TANDA LAGU YANG DIPUTAR ===
 - Hasil cari yang sedang diputar diberi latar biru muda dan bilah animasi, diam saat jeda (/*owTANDA*/).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: PLAYLIST: TAHAN UNTUK HAPUS / GESER URUTAN ===
+- Ikon hapus di baris dihilangkan. Tahan lagu: tombol play jadi tempat sampah, konfirmasi bergaya halaman Musik. Tahan lalu geser: pindah urutan (tersinkron). 3 bilah di lagu aktif (/*owURTN*/).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
