@@ -1,9 +1,9 @@
 {
- "data": 326,
- "sha": "30c51dd1eadd28166dbfd696f2261bdc358f2fdf",
- "hash": "dd3b45529d9d7601887ee86912790c81219a5b52354d03e3c227ebdc933b727e",
- "size": 32820501,
+ "data": 327,
+ "sha": "a0434a7a80403d031cfde28f056b9e66b0cecf97",
+ "hash": "52401c7f161b4bffddf332728ea63ed02bb92c38119fa1eb6a4fa931ef6bfb3d",
+ "size": 32820619,
  "apk": "2.7.21",
  "min_apk": "2.7.21",
- "base": "30c51dd1eadd28166dbfd696f2261bdc358f2fdf"
+ "base": "a0434a7a80403d031cfde28f056b9e66b0cecf97"
 }
