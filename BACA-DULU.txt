@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: BUKA TUTUP KARTU BAWAH LEBIH HALUS ===
+- Kartu ikut jari (bisa digeser dari seluruh kartu), lalu meluncur ke terbuka/tertutup; usapan cepat ikut arah. Tombol samping ikut bergerak (/*owLICIN*/, #owLicinCss).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji geser/klik mouse di Chromium; sentuhan di HP asli belum diuji.
+
 === 2026-12-26: BRUM BRUM: TOMBOL SAMPAI HANYA DI PERJALANAN SENDIRI ===
 - "Aku sudah sampai" / "Sampai" disembunyikan saat melihat perjalanan pasangan (/*owSAMPAI*/); di panel kecil waktu dan jarak mengisi selebar panel.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium dengan data contoh; belum di HP asli.
