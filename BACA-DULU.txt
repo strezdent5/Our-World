@@ -1,3 +1,7 @@
+=== 2026-12-26: MUSIK: STATUS PASANGAN DI PEMUTAR JADI KAPSUL ===
+- Teks status di bawah layar "Sedang diputar" jadi kapsul kecil dengan titik (#owNpIndCss).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: MUSIK: KONTROL PEMUTAR DINAIKKAN SEDIKIT ===
 - Jarak bawah layar "Sedang diputar" ditambah 28px (#owNpNaikCss).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
