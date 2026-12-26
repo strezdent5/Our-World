@@ -2063,3 +2063,7 @@ CATATAN
 === 2026-12-26: ICON APK BARU (GAMBAR OUR WORLD) ===
 - Icon di native/res/, dipasang oleh native/patch-manifest.sh. Icon lama disimpan di desain/icon-lama/.
 - Butuh build APK baru. Baru dicek lewat gambar pratinjau, belum di HP asli.
+
+=== 2026-12-27: BRUM BRUM PAKAI GESER ===
+- Mulai (#bmGo) dan sampai (#bmArr): geser bulatan motor sampai menyentuh panah, fungsi geser() di html data.bin, gaya owGeserCss.
+- Update kecil (hanya data.bin). Dicek di browser komputer, belum di HP asli.
