@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: STEMPEL DIHAPUS ===
+- Lencana "stempel" dan bintang di daftar alamat dihapus.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan data contoh; belum di HP asli.
+
 === 2026-12-26: BRUM BRUM: DAFTAR ALAMAT HANYA LIHAT/EDIT + RIWAYAT TIDAK HILANG ===
 - Alamat tidak bisa dipilih dari daftar (tujuan lewat "Mulai brum brum"). Saat daftar terbuka, tombol Mulai disembunyikan dan tombol Tempat jadi "Tutup alamat" (#owAlamatCss).
 - Jejak disalin ke HP selama perjalanan (/*owDRAF*/); kalau berhenti di luar tombol "Aku sudah sampai", dimasukkan ke riwayat saat aplikasi dibuka lagi. Simpan menunggu data termuat.
