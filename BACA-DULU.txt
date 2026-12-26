@@ -1807,3 +1807,7 @@ CATATAN
 - Tulisan kolom cari jadi "Cari lagu baru".
 - Saat kolom di halaman Musik difokus: nav bawah dan pemutar kecil disembunyikan, kolom digulir ke atas (CSS #owKetikCss, JS /*owKETIK*/).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: MUSIK: KARTU LAGU DITURUNKAN + IKON JEDA DIRAPIKAN ===
+- #owMini turun 12px; ikon jeda jadi dua batang membulat yang lebih rapat dan di tengah (CSS #owMiniCss).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
