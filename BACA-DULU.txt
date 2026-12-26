@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: SUSUL LOKASI REALTIME ===
+- "Pergi sekarang" memakai rute di aplikasi; tujuan mengikuti posisi pasangan (geser >60 m, paling cepat tiap 15 dtk) dan lokasi sendiri ikut dibagikan. Google Maps jadi tombol cadangan (posisi saat ditekan).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji dengan dua HP / GPS asli.
+
 === 2026-12-26: BRUM BRUM: JEJAK DI RIWAYAT ===
 - Ketuk riwayat: rute tampil di peta + kartu lama jalan, jarak, rata-rata, berangkat, sampai, berhenti.
 - Jejak (maks 80 titik, 10 perjalanan terakhir per orang) disimpan mulai versi ini saat "sudah sampai"; riwayat lama tidak punya jejak.
