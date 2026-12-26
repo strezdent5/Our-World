@@ -1811,3 +1811,7 @@ CATATAN
 === 2026-12-26: MUSIK: KARTU LAGU DITURUNKAN + IKON JEDA DIRAPIKAN ===
 - #owMini turun 12px; ikon jeda jadi dua batang membulat yang lebih rapat dan di tengah (CSS #owMiniCss).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: MUSIK: HASIL CARI HANYA LAGU ===
+- "Lagu baru" sekarang mencari lewat YouTube Music (client WEB_REMIX, saringan Lagu). Kalau gagal/kosong, jatuh ke pencarian lama (/*owLAGU*/).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Baru diuji dengan respons contoh, BELUM dengan YouTube asli / HP.
