@@ -1,3 +1,10 @@
+=== 2026-12-26: DUNGEON BERDUA: BOS DITURUNKAN (HP TERLALU TEBAL, SERANGAN TERLALU SAKIT) ===
+- Keluhan: HP bos kerasa kebanyakan dan sekali kena serangannya (lompat/hentak) sakit banget dibanding HP pemain (100).
+- HP dasar bos (D.bos di fungsi musuh()) diturunkan dari 8000+level*1200 jadi 5200+level*750 (sekitar -35%). Di level 1 main berdua: 9200 jadi 5950; sendirian (dikali 0.75): 6900 jadi 4462.
+- Damage dasar bos (dm) diturunkan dari 26 jadi 19: serangan bertelegraf (lompat/hentak, dikali 1.3) jadi sekitar 25 (dari 34). Damage per peluru burst jurus bos diturunkan dari 15 jadi 10.
+- HP, damage, dan pola serangan monster biasa (tomat/wortel/brokoli/jamur/bawang/terong) TIDAK diubah.
+- Hanya www/data.bin (tanpa APK baru). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check per blok <script>). Belum diuji jalan nyata di Chromium/HP.
+
 === 2026-12-26: BRUM BRUM: PETUNJUK ARAH (APK BARU) ===
 - Saat menuju tujuan: kartu belok + jarak, peta mengikuti posisi, suara bahasa Indonesia (tetap bunyi di latar, tombol mute), layar tetap menyala di halaman Brum.
 - Di latar rute tidak dihitung ulang. APK lama tetap dapat kartu belok, tanpa suara/layar menyala.
