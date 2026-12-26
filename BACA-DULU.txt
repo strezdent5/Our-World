@@ -1,3 +1,11 @@
+=== 2026-12-26: BRUM BRUM: TOMBOL CHAT & TELEPON DI HEADER ===
+- Tampil saat melihat pasangan yang sedang brum brum (/*owTELP*/, #owTelpCss). Memakai tombol bmChat/bmTel yang sudah ada.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji tampilannya di Chromium; panggilan belum dicoba di HP asli.
+
+=== 2026-12-26: BRUM BRUM: HEADER TANPA GRADASI ===
+- Header jadi satu warna navy #13265a (#owHdPolosCss).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: BRUM BRUM: LABEL "BERHENTI" TIDAK TERTUTUP PANAH ===
 - Label kecepatan selalu tegak di atas motor (dan di atas panah arah) walau peta berputar ke arah mana pun (#owLabelCss).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium arah 0/90/180/270; belum di HP asli.
