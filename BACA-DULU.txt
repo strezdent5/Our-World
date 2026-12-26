@@ -2094,3 +2094,8 @@ CATATAN
 - Bug: di fungsi stop() (dipicu geser "sudah sampai"), variabel tujuan (tj) diambil dari bxA SEBELUM baris yang memuat ulang bxA kalau belum sempat tersinkron (if(!bxA.muat)await ambilBx()). Kalau pasangan buka app lalu langsung geser "sudah sampai" sebelum sempat sinkron sekali pun (misal servis lokasi masih jalan di latar belakang sejak sebelum app dibuka ulang), tujuan yang baru selesai dimuat tidak kepakai - riwayat tersimpan tanpa nama tujuan (tampil "Perjalanan" generik).
 - Diperbaiki: pengambilan tj (const tj=bxA.tujuan) dipindah ke SETELAH baris if(!bxA.muat)await ambilBx(), jadi selalu pakai data tujuan yang sudah pasti termuat.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check, 26 blok script). Belum diuji jalan nyata di HP.
+
+=== 2026-12-27: BRUM BRUM: LAYAR TIDAK NYANGKUT MENYALA DI TAB PASANGAN ===
+- Bug: sinyal "layar jangan mati dulu" (layarNyala, dipakai saat dipandu suara) cuma dikirim/dimatikan dari dalam fungsi pandu(). Saat pindah tab ke "Perjalanan [nama pasangan]" (dua&&lihatDia), kode sengaja melewati pandu() sama sekali - jadi kalau sebelumnya layar lagi "dikunci nyala" karena dipandu suara, statusnya nyangkut terus selama tab pasangan ditampilkan, boros baterai.
+- Diperbaiki: di cabang dua&&lihatDia, pdOn direset ke false dan layarNyala(false) ikut dipanggil kalau sebelumnya aktif.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check, 26 blok script). Belum diuji jalan nyata di HP.
