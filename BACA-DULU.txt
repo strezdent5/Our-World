@@ -1,3 +1,8 @@
+=== 2026-12-26: STREAK: ANIMASI BERHENTI/NYALA DAN 3 BULATAN ===
+- Tiap ganti hari (00.00) streak berhenti (abu) sampai ada interaksi. 1 hari penuh terlewat = 1 bulatan hilang; habis (3) = putus: cincin hilang, hati retak. Streak baru dapat 3 bulatan lagi.
+- Tombol Pulihkan dihapus (data S.skR lama tetap dihitung). Animasi berjalan dari keadaan terakhir dilihat (localStorage owStreakLihat).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum di HP asli.
+
 === 2026-12-26: STREAK: DIHITUNG DARI INTERAKSI BERDUA ===
 - Selain chat berdua: call tersambung, dengerin bareng, Dungeon Berdua tersambung, pantau brum brum pasangan. Lewat window.owBersama(), tanggalnya disimpan di S.skI (tersinkron).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium; belum diuji dua HP.
