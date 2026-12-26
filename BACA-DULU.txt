@@ -1,3 +1,9 @@
+=== 2026-12-26: MUSIK: GAYA SEPERTI HOME, LEBIH KALEM ===
+- Header navy berbintang + awan seperti Home, judul di tengah, status pasangan dalam kapsul. Bentuk kartu Join tetap.
+- Tab, cari, dan daftar lagu dalam satu panel; tombol play hanya di lagu aktif (baris lain tetap bisa diketuk); ikon hapus samar.
+- CSS saja (#owRapiCss, #owMusHomeCss, #owMusJudulCss). Mini pemutar dan layar pemutar tidak diubah.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan lagu contoh; belum di HP asli.
+
 === 2026-12-26: MUSIK: SERAGAM BIRU NAVY + HEADER NAIK ===
 - Semua aksen biru di halaman Musik, pemutar penuh, dan mini pemutar (#owMini) jadi navy #13265a (owNavyCss). Header dinaikkan.
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium dengan lagu contoh; belum di HP asli.
