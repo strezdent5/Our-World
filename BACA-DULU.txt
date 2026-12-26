@@ -1,3 +1,8 @@
+=== 2026-12-26: BRUM BRUM: TANPA BATAS WAKTU, MATIKAN MANUAL ===
+- Pilihan 15 menit / 1 jam dihilangkan; berbagi selalu sampai dimatikan. Berhenti otomatis saat dekat tujuan juga dihapus (/*owMANUAL*/). Matikan lewat "Aku sudah sampai".
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium; belum diuji di HP asli.
+- Catatan: OwLoc.java masih melepas wakelock setelah 12 jam (butuh APK baru kalau mau diubah).
+
 === 2026-12-26: BRUM BRUM: PETA LAPANG + PANEL BAWAH BISA DITARIK ===
 - Saat ada petunjuk arah, kepala profil disembunyikan; suara + foto pasangan ada di kartu petunjuk. Chat/telepon, tombol Brum, dan "Ke lokasi" disembunyikan (Maps menggantikannya).
 - Panel bawah tertutup: waktu, jarak, "Sampai". Ditarik/diketuk: profil, tab perjalanan, Home, Tempat. SOS, Maps, Satelit, Bidik di kanan peta (/*owLAPANG*/).
