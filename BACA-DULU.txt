@@ -1802,3 +1802,8 @@ CATATAN
 - CSS #owNpCss di akhir body; satu baris JS auto-buka lirik diganti komentar /*owNP*/.
 - Diuji di Chromium tanpa internet dengan contoh; YouTube, gulir lirik asli, dan HP asli belum diuji.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi.
+
+=== 2026-12-26: MUSIK: KOLOM CARI TIDAK TERTUTUP SAAT MENGETIK ===
+- Tulisan kolom cari jadi "Cari lagu baru".
+- Saat kolom di halaman Musik difokus: nav bawah dan pemutar kecil disembunyikan, kolom digulir ke atas (CSS #owKetikCss, JS /*owKETIK*/).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
