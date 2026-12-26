@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: HAPUS SEMUA ALAMAT ===
+- Alamat siapa pun bisa dihapus (ketuk dua kali); tanda hapus disimpan di bxA.ubah dan berlaku di kedua akun. Daftar dimuat ulang saat data pasangan masuk.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: EDIT SEMUA ALAMAT + PILIH IKON ===
 - Semua alamat (termasuk milik pasangan) bisa diganti nama dan ikon; disimpan di bxA.ubah per koordinat, yang terbaru dari kedua akun dipakai. Hapus tetap hanya milik sendiri.
 - Tambah alamat: nama bebas + pilih 1 dari 9 ikon.
