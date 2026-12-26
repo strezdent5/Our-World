@@ -181,11 +181,12 @@ public class OwService {
   static void showPush(Context c, String d) throws Exception {
     SharedPreferences p = c.getSharedPreferences("ow", 0);
     String mk = p.getString("mk", null);
-    if (mk == null || fg) return;
+    if (mk == null) return;
     String[] ab = d.split("\\.");
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    if (fg && !"sos".equals(isi.optString("bb"))) return; // SOS tetap berbunyi walau aplikasi terbuka
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
         notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"), isi.optString("tx"));

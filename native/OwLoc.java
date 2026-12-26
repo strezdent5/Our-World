@@ -67,7 +67,7 @@ public class OwLoc extends Service implements LocationListener {
 
   // kecepatan (km/j), baterai (%), dan jejak rute [lat, lng, detik]
   private static void tambahan(Context c, JSONObject o, Location l) throws Exception {
-    o.put("v", l.hasSpeed() ? Math.round(l.getSpeed() * 3.6f) : -1);
+    o.put("v", System.currentTimeMillis() - l.getTime() > 30000 ? 0 : l.hasSpeed() ? Math.round(l.getSpeed() * 3.6f) : -1);
     if (c != null && Build.VERSION.SDK_INT >= 21)
       o.put("b", ((android.os.BatteryManager) c.getSystemService(Context.BATTERY_SERVICE))
           .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY));

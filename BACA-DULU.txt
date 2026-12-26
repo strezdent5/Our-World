@@ -5,6 +5,20 @@
 - "Kena macet" hanya setelah berkendara >15 km/j; sesudah diam 3 menit dihitung ulang.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji simulasi di Node; belum di HP asli.
 
+=== 2026-12-27: BRUM BRUM: PERBAIKAN 5 BUG ===
+- SOS saat belum jalan tidak lagi ditimpa notifikasi "mulai", dan tidak memakai tujuan lama.
+- Kabar otomatis memakai judul "Kabar dari ..." (isi kabar belum tampil di notifikasi; butuh APK baru).
+- Tujuan bergerak (menyusul): rute dicari ulang tanpa dihapus dulu (/*owIKUT*/).
+- "Kena macet" hanya setelah berkendara >15 km/j; sesudah diam 3 menit dihitung ulang.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji simulasi di Node; belum di HP asli.
+
+=== 2026-12-27: BRUM BRUM: SOS TERLIHAT, KECEPATAN, MENYUSUL, NAMA RIWAYAT (APK BARU) ===
+- SOS pasangan muncul sebagai peringatan di halaman mana pun (/*owSOSIN*/), kabar lain sebagai pesan singkat; notifikasi SOS tetap berbunyi walau aplikasi terbuka.
+- Kecepatan dikirim 0 kalau lokasi sudah lebih dari 30 detik tidak berubah (OwLoc.java).
+- Tujuan menyusul diperbarui juga di luar halaman Brum dan saat di latar.
+- Riwayat memakai nama tujuan hanya kalau berhenti dalam 200 m.
+- data.bin + native (build APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: BRUM BRUM: ISI KABAR TAMPIL DI NOTIFIKASI (APK BARU) ===
 - Notifikasi "Kabar dari ..." menampilkan isi kabarnya (mis. "Lagi di SPBU"); data push membawa "tx".
 - data.bin + native/OwService.java (build APK baru). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Java belum dikompilasi lokal; belum diuji di HP asli.
