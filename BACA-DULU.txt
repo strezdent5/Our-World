@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: LAMA BERHENTI PINDAH KE LABEL PETA ===
+- "berhenti N menit" dihapus dari header; label di atas motor pasangan jadi "Berhenti N mnt" (tetap muncul setelah 10 menit).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi, cek sintaks. Belum diuji di peta / HP asli.
+
 === 2026-12-26: BRUM BRUM: KALIMAT POPUP "KHAWATIR" DIPENDEKKAN ===
 - Jadi "Yuk, pergi ke lokasinya."
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
