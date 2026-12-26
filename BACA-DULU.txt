@@ -1,3 +1,9 @@
+=== 2026-12-27: SOS BERBUNYI BERAPA PUN TELATNYA + "SAYA SUDAH AMAN" (APK BARU) ===
+- Dokumen baru sos_ROOM_who (t,s,la,ln,aman) dan sosack_ROOM_who (id,lihat). Pengirim: /*owKIRIMSOS*/, penerima: /*owCEKSOS*/.
+- Sirene berbunyi walau push terlambat; dibatalkan "Saya sudah aman" -> hanya notifikasi. Bunyi sekali per SOS.
+- OwSosCek memeriksa tiap 15 menit kalau push hilang (RECEIVE_BOOT_COMPLETED). Kalau Android menolak sirene: notifikasi alarm terus-menerus.
+- data.bin + native. Alur web diuji di Chromium dengan database tiruan; Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: BRUM BRUM: 7 PERBAIKAN (APK BARU) ===
 - SOS: "terkirim" hanya kalau server menerima, diulang 5 menit (/*owKIRIMSOS*/). SOS terlambat >10 menit: notifikasi tanpa sirene.
 - Kabar "berhenti" yang gagal terkirim dikirim ulang lewat OwLocOff (JobScheduler).

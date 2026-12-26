@@ -38,7 +38,7 @@ public class OwSos extends Service {
     try {
       if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
     } catch (Exception e) { // Android menolak layanan: tetap kirim notifikasi
-      OwService.notifyBrum(c, nama, "sos", "");
+      OwService.notifySosKeras(c, nama);
     }
   }
 
@@ -63,7 +63,7 @@ public class OwSos extends Service {
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_sos")
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
     b.setSmallIcon(android.R.drawable.stat_sys_warning).setContentTitle("SOS: " + nama + " butuh bantuan")
-        .setContentText("Ketuk untuk menghubungi dia").setCategory(Notification.CATEGORY_ALARM)
+        .setContentText("Dikirim " + OwSosData.kapan(in.getLongExtra("t", 0)) + ". Ketuk untuk menghubungi dia").setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
         .setContentIntent(buka).setFullScreenIntent(buka, true)
         .addAction(android.R.drawable.ic_lock_silent_mode, "Matikan dering", diam);

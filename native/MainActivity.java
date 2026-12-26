@@ -54,6 +54,7 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface public void start(String mk, int who, String pid, String key, String name) {
       SharedPreferences p = c.getSharedPreferences("ow", 0);
       p.edit().putString("mk", mk).putInt("who", who).putString("pid", pid).putString("key", key).putString("name", name).apply();
+      OwSosCek.jadwalkan(c);
       try { // ambil token FCM dan daftarkan ulang setiap aplikasi dibuka
         p.edit().remove("tokSentDb").apply();
         OwService.trySendToken(c);
@@ -91,6 +92,10 @@ public class MainActivity extends BridgeActivity {
     }
     @JavascriptInterface public String brumStatus() { return OwLoc.status(); }
     @JavascriptInterface public boolean ambilBrum() { boolean x = mauBrum; mauBrum = false; return x; }
+    @JavascriptInterface public void sosSudah(String t) {
+      try { OwSos.berhenti(c); OwSosData.tandai(c, Long.parseLong(t)); } catch (Exception e) { }
+    }
+    @JavascriptInterface public String sosTerlihat() { return Long.toString(c.getSharedPreferences("ow", 0).getLong("sosLihat", 0)); }
     @JavascriptInterface public void sosDiam() { OwSos.berhenti(c); }
     @JavascriptInterface public boolean ambilTelp() { boolean x = mauTelp; mauTelp = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }

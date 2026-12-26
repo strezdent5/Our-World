@@ -72,10 +72,23 @@ public class OwSosActivity extends Activity {
     if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
     else getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    tampak = this;
     tampil();
   }
 
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); tampil(); }
+
+  static OwSosActivity tampak;
+
+  private void dilihat() { OwSos.berhenti(this); OwSosData.lihat(this, getIntent().getLongExtra("t", 0)); }
+
+  /** Pengirim sudah aman: tutup layar SOS yang sama. */
+  static void tutup(final long t) {
+    final OwSosActivity a = tampak;
+    if (a != null) a.runOnUiThread(() -> { if (a.getIntent().getLongExtra("t", 0) == t) a.finish(); });
+  }
+
+  @Override protected void onDestroy() { if (tampak == this) tampak = null; super.onDestroy(); }
 
   private int sesi; // supaya hasil muat dari SOS lama tidak dipakai
 
@@ -119,8 +132,7 @@ public class OwSosActivity extends Activity {
     judul.setOrientation(LinearLayout.VERTICAL);
     judul.setPadding(dp(12), 0, 0, 0);
     teks(judul, nama + " butuh bantuan", 19, navy, true).setGravity(Gravity.START);
-    teks(judul, "Dikirim pukul " + new java.text.SimpleDateFormat("HH.mm", java.util.Locale.US).format(new java.util.Date(t)),
-        13, Color.rgb(107, 120, 154), false).setGravity(Gravity.START);
+    teks(judul, "SOS " + OwSosData.kapan(t), 17, merah, true).setGravity(Gravity.START);
     kepala.addView(judul, new LinearLayout.LayoutParams(0, -2, 1));
     kartu.addView(kepala, new LinearLayout.LayoutParams(-1, -2));
 
@@ -134,18 +146,18 @@ public class OwSosActivity extends Activity {
     info.setPadding(0, dp(12), 0, 0);
     kartu.addView(info, new LinearLayout.LayoutParams(-1, -2));
 
-    tombol(kartu, "Telepon sekarang", merah, Color.WHITE, v -> { OwSos.berhenti(this); bukaApp("ow_sos_telp"); finish(); });
+    tombol(kartu, "Telepon sekarang", merah, Color.WHITE, v -> { dilihat(); bukaApp("ow_sos_telp"); finish(); });
 
     LinearLayout baris = new LinearLayout(this);
     tombol(baris, "Buka peta", navy, Color.WHITE, v -> {
-      OwSos.berhenti(this);
+      dilihat();
       try {
         if (lat == 0 && lng == 0) throw new Exception();
         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + lat + "," + lng + "?q=" + lat + "," + lng)));
       } catch (Exception e) { bukaApp("ow_brum"); }
       finish();
     });
-    tombol(baris, "Tutup", muda, navy, v -> { OwSos.berhenti(this); finish(); });
+    tombol(baris, "Sudah saya lihat", muda, navy, v -> { dilihat(); finish(); });
     for (int i = 0; i < 2; i++) {
       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
       lp.topMargin = dp(10);

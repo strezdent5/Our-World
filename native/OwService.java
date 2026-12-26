@@ -186,17 +186,12 @@ public class OwService {
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
-    if (fg && !"sos".equals(isi.optString("bb"))) return; // SOS tetap berbunyi walau aplikasi terbuka
-    if ("sos".equals(isi.optString("bb"))) { // darurat: dering khusus, tembus mode diam
-      long t = isi.optLong("t", 0);
-      if (t != p.getLong("sosT", 0)) { // kiriman ulang tidak membunyikan dua kali
-        p.edit().putLong("sosT", t).apply();
-        if (Math.abs(System.currentTimeMillis() - t) < 600000)
-          OwSos.mulai(c, p.getString("name", "Pasangan"), t, isi.optDouble("la", 0), isi.optDouble("ln", 0));
-        else notifySosTelat(c, p.getString("name", "Pasangan"), t); // terlambat sampai: tanpa sirene, tapi tidak hilang
-      }
+    if (fg && !"sos".equals(isi.optString("bb")) && !"aman".equals(isi.optString("bb"))) return; // SOS tetap berbunyi walau aplikasi terbuka
+    if ("sos".equals(isi.optString("bb"))) { // darurat: berbunyi berapa pun telatnya
+      OwSosData.masuk(c, isi.optLong("t", 0), isi.optDouble("la", 0), isi.optDouble("ln", 0));
       return;
     }
+    if ("aman".equals(isi.optString("bb"))) { OwSosData.aman(c, isi.optLong("id", 0)); return; }
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 600000)
         notifyBrum(c, p.getString("name", "Pasangan"), isi.optString("bb"), isi.optString("tx"));
@@ -299,16 +294,36 @@ public class OwService {
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
 
-  static void notifySosTelat(Context c, String nama, long t) {
+  static void notifySosAman(Context c, String nama, long t) {
     NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
     if (Build.VERSION.SDK_INT >= 26)
       nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
     String jam = new java.text.SimpleDateFormat("HH.mm", java.util.Locale.US).format(new java.util.Date(t));
     nm.notify(18, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.stat_sys_warning)
-        .setContentTitle("SOS dari " + nama + " pukul " + jam)
-        .setContentText("Pesannya terlambat sampai. Segera hubungi dia.")
+        .setContentTitle(nama + " sudah aman")
+        .setContentText("Tadi menekan SOS pukul " + jam)
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 54))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
+  }
+
+  // Cadangan kalau Android menolak layanan sirene: notifikasi berbunyi terus di jalur alarm.
+  static void notifySosKeras(Context c, String nama) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    android.net.Uri snd = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM);
+    android.media.AudioAttributes aa = new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).build();
+    if (Build.VERSION.SDK_INT >= 26) {
+      NotificationChannel ch = new NotificationChannel("ow_sos_cadangan", "SOS darurat (cadangan)", NotificationManager.IMPORTANCE_HIGH);
+      ch.setSound(snd, aa);
+      ch.enableVibration(true);
+      nm.createNotificationChannel(ch);
+    }
+    NotificationCompat.Builder b = new NotificationCompat.Builder(c, "ow_sos_cadangan").setSmallIcon(android.R.drawable.stat_sys_warning)
+        .setContentTitle("SOS: " + nama + " butuh bantuan").setContentText("Buka sekarang dan hubungi dia")
+        .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 55)).setPriority(NotificationCompat.PRIORITY_MAX);
+    if (Build.VERSION.SDK_INT < 26) b.setSound(snd, android.media.AudioManager.STREAM_ALARM);
+    Notification n = b.build();
+    n.flags |= Notification.FLAG_INSISTENT;
+    nm.notify(19, n);
   }
 
   static void notifyMusik(Context c, String nama, String jenis) {
