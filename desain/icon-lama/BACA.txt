@@ -1,0 +1,2 @@
+Icon lama (bawaan Capacitor) dan icon web lama.
+Untuk memakainya lagi di APK: salin isi res/ ke native/res/, lalu build APK baru.

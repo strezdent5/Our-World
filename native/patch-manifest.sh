@@ -32,3 +32,6 @@ grep -q ACCESS_FINE_LOCATION $f || { echo "GAGAL PASANG IZIN LOKASI"; exit 1; }
 
 # Pustaka sidik jari
 printf '\ndependencies {\n    implementation "androidx.biometric:biometric:1.1.0"\n}\n' >> android/app/build.gradle
+
+# Icon aplikasi (menimpa icon bawaan Capacitor; icon lama disimpan di desain/icon-lama/)
+cp -r native/res/. android/app/src/main/res/

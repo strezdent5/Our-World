@@ -2059,3 +2059,7 @@ CATATAN
 === 2026-12-26: MUSIK: KARTU JOIN TETAP PUTIH ===
 - Kartu Join tidak berubah warna saat pasangan mendengarkan; hanya tombol Join (#owJoinPutihCss).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: ICON APK BARU (GAMBAR OUR WORLD) ===
+- Icon di native/res/, dipasang oleh native/patch-manifest.sh. Icon lama disimpan di desain/icon-lama/.
+- Butuh build APK baru. Baru dicek lewat gambar pratinjau, belum di HP asli.
