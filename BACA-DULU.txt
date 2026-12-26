@@ -1,3 +1,7 @@
+=== 2026-12-26: BRUM BRUM: TOMBOL SAMPAI HANYA DI PERJALANAN SENDIRI ===
+- "Aku sudah sampai" / "Sampai" disembunyikan saat melihat perjalanan pasangan (/*owSAMPAI*/); di panel kecil waktu dan jarak mengisi selebar panel.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium dengan data contoh; belum di HP asli.
+
 === 2026-12-26: BRUM BRUM: JUDUL DI HEADER SAAT DIAM ===
 - Saat tidak ada yang sedang brum brum, header navy berisi ikon motor + "Brum brum" (#bmJd, di #owDiamCss).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Tampilan diuji di Chromium; belum di HP asli.
