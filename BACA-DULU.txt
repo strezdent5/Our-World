@@ -1,3 +1,9 @@
+=== 2026-12-26: BRUM BRUM: PETA LAPANG + PANEL BAWAH BISA DITARIK ===
+- Saat ada petunjuk arah, kepala profil disembunyikan; suara + foto pasangan ada di kartu petunjuk. Chat/telepon, tombol Brum, dan "Ke lokasi" disembunyikan (Maps menggantikannya).
+- Panel bawah tertutup: waktu, jarak, "Sampai". Ditarik/diketuk: profil, tab perjalanan, Home, Tempat. SOS, Maps, Satelit, Bidik di kanan peta (/*owLAPANG*/).
+- Baterai + jaringan pasangan sekarang tampil selama pasangan berbagi, juga di "Perjalananku" (sebelumnya hanya saat melihat perjalanannya).
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium dengan data contoh tanpa gambar peta; belum diuji di HP asli.
+
 === 2026-12-26: BRUM BRUM: PETA TETAP BERPUTAR SAAT DISENTUH + BIDIK OTOMATIS ===
 - Disentuh/digeser, peta tetap menghadap depan (arah geser dikoreksi). Setelah 8 detik tidak disentuh dan jalan lagi (>5 km/j, pindah >20 m), peta membidik arah lagi (/*owBIDIK*/).
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Disimulasikan di Chromium; cubit dua jari dan HP asli belum diuji.
