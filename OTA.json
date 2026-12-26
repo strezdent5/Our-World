@@ -1,9 +1,9 @@
 {
- "data": 335,
- "sha": "4f9e55cc4ca249ca400942d5f035e2658ed8d48e",
- "hash": "ab3a1f4e12f28f898e824d39baee96940afdd8ac98238bef69a1a2741d96bce5",
- "size": 32832650,
+ "data": 336,
+ "sha": "759742aea9dfc6def4c9e0ec0fc266c76821db81",
+ "hash": "3d2874ece3d0e443fec79170c17c669f4a5650095a6c9f83da63dd5f73c2dabb",
+ "size": 32833331,
  "apk": "2.7.22",
  "min_apk": "2.7.22",
- "base": "4f9e55cc4ca249ca400942d5f035e2658ed8d48e"
+ "base": "759742aea9dfc6def4c9e0ec0fc266c76821db81"
 }
