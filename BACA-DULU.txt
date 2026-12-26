@@ -1844,3 +1844,7 @@ CATATAN
 === 2026-12-26: CARI LAGU: DENGAR DULU SEBELUM DITAMBAHKAN ===
 - Ketuk gambar/judul hasil cari untuk memutar lagu di pemutar biasa tanpa menambahkan; next/previous mati, habis = berhenti (tetap sinkron dengan pasangan). Habis = berhenti, tidak lanjut (/*owCOBA*/).
 - Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
+
+=== 2026-12-26: LIRIK: TOMBOL PERLAMBAT/PERCEPAT DISEMBUNYIKAN ===
+- Muncul saat lirik diketuk, hilang sendiri setelah 5 detik (/*owGSRH*/).
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Belum diuji di HP asli.
