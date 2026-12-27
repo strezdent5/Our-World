@@ -105,8 +105,11 @@ public class MainActivity extends BridgeActivity {
     // Cari HP: pemilik HP menyalakan/mematikan sendiri "bisa dicari"
     @JavascriptInterface public String hpStatus() {
       try {
+        android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
+        boolean baterai = android.os.Build.VERSION.SDK_INT < 23 || pm.isIgnoringBatteryOptimizations(c.getPackageName());
         return new org.json.JSONObject().put("boleh", OwHp.boleh(c)).put("lokasi", punya("ACCESS_FINE_LOCATION"))
-            .put("latar", android.os.Build.VERSION.SDK_INT < 29 || punya("ACCESS_BACKGROUND_LOCATION")).toString();
+            .put("latar", android.os.Build.VERSION.SDK_INT < 29 || punya("ACCESS_BACKGROUND_LOCATION"))
+            .put("baterai", baterai).toString();
       } catch (Exception e) { return ""; }
     }
     @JavascriptInterface public void hpAtur(boolean boleh) {
@@ -121,9 +124,29 @@ public class MainActivity extends BridgeActivity {
           if (!punya("ACCESS_FINE_LOCATION")) minta(a, paket, "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION");
           else if (android.os.Build.VERSION.SDK_INT >= 29 && !punya("ACCESS_BACKGROUND_LOCATION"))
             a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+          else if (android.os.Build.VERSION.SDK_INT >= 23) {
+            android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
+            if (!pm.isIgnoringBatteryOptimizations(c.getPackageName()))
+              a.startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, paket));
+          }
         } catch (Exception e) { }
       });
     }
+    // owHP2: latihan lokal (bunyi+getar+senter 5 detik, tanpa internet/RTDB) supaya ayangg bisa coba sendiri
+    @JavascriptInterface public void hpLatihan() {
+      try { c.startService(new Intent(c, OwHp.class).setAction("ow.LATIHAN")); } catch (Exception e) { }
+    }
+    // owHP2: baterai HP ini sekarang (0-100), dibaca ayangg sendiri untuk cek sebelum peringatan dikirim
+    @JavascriptInterface public int battLevel() {
+      try {
+        Intent b = c.getApplicationContext().registerReceiver(null, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (b == null) return -1;
+        return b.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) * 100
+            / Math.max(1, b.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100));
+      } catch (Exception e) { return -1; }
+    }
+    // owHP2: simpan lokasi terakhir (sekali, dari lokasi terakhir diketahui Android) saat baterai menipis
+    @JavascriptInterface public void battSimpanLokasi() { OwHp.simpanBaterai(c.getApplicationContext()); }
     @JavascriptInterface public boolean ambilTelp() { boolean x = mauTelp; mauTelp = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
     // true selagi telepon berdering / tersambung: musik tidak boleh dipaksa bunyi

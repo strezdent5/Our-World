@@ -213,6 +213,11 @@ public class OwService {
       return;
     }
     if ("aman".equals(isi.optString("bb"))) { OwSosData.aman(c, isi.optLong("id", 0)); return; }
+    if ("batre".equals(isi.optString("bb"))) { // owHP2: peringatan baterai pasangan menipis
+      if (Math.abs(System.currentTimeMillis() - isi.optLong("t", 0)) < 1800000)
+        notifyBatre(c, p.getString("name", "Pasangan"), isi.optInt("bt", -1));
+      return;
+    }
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       String bb = isi.optString("bb"), tx = isi.optString("tx");
       long umur = Math.abs(System.currentTimeMillis() - isi.optLong("t", 0));
@@ -351,6 +356,18 @@ public class OwService {
     Notification n = b.build();
     n.flags |= Notification.FLAG_INSISTENT;
     nm.notify(19, n);
+  }
+
+  // owHP2: baterai pasangan menipis; lokasi terakhirnya sudah tersimpan (lihat OwHp.simpanBaterai)
+  static void notifyBatre(Context c, String nama, int persen) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
+    nm.notify(20, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_lock_idle_low_battery)
+        .setContentTitle("🔋 Baterai " + nama + (persen >= 0 ? " tinggal " + persen + "%" : " menipis"))
+        .setContentText("Lokasi terakhirnya sudah disimpan, buka Cari HP kalau perlu")
+        .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 56))
+        .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
 
   static void notifyMusik(Context c, String nama, String jenis) {

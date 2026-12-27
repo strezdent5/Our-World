@@ -91,6 +91,28 @@ public class OwHp extends Service {
     try { c.startService(new Intent(c, OwHp.class).setAction("ow.KETEMU")); } catch (Exception e) { }
   }
 
+  // owHP2 (Otomatis): baterai menipis -> simpan lokasi terakhir yang Android sudah tahu (tanpa menyalakan GPS baru,
+  // supaya tidak menghabiskan baterai yang memang sudah tipis), lalu tulis ke dokumen hp_ status "baterai".
+  static void simpanBaterai(final Context c) {
+    if (!boleh(c)) return;
+    final ExecutorService satuKali = Executors.newSingleThreadExecutor();
+    satuKali.execute(() -> {
+      Location terbaik = null;
+      try {
+        if (punya(c, "ACCESS_FINE_LOCATION")) {
+          LocationManager lm = (LocationManager) c.getSystemService(LOCATION_SERVICE);
+          for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+            if (!lm.getAllProviders().contains(p)) continue;
+            Location l = lm.getLastKnownLocation(p);
+            if (l != null && (terbaik == null || l.getTime() > terbaik.getTime())) terbaik = l;
+          }
+        }
+      } catch (Exception e) { }
+      tulis(c, isi(c, 0, "baterai", terbaik));
+      satuKali.shutdown();
+    });
+  }
+
   @Override public IBinder onBind(Intent i) { return null; }
 
   @Override public int onStartCommand(Intent in, int flags, int startId) {
@@ -99,6 +121,14 @@ public class OwHp extends Service {
       jam.removeCallbacks(lapor);
       laporkan("ketemu");
       stopSelf();
+      return START_NOT_STICKY;
+    }
+    // owHP2: latihan lokal (ayangg mencoba sendiri): bunyi+getar+senter 5 detik, tanpa lokasi/RTDB/notifikasi
+    if ("ow.LATIHAN".equals(in.getAction())) {
+      jam.removeCallbacksAndMessages(null);
+      bunyi();
+      jam.post(kedip);
+      jam.postDelayed(() -> { berhentiBunyi(); stopSelf(); }, 5000);
       return START_NOT_STICKY;
     }
     id = in.getLongExtra("id", 0);

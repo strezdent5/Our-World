@@ -1,3 +1,11 @@
+=== 2026-12-27: CARI HP TAHAP 2: OTOMATIS (CEK KESIAPAN + LATIHAN + BATERAI) (APK BARU) ===
+- Pengaturan ayangg: kotak checklist kesiapan (lokasi, lokasi latar, baterai tidak dibatasi) + tombol "Coba bunyi, getar & senter" (latihan 5 detik lokal, tanpa internet/RTDB).
+- Native: MainActivity.hpStatus() tambah field "baterai" (isIgnoringBatteryOptimizations); hpIzin() juga buka halaman "Abaikan optimisasi baterai" kalau itu yang belum; hpLatihan()/battLevel()/battSimpanLokasi() bridge baru; OwHp aksi ow.LATIHAN; OwHp.simpanBaterai() (lokasi terakhir yang sudah diketahui Android, tanpa GPS baru).
+- Otomatis: ayangg mengecek baterainya sendiri (JS, tiap halaman Cari HP dibuka/dilihat); kalau <=20% dan belum pernah di ambang itu hari ini, simpan lokasi terakhir ke dokumen hp_ (status "baterai") dan kirim peringatan sekali ke abii (push bb:'batre') -> notifikasi "Baterai ayangg tinggal X%".
+- abii: layar "Cari HP ayangg" (lihatLama) otomatis menampilkan laporan baterai ini sebelum menekan "Cari HP" (info+peta sudah generik, tidak perlu ubahan tambahan).
+- Belum ada: Mode Dicuri, 10 foto, rekaman suara, jarak lewat suara/Bluetooth (TAHAP 1: lihat catatan di atas).
+- data.bin + native. Alur web diuji di Chromium dengan data tiruan (hpStatus/battLevel di-mock); Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: CARI HP TAHAP 1 (APK BARU) ===
 - Uji coba: hanya akun abii mencari HP ayangg. Menu di Pengaturan (#owHpJs, /*owHP*/).
 - HP ayangg harus menyalakan sendiri "Bisa dicari kalau HP hilang" + izin lokasi sepanjang waktu (ACCESS_BACKGROUND_LOCATION). Default mati.
