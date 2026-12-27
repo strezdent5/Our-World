@@ -163,19 +163,38 @@ public class OwLoc extends Service implements LocationListener {
     try { suara.speak(t, android.speech.tts.TextToSpeech.QUEUE_ADD, null, "ow"); } catch (Exception e) { }
   }
 
+  // diam = GPS sendiri melaporkan hampir tidak ada kecepatan
+  private static boolean diam(Location l) { return l.hasSpeed() && l.getSpeed() < 0.8f; }
+
   private static void catat(Location l) {
-    if (l.hasAccuracy() && l.getAccuracy() > 60) return; // posisi kasar membuat jarak melompat
+    // jejak hanya dari GPS yang cukup teliti; posisi jaringan sering melompat ke atas rumah
+    if (!"gps".equals(l.getProvider()) || (l.hasAccuracy() && l.getAccuracy() > 30)) return;
     synchronized (jejak) {
       if (!jejak.isEmpty()) {
+        if (diam(l)) return;
         double[] t = jejak.get(jejak.size() - 1);
         float[] m = new float[1];
         Location.distanceBetween(t[0], t[1], l.getLatitude(), l.getLongitude(), m);
-        if (m[0] < 40) return;
+        float min = l.hasSpeed() ? Math.max(15f, l.getAccuracy()) : Math.max(40f, l.getAccuracy() * 2);
+        if (m[0] < min) return;
       }
       jejak.add(new double[]{Math.round(l.getLatitude() * 1e5) / 1e5, Math.round(l.getLongitude() * 1e5) / 1e5,
           System.currentTimeMillis() / 1000});
-      // kalau terlalu panjang, buang titik selang-seling (titik awal tetap)
-      if (jejak.size() > 200) for (int i = jejak.size() - 2; i > 0; i -= 2) jejak.remove(i);
+      if (jejak.size() > 300) pangkas(260);
+    }
+  }
+
+  // terlalu panjang: buang titik yang paling lurus dulu, supaya belokan tetap utuh
+  private static void pangkas(int sisa) {
+    while (jejak.size() > sisa) {
+      int buang = 1;
+      double kecil = Double.MAX_VALUE;
+      for (int i = 1; i < jejak.size() - 1; i++) {
+        double[] a = jejak.get(i - 1), b = jejak.get(i), c = jejak.get(i + 1);
+        double luas = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]));
+        if (luas < kecil) { kecil = luas; buang = i; }
+      }
+      jejak.remove(buang);
     }
   }
 
@@ -273,8 +292,17 @@ public class OwLoc extends Service implements LocationListener {
     Location a = akhir;
     // posisi kasar dari jaringan tidak boleh menimpa posisi GPS yang masih baru
     if (a != null && l.getAccuracy() > a.getAccuracy() * 2 && l.getTime() - a.getTime() < 30000) return;
-    akhir = l;
-    catat(l);
+    // sedang diam: titik di peta ditahan supaya tidak bergeser-geser
+    if (a != null && diam(l) && l.getAccuracy() >= a.getAccuracy() * 0.7f && l.distanceTo(a) < Math.max(30f, l.getAccuracy())) {
+      Location tahan = new Location(a);
+      tahan.setTime(l.getTime());
+      tahan.setElapsedRealtimeNanos(l.getElapsedRealtimeNanos());
+      tahan.setSpeed(0f);
+      akhir = tahan;
+    } else {
+      akhir = l;
+      catat(l);
+    }
     bicara(l);
     if (System.currentTimeMillis() - terkirim < 8000) return;
     if (posKirim == null || l.distanceTo(posKirim) >= 8f || jalan(l) != jalanKirim || hilangKirim

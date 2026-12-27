@@ -2180,3 +2180,8 @@ CATATAN
 === 2026-12-27: BRUM BRUM: IKON CUACA ===
 - Label "· perkiraan"; hujan/gerimis hanya kalau precipitation >= 0.2 mm (di bawah itu "berawan"); disembunyikan kalau data > 20 menit; gagal ambil dicoba lagi 1 menit.
 - Kabar otomatis "Kehujanan di jalan" belum diubah. Hanya www/data.bin; belum diuji di HP.
+
+=== 2026-12-27: BRUM BRUM: JEJAK TIDAK LOMPAT KE ATAS RUMAH ===
+- Jejak hanya dari GPS (akurasi <= 30 m), tidak saat kecepatan < 0.8 m/s, jarak minimal 15 m (dulu 40 m).
+- Saat diam, posisi di peta ditahan. Peringkasan (pangkas, ringkas) membuang titik paling lurus, bukan selang-seling.
+- Garis putus-putus tidak diubah (diminta tetap ada). native + data.bin (APK baru); diuji dengan tiruan; belum diuji di HP.
