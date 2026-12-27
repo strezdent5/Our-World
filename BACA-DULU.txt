@@ -2207,3 +2207,6 @@ CATATAN
 - Popup izin muncul berurutan setelah login; aplikasi terkunci sampai semua diberikan. Tidak ada "Nanti saja".
 - Mulai otomatis / pop-up di latar / tidak pernah tidur tidak bisa dibaca Android: dikonfirmasi dengan tombol "Sudah saya aktifkan". GPS menyala tidak ikut digerbang.
 - APK lama tetap memakai dialog lama. native/MainActivity.java + data.bin. Belum dikompilasi dan belum diuji di HP.
+
+=== 2026-12-27: PERBAIKAN BUILD APK GAGAL ===
+- native/OwService.java: updateNotificationChannel tidak ada di NotificationManager (penyebab paling mungkin build gagal sejak 0735133). Diganti createNotificationChannel. Android hanya menerapkannya kalau channel belum pernah diubah manual.

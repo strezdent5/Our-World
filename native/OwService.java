@@ -45,7 +45,7 @@ public class OwService {
         NotificationChannel ch = nm.getNotificationChannel("ow_chat");
         if (ch != null && !ch.canBypassDnd()) {
           ch.setBypassDnd(true);
-          nm.updateNotificationChannel(ch);
+          nm.createNotificationChannel(ch); // NotificationManager tidak punya updateNotificationChannel
         }
       }
     } catch (Exception e) { }
