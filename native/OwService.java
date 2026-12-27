@@ -32,6 +32,23 @@ public class OwService {
     NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
     nm.deleteNotificationChannel("ow_live"); // sisa layanan lama
     nm.createNotificationChannel(new NotificationChannel("ow_chat", "Pesan chat", NotificationManager.IMPORTANCE_HIGH));
+    tembusOtomatis(c, nm);
+  }
+
+  // Tembus Jangan Ganggu diatur lewat kode (channel.setBypassDnd), bukan lewat toggle manual
+  // di halaman pengaturan notifikasi: sebagian ROM (MIUI) tidak menampilkan toggle itu sama sekali
+  // di halaman channel, jadi user tidak pernah bisa menyalakannya walau halamannya sudah benar.
+  // Cukup izin "Akses Jangan Ganggu" aktif, sisanya otomatis di sini, tidak perlu Settings lagi.
+  static void tembusOtomatis(Context c, NotificationManager nm) {
+    try {
+      if (Build.VERSION.SDK_INT >= 23 && nm.isNotificationPolicyAccessGranted()) {
+        NotificationChannel ch = nm.getNotificationChannel("ow_chat");
+        if (ch != null && !ch.canBypassDnd()) {
+          ch.setBypassDnd(true);
+          nm.updateNotificationChannel(ch);
+        }
+      }
+    } catch (Exception e) { }
   }
 
   private static byte[] b64(String s) { return Base64.decode(s, Base64.DEFAULT); }

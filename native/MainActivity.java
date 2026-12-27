@@ -206,11 +206,16 @@ public class MainActivity extends BridgeActivity {
           if ("gps".equals(jenis)) {
             a.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
           } else if ("tembus".equals(jenis)) {
-            a.startActivity(new Intent("android.settings.CHANNEL_NOTIFICATION_SETTINGS")
-                .putExtra("android.provider.extra.APP_PACKAGE", a.getPackageName())
-                .putExtra("android.provider.extra.CHANNEL_ID", "ow_chat"));
+            NotificationManager nmT = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (android.os.Build.VERSION.SDK_INT >= 23 && nmT.isNotificationPolicyAccessGranted()) {
+              // sudah punya izin "Akses Jangan Ganggu": atur langsung lewat kode, tidak perlu
+              // ke halaman Settings sama sekali (toggle-nya tidak selalu ada di sana, mis. di MIUI)
+              OwService.tembusOtomatis(c, nmT);
+            } else {
+              // belum punya izin "Akses Jangan Ganggu": itu syaratnya dulu baru bisa tembus
+              a.startActivity(new Intent("android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS"));
+            }
           } else if ("mulai".equals(jenis)) {
-            c.getSharedPreferences("ow", 0).edit().putBoolean("izinMulai", true).apply();
             String[][] halaman = {
                 {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
                 {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
@@ -220,15 +225,18 @@ public class MainActivity extends BridgeActivity {
             boolean ok = false;
             for (String[] h : halaman)
               if (!ok) ok = buka(a, new Intent().setClassName(h[0], h[1]));
-            if (!ok) a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+            // "dibuka" hanya ditandai kalau halaman OEM yang sebenarnya berhasil terbuka,
+            // bukan saat jatuh ke halaman "Info aplikasi" generik (biar bisa dicoba lagi nanti)
+            if (ok) c.getSharedPreferences("ow", 0).edit().putBoolean("izinMulai", true).apply();
+            else a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
           } else if ("popup".equals(jenis)) {
-            c.getSharedPreferences("ow", 0).edit().putBoolean("izinPopup", true).apply();
-            if (!buka(a, new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName())))
-              a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+            boolean ok = buka(a, new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName()));
+            if (ok) c.getSharedPreferences("ow", 0).edit().putBoolean("izinPopup", true).apply();
+            else a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
           } else if ("tidur".equals(jenis)) {
-            c.getSharedPreferences("ow", 0).edit().putBoolean("izinTidur", true).apply();
-            if (!buka(a, new Intent().setClassName("com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity")))
-              a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+            boolean ok = buka(a, new Intent().setClassName("com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity"));
+            if (ok) c.getSharedPreferences("ow", 0).edit().putBoolean("izinTidur", true).apply();
+            else a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
           } else if ("akses".equals(jenis)) {
             java.util.List<String> k = aksesKurang();
             SharedPreferences p = c.getSharedPreferences("ow", 0);
