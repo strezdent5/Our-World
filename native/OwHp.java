@@ -20,6 +20,9 @@ import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioTrack;
+import android.media.MediaPlayer;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.os.BatteryManager;
@@ -64,7 +67,7 @@ public class OwHp extends Service {
     @Override public void run() { keraskan(); jam.postDelayed(this, 700); }
   };
   private final Runnable lapor = new Runnable() {
-    @Override public void run() { laporkan(OwFoto.modeCuri(OwHp.this) ? "curi" : bunyiAktif ? "bunyi" : "diam"); new Thread(() -> { OwFoto.kirimSisa(getApplicationContext()); OwRekam.kirimSisa(getApplicationContext()); }).start(); jam.postDelayed(this, 5000); }
+    @Override public void run() { laporkan(OwFoto.modeCuri(OwHp.this) ? "curi" : bunyiAktif ? "bunyi" : "diam"); new Thread(() -> { OwFoto.kirimSisa(getApplicationContext()); OwRekam.kirimSisa(getApplicationContext()); }).start(); jam.postDelayed(this, OwFoto.modeCuri(OwHp.this) ? 20000 : 5000); }
   };
   private final Runnable diamkan = () -> { berhentiBunyi(); laporkan("diam"); };
   private final Runnable selesai = () -> { laporkan("selesai"); stopSelf(); };
@@ -84,14 +87,19 @@ public class OwHp extends Service {
       c.getSharedPreferences("ow", 0).edit().remove("hpCuri").apply();
       new android.os.Handler(Looper.getMainLooper()).post(() -> OwRekam.selesai(c.getApplicationContext()));
       c.stopService(new Intent(c, OwHp.class));
+      OwHpLain.kunci(Updater.cur);
       return;
     }
     boolean curi = "curi".equals(aksi);
-    if (umur > (curi ? 86400000L : 600000L)) return;
+    if (umur > 86400000L) return;
+    // perintah baru sampai setelah HP ini lama offline: beri tahu pencari
+    if (umur > 120000L && boleh(c)) try { OwHpLain.push(c, new JSONObject().put("bb", "online")); } catch (Exception e) { }
+    if (!curi && umur > 600000L) { if (boleh(c)) simpanBaterai(c); return; }
     if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
     SharedPreferences.Editor e2 = c.getSharedPreferences("ow", 0).edit();
     if (curi) e2.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2.remove("hpCuri");
     e2.apply();
+    OwHpLain.kunci(Updater.cur);
     Intent i = new Intent(c, OwHp.class).putExtra("id", id);
     try {
       if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
@@ -148,10 +156,20 @@ public class OwHp extends Service {
     boolean curi = OwFoto.modeCuri(this);
     if (curi) berhentiBunyi(); else bunyi();
     lacak();
-    if (!curi) jam.post(kedip);
+    OwHpLain.sensorMulai(this);
+    if (!curi) { jam.post(kedip); OwHpLain.siarMulai(this); ambilSuara(); }
+    else {
+      OwHpLain.siarStop();
+      try { // jejak tetap tercatat walau layar mati
+        if (bangun == null || !bangun.isHeld()) {
+          bangun = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ourworld:hp");
+          bangun.acquire(6 * 3600000L);
+        }
+      } catch (Exception e) { }
+    }
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    jam.postDelayed(selesai, curi ? 3600000L : LAMA_LACAK); // Mode Dicuri: jejak 1 jam
+    jam.postDelayed(selesai, curi ? 6 * 3600000L : LAMA_LACAK); // Mode Dicuri: jejak 6 jam
     if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
     else if (!curi && OwService.fg) {
       try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
@@ -206,6 +224,7 @@ public class OwHp extends Service {
 
   // Simpan titik terbaik: lebih akurat, atau titik lama sudah basi.
   private void pakai(Location l) {
+    if (OwFoto.modeCuri(this)) OwHpLain.catat(this, l);
     if (posisi == null || l.getTime() - posisi.getTime() > 15000
         || (l.getTime() >= posisi.getTime() && l.getAccuracy() <= posisi.getAccuracy())) posisi = l;
   }
@@ -217,6 +236,9 @@ public class OwHp extends Service {
       if (l != null) o.put("la", l.getLatitude()).put("ln", l.getLongitude())
           .put("ac", Math.round(l.getAccuracy())).put("tl", l.getTime());
       o.put("izin", punya(c, "ACCESS_FINE_LOCATION"));
+      if ("curi".equals(status)) o.put("j", OwHpLain.jejak(c));
+      String pos = OwHpLain.posisi(c);
+      if (pos.length() > 0) o.put("pos", pos);
       o.put("latar", Build.VERSION.SDK_INT < 29 || punya(c, "ACCESS_BACKGROUND_LOCATION"));
       Intent b = c.getApplicationContext().registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
       if (b != null) o.put("bt", b.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 / Math.max(1, b.getIntExtra(BatteryManager.EXTRA_SCALE, 100)));
@@ -323,8 +345,55 @@ public class OwHp extends Service {
     } catch (Exception e) { }
   }
 
+  // "Aku di sini!": rekaman suara pencari diputar bergantian dengan nada
+  private MediaPlayer suara;
+  private final Runnable putar = new Runnable() {
+    @Override public void run() {
+      if (!bunyiAktif || suara == null) return;
+      try {
+        if (nada != null) nada.pause();
+        suara.start();
+      } catch (Exception e) { }
+    }
+  };
+
+  private void ambilSuara() {
+    final Context app = getApplicationContext();
+    new Thread(() -> {
+      byte[] b = OwHpLain.suaraPencari(app);
+      if (b == null) return;
+      try {
+        File f = new File(app.getCacheDir(), "hpcari_suara");
+        try (FileOutputStream o = new FileOutputStream(f)) { o.write(b); }
+        jam.post(() -> {
+          if (!bunyiAktif) return;
+          try {
+            lepasSuara();
+            suara = new MediaPlayer();
+            suara.setAudioAttributes(alarm());
+            suara.setDataSource(f.getAbsolutePath());
+            suara.prepare();
+            suara.setOnCompletionListener(m -> {
+              if (!bunyiAktif) return;
+              try { if (nada != null) nada.play(); } catch (Exception e) { }
+              jam.postDelayed(putar, 4000);
+            });
+            jam.postDelayed(putar, 3000);
+          } catch (Exception e) { lepasSuara(); }
+        });
+      } catch (Exception e) { }
+    }).start();
+  }
+
+  private void lepasSuara() {
+    jam.removeCallbacks(putar);
+    try { if (suara != null) suara.release(); } catch (Exception e) { }
+    suara = null;
+  }
+
   private void berhentiBunyi() {
     bunyiAktif = false;
+    lepasSuara();
     jam.removeCallbacks(volume);
     jam.removeCallbacks(kedip);
     senter(false);
@@ -347,6 +416,8 @@ public class OwHp extends Service {
   @Override public void onDestroy() {
     jam.removeCallbacksAndMessages(null);
     berhentiBunyi();
+    OwHpLain.siarStop();
+    OwHpLain.sensorStop();
     try { if (lm != null) lm.removeUpdates(dengar); } catch (Exception e) { }
     try { if (bangun != null && bangun.isHeld()) bangun.release(); } catch (Exception e) { }
     kirim.shutdown(); // laporan terakhir tetap dikirim

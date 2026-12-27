@@ -109,15 +109,17 @@ public class MainActivity extends BridgeActivity {
         boolean baterai = android.os.Build.VERSION.SDK_INT < 23 || pm.isIgnoringBatteryOptimizations(c.getPackageName());
         return new org.json.JSONObject().put("boleh", OwHp.boleh(c)).put("lokasi", punya("ACCESS_FINE_LOCATION"))
             .put("latar", android.os.Build.VERSION.SDK_INT < 29 || punya("ACCESS_BACKGROUND_LOCATION"))
-            .put("baterai", baterai).put("foto", OwFoto.diizinkan(c)).put("kamera", punya("CAMERA")).put("suara", OwRekam.diizinkan(c)).put("mikrofon", punya("RECORD_AUDIO"))
+            .put("baterai", baterai).put("foto", OwFoto.diizinkan(c)).put("bt", android.os.Build.VERSION.SDK_INT < 31 || punya("BLUETOOTH_ADVERTISE")).put("kamera", punya("CAMERA")).put("suara", OwRekam.diizinkan(c)).put("mikrofon", punya("RECORD_AUDIO"))
             .put("curiLog", c.getSharedPreferences("ow", 0).getLong("hpCuriLog", 0)).toString();
       } catch (Exception e) { return ""; }
     }
     @JavascriptInterface public void hpAtur(boolean boleh) {
       c.getSharedPreferences("ow", 0).edit().putBoolean("hpBoleh", boleh).apply();
+      if (boleh) OwBatre.jadwalkan(c);
       if (!boleh) {
         c.getSharedPreferences("ow", 0).edit().remove("hpCuri").apply();
         c.stopService(new Intent(c, OwHp.class));
+        OwHpLain.kunci((MainActivity) c);
       }
     }
     @JavascriptInterface public void hpIzin() {
@@ -128,6 +130,8 @@ public class MainActivity extends BridgeActivity {
           if (!punya("ACCESS_FINE_LOCATION")) minta(a, paket, "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION");
           else if (android.os.Build.VERSION.SDK_INT >= 29 && !punya("ACCESS_BACKGROUND_LOCATION"))
             a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+          else if (android.os.Build.VERSION.SDK_INT >= 31 && !punya("BLUETOOTH_ADVERTISE"))
+            minta(a, paket, "BLUETOOTH_ADVERTISE");
           else if (android.os.Build.VERSION.SDK_INT >= 23) {
             android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
             if (!pm.isIgnoringBatteryOptimizations(c.getPackageName()))
@@ -163,6 +167,23 @@ public class MainActivity extends BridgeActivity {
         return true;
       } catch (Exception e) { return false; }
     }
+    @JavascriptInterface public void hpPushSiap(String url, String secret, String body) {
+      try {
+        c.getSharedPreferences("ow", 0).edit().putString("hpPush",
+            new org.json.JSONObject().put("url", url).put("secret", secret).put("body", body).toString()).apply();
+      } catch (Exception e) { }
+    }
+    // Panas-dingin Bluetooth (HP pencari)
+    @JavascriptInterface public boolean hpPanasMulai() {
+      final MainActivity a = (MainActivity) c;
+      if (android.os.Build.VERSION.SDK_INT >= 31 && !punya("BLUETOOTH_SCAN")) {
+        a.runOnUiThread(() -> minta(a, android.net.Uri.parse("package:" + a.getPackageName()), "BLUETOOTH_SCAN"));
+        return false;
+      }
+      return OwHpLain.pindaiMulai(c);
+    }
+    @JavascriptInterface public int hpPanas() { return OwHpLain.sinyal(); }
+    @JavascriptInterface public void hpPanasStop() { OwHpLain.pindaiStop(); }
     // simpan foto bukti ke galeri (Android 10 ke atas, tanpa izin tambahan)
     @JavascriptInterface public boolean hpSimpan(String nama, String base64) {
       if (android.os.Build.VERSION.SDK_INT < 29) return false;
@@ -467,7 +488,9 @@ public class MainActivity extends BridgeActivity {
     super.onResume();
     OwService.fg = true;
     Updater.cur = this;
+    OwHpLain.kunci(this);
     OwFoto.mulai(this);
+    OwBatre.jadwalkan(this);
     ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(2);
     OwCall.cancel(this);
     Updater.resync();

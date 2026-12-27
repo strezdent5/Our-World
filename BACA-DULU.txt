@@ -1,3 +1,9 @@
+=== 2026-12-27: CARI HP TAHAP 5: SISA FITUR, TANPA DUA ARAH (APK BARU) ===
+- Kunci Our World saat Mode Dicuri (overlay "owKunci"), jejak lokasi di peta (maks 200 titik), peringatan baterai saat aplikasi tertutup (native/OwBatre.java, cek tiap 15 menit), panas-dingin Bluetooth (native/OwHpLain.java), notifikasi HP online lagi, suara abii diputar di HP ayangg, petunjuk posisi HP.
+- Izin baru: Bluetooth (ayangg: ketuk baris "Bisa dicari"; abii: diminta saat mulai mencari).
+- Jarak lewat gelombang suara TIDAK dibuat. Dua arah belum (ditunda sampai disempurnakan).
+- data.bin + native. Alur web diuji di Chromium dengan data tiruan; Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: CARI HP TAHAP 4: REKAMAN SUARA MODE DICURI (APK BARU) ===
 - ayangg: izin terpisah "rekam suara saat Mode Dicuri" (hpSuara). native/OwRekam.java: 30 dtk, sekali per aktivasi, hanya saat layar tampil (berhenti kalau ditinggalkan), ada Toast; terenkripsi ke hp_ROOM_1_s.
 - abii: diputar di bawah Mode Dicuri, bisa disimpan ke Music/OurWorld Bukti.

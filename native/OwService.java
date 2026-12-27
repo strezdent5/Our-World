@@ -218,6 +218,10 @@ public class OwService {
         notifyBatre(c, p.getString("name", "Pasangan"), isi.optInt("bt", -1));
       return;
     }
+    if ("online".equals(isi.optString("bb"))) { // HP pasangan yang dicari tersambung lagi
+      notifyOnline(c, p.getString("name", "Pasangan"));
+      return;
+    }
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       String bb = isi.optString("bb"), tx = isi.optString("tx");
       long umur = Math.abs(System.currentTimeMillis() - isi.optLong("t", 0));
@@ -367,6 +371,16 @@ public class OwService {
         .setContentTitle("🔋 Baterai " + nama + (persen >= 0 ? " tinggal " + persen + "%" : " menipis"))
         .setContentText("Lokasi terakhirnya sudah disimpan, buka Cari HP kalau perlu")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 56))
+        .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
+  }
+
+  static void notifyOnline(Context c, String nama) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
+    nm.notify(21, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
+        .setContentTitle("📶 HP " + nama + " online lagi").setContentText("Buka Cari HP untuk mencoba lagi")
+        .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 57))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
 
