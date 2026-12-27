@@ -2202,3 +2202,8 @@ CATATAN
 - Akar masalah: kode tidak pernah memanggil NotificationChannel.setBypassDnd(true) sama sekali, padahal itulah cara resmi Android untuk membuat sebuah channel tembus Jangan Ganggu begitu app punya izin "Akses Jangan Ganggu" (isNotificationPolicyAccessGranted) - tidak wajib lewat toggle Settings, dan beberapa ROM (MIUI) memang tidak menampilkan toggle itu di UI custom mereka.
 - Diperbaiki: OwService.java menambah fungsi tembusOtomatis(c, nm) yang memanggil ch.setBypassDnd(true) + nm.updateNotificationChannel(ch) kalau izin Akses Jangan Ganggu sudah aktif; dipanggil otomatis tiap ensureChannels() (self-heal untuk user lama yang izin DND-nya sudah aktif dari dulu). izinBuka("tembus") di MainActivity.java diubah: kalau izin Akses Jangan Ganggu sudah aktif, langsung atur lewat kode (OwService.tembusOtomatis), tidak lagi membuka halaman Settings sama sekali; kalau izin itu belum aktif, baru diarahkan ke halaman akses Jangan Ganggu (prasyaratnya) via NOTIFICATION_POLICY_ACCESS_SETTINGS.
 - native/OwService.java + native/MainActivity.java (butuh build APK baru, bukan cuma data.bin). Dicek baca kode manual (import NotificationManager/Context sudah ada di MainActivity); belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
+
+=== 2026-12-27: GERBANG IZIN SATU PER SATU (BUTUH APK BARU) ===
+- Popup izin muncul berurutan setelah login; aplikasi terkunci sampai semua diberikan. Tidak ada "Nanti saja".
+- Mulai otomatis / pop-up di latar / tidak pernah tidur tidak bisa dibaca Android: dikonfirmasi dengan tombol "Sudah saya aktifkan". GPS menyala tidak ikut digerbang.
+- APK lama tetap memakai dialog lama. native/MainActivity.java + data.bin. Belum dikompilasi dan belum diuji di HP.

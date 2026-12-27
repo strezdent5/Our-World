@@ -139,8 +139,7 @@ public class MainActivity extends BridgeActivity {
       final MainActivity a = (MainActivity) c;
       a.runOnUiThread(() -> {
         // Mikrofon dan kamera TIDAK diminta di sini: Android memintanya sendiri saat VN / kamera dipakai.
-        if (android.os.Build.VERSION.SDK_INT >= 33) a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
-        // izin lain ditawarkan lewat dialog "Jadikan prioritas" di halaman
+        // semua izin diminta satu per satu oleh gerbang izin di halaman (owGERBANG)
       });
     }
 
@@ -152,6 +151,24 @@ public class MainActivity extends BridgeActivity {
         if (c.checkSelfPermission("android.permission." + z) != android.content.pm.PackageManager.PERMISSION_GRANTED)
           k.add("android.permission." + z);
       return k;
+    }
+
+    private boolean punya(String z) {
+      return android.os.Build.VERSION.SDK_INT < 23
+          || c.checkSelfPermission("android.permission." + z) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    // satu popup Android untuk satu izin; kalau Android sudah tidak mau menampilkannya, buka Info aplikasi
+    private void minta(MainActivity a, android.net.Uri paket, String... izin) {
+      if (android.os.Build.VERSION.SDK_INT < 23) return;
+      SharedPreferences p = c.getSharedPreferences("ow", 0);
+      boolean bisa = !p.getBoolean("diminta_" + izin[0], false)
+          || a.shouldShowRequestPermissionRationale("android.permission." + izin[0]);
+      p.edit().putBoolean("diminta_" + izin[0], true).apply();
+      if (!bisa) { a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket)); return; }
+      String[] k = new String[izin.length];
+      for (int i = 0; i < izin.length; i++) k[i] = "android.permission." + izin[i];
+      a.requestPermissions(k, 80);
     }
 
     // merek yang membatasi aplikasi di latar dengan pengaturan sendiri
@@ -178,6 +195,10 @@ public class MainActivity extends BridgeActivity {
         o.put("dnd", v < 23 || nm.isNotificationPolicyAccessGranted());
         o.put("layar", v < 34 || nm.canUseFullScreenIntent());
         o.put("akses", aksesKurang().isEmpty());
+        o.put("lokasi", punya("ACCESS_FINE_LOCATION"));
+        o.put("kamera", punya("CAMERA"));
+        o.put("mikrofon", punya("RECORD_AUDIO"));
+        o.put("telepon", punya("READ_PHONE_STATE"));
         o.put("pasang", v < 26 || c.getPackageManager().canRequestPackageInstalls());
         SharedPreferences p = c.getSharedPreferences("ow", 0);
         o.put("gps", ((android.location.LocationManager) c.getSystemService(Context.LOCATION_SERVICE))
@@ -248,11 +269,17 @@ public class MainActivity extends BridgeActivity {
           } else if ("pasang".equals(jenis)) {
             a.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", paket));
           } else if ("notif".equals(jenis)) {
-            if (android.os.Build.VERSION.SDK_INT >= 33
-                && a.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS"))
-              a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
+            if (android.os.Build.VERSION.SDK_INT >= 33 && !punya("POST_NOTIFICATIONS")) minta(a, paket, "POST_NOTIFICATIONS");
             else a.startActivity(new Intent("android.settings.APP_NOTIFICATION_SETTINGS")
                 .putExtra("android.provider.extra.APP_PACKAGE", a.getPackageName()));
+          } else if ("lokasi".equals(jenis)) {
+            minta(a, paket, "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION");
+          } else if ("kamera".equals(jenis)) {
+            minta(a, paket, "CAMERA");
+          } else if ("mikrofon".equals(jenis)) {
+            minta(a, paket, "RECORD_AUDIO");
+          } else if ("telepon".equals(jenis)) {
+            minta(a, paket, "READ_PHONE_STATE");
           } else if ("baterai".equals(jenis)) {
             a.startActivity(new Intent("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", paket));
           } else if ("dnd".equals(jenis)) {
