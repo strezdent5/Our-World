@@ -70,6 +70,54 @@ class OwFoto {
     }).start();
   }
 
+  /** owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari Shotami (curi/JUMLAH). */
+  static void sekali(Context c) {
+    if (!diizinkan(c) || !OwHp.punya(c, "CAMERA")) return;
+    new Thread(() -> {
+      for (boolean depan : new boolean[]{true, false}) {
+        try {
+          byte[] jpg = potret(depan);
+          if (jpg != null) simpanSatu(c, depan, jpg);
+        } catch (Exception e) { }
+      }
+      kirimSatu(c);
+    }).start();
+  }
+
+  private static void simpanSatu(Context c, boolean depan, byte[] jpg) {
+    try {
+      String mk = prefs(c).getString("mk", null);
+      if (mk == null) return;
+      JSONObject o = new JSONObject().put("t", System.currentTimeMillis()).put("depan", depan)
+          .put("jpg", Base64.encodeToString(jpg, Base64.NO_WRAP));
+      String d = OwService.encLive(new SecretKeySpec(Base64.decode(mk, Base64.DEFAULT), "AES"), o);
+      try (FileOutputStream f = new FileOutputStream(new File(c.getFilesDir(), depan ? "hpfoto1_d" : "hpfoto1_b"))) {
+        f.write(d.getBytes("UTF-8"));
+      }
+    } catch (Exception e) { }
+  }
+
+  /** Dipanggil juga dari lapor berkala, supaya yang belum terkirim dicoba lagi. */
+  static void kirimSatu(Context c) {
+    synchronized (KIRIM) { try {
+      SharedPreferences p = prefs(c);
+      String mk = p.getString("mk", null);
+      if (mk == null) return;
+      String awalan = "hp_" + OwService.room(mk) + "_" + p.getInt("who", 1) + "_fs";
+      for (String n : new String[]{"d", "b"}) {
+        File f = new File(c.getFilesDir(), "hpfoto1_" + n);
+        if (!f.exists()) continue;
+        byte[] b = new byte[(int) f.length()];
+        try (FileInputStream in = new FileInputStream(f)) {
+          int k = 0, r;
+          while (k < b.length && (r = in.read(b, k, b.length - k)) > 0) k += r;
+        }
+        if (!OwService.rtdbPut(awalan + n, new String(b, "UTF-8"))) return; // dicoba lagi nanti
+        f.delete();
+      }
+    } catch (Exception e) { } }
+  }
+
   private static byte[] potret(boolean depan) {
     Camera cam = null;
     try {

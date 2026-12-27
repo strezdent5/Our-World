@@ -49,7 +49,7 @@ public class OwHp extends Service {
   private LocationManager lm;
   private Location posisi;
   private String kamera;
-  private boolean senterNyala, bunyiAktif;
+  private boolean senterNyala, bunyiAktif, modeFoto1; // owFOTO1 (2026-12-28)
   private long id;
   private final Handler jam = new Handler(Looper.getMainLooper());
   private final ExecutorService kirim = Executors.newSingleThreadExecutor();
@@ -69,8 +69,8 @@ public class OwHp extends Service {
   private final Runnable lapor = new Runnable() {
     @Override public void run() {
       boolean curiSkrg = OwFoto.modeCuri(OwHp.this), lokasiSkrg = modeLokasi(OwHp.this);
-      laporkan(curiSkrg ? "curi" : lokasiSkrg ? "lokasi" : bunyiAktif ? "bunyi" : "diam");
-      new Thread(() -> { OwFoto.kirimSisa(getApplicationContext()); OwRekam.kirimSisa(getApplicationContext()); }).start();
+      laporkan(curiSkrg ? "curi" : lokasiSkrg ? "lokasi" : modeFoto1 ? "foto1" : bunyiAktif ? "bunyi" : "diam");
+      new Thread(() -> { OwFoto.kirimSisa(getApplicationContext()); OwFoto.kirimSatu(getApplicationContext()); OwRekam.kirimSisa(getApplicationContext()); }).start();
       jam.postDelayed(this, (curiSkrg || lokasiSkrg) ? 20000 : 5000);
     }
   };
@@ -104,17 +104,19 @@ public class OwHp extends Service {
     boolean curi = "curi".equals(aksi);
     // owLOKASI (2026-12-28): fitur dipisah dari Shota - cuma kirim lokasi, diam-diam, ayangg tidak diberi tahu (tanpa bunyi/getar/senter/suara)
     boolean lokasi = "lokasi".equals(aksi);
+    // owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari Shotami (curi).
+    boolean foto1 = "foto1".equals(aksi);
     if (umur > 86400000L) return;
     // perintah baru sampai setelah HP ini lama offline: beri tahu pencari
     if (umur > 120000L && boleh(c)) try { OwHpLain.push(c, new JSONObject().put("bb", "online")); } catch (Exception e) { }
-    if (!curi && !lokasi && umur > 600000L) { if (boleh(c)) simpanBaterai(c); return; }
+    if (!curi && !lokasi && !foto1 && umur > 600000L) { if (boleh(c)) simpanBaterai(c); return; }
     if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
     SharedPreferences.Editor e2 = c.getSharedPreferences("ow", 0).edit();
     if (curi) e2.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2.remove("hpCuri");
     if (lokasi) e2.putLong("hpLok", id); else e2.remove("hpLok");
     e2.apply();
     OwHpLain.kunci(Updater.cur);
-    Intent i = new Intent(c, OwHp.class).putExtra("id", id);
+    Intent i = new Intent(c, OwHp.class).putExtra("id", id).putExtra("foto1", foto1);
     try {
       if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
     } catch (Exception e) { tulis(c, isi(c, id, "ditolak", null)); }
@@ -165,14 +167,16 @@ public class OwHp extends Service {
       return START_NOT_STICKY;
     }
     id = in.getLongExtra("id", 0);
+    modeFoto1 = in.getBooleanExtra("foto1", false); // owFOTO1 (2026-12-28): 1 klik = 1 foto depan + 1 belakang, diam-diam
     tampil();
     jam.removeCallbacksAndMessages(null);
     boolean curi = OwFoto.modeCuri(this);
     boolean lokasi = modeLokasi(this); // owLOKASI (2026-12-28): cuma lokasi, diam-diam, tanpa bunyi/getar/senter/suara/layar
-    boolean diamDiam = curi || lokasi;
+    boolean diamDiam = curi || lokasi || modeFoto1;
     if (diamDiam) berhentiBunyi(); else bunyi();
     lacak();
     OwHpLain.sensorMulai(this);
+    if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
     if (!diamDiam) { jam.post(kedip); OwHpLain.siarMulai(this); ambilSuara(); }
     else {
       OwHpLain.siarStop();
@@ -185,7 +189,8 @@ public class OwHp extends Service {
     }
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    jam.postDelayed(selesai, curi ? 6 * 3600000L : LAMA_LACAK); // Shotami: jejak 6 jam; "Lihat lokasi" & biasa: 10 menit
+    // Shotami: jejak 6 jam; foto 1 klik saja (tanpa lokasi/curi): 30 detik, cukup utk ambil+kirim 2 foto; "Lihat lokasi" & biasa: 10 menit
+    jam.postDelayed(selesai, curi ? 6 * 3600000L : (modeFoto1 && !lokasi) ? 30000L : LAMA_LACAK);
     if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
     else if (!diamDiam && OwService.fg) {
       try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
@@ -195,7 +200,7 @@ public class OwHp extends Service {
 
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-    boolean diamDiam = OwFoto.modeCuri(this) || modeLokasi(this); // Shotami atau "Lihat lokasi": keduanya senyap
+    boolean diamDiam = OwFoto.modeCuri(this) || modeLokasi(this) || modeFoto1; // Shotami, "Lihat lokasi", atau foto 1 klik: semuanya senyap
     // TODO 2026-12-27: desain notifikasi Shotami/"Lihat lokasi" disamarkan sementara (netral, tanpa pop-up) sambil menunggu desain baru dari GPT
     String chanId = diamDiam ? "ow_hp_s" : "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
