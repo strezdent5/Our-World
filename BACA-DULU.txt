@@ -1,3 +1,8 @@
+=== 2026-12-27: CARI HP TAHAP 4: REKAMAN SUARA MODE DICURI (APK BARU) ===
+- ayangg: izin terpisah "rekam suara saat Mode Dicuri" (hpSuara). native/OwRekam.java: 30 dtk, sekali per aktivasi, hanya saat layar tampil (berhenti kalau ditinggalkan), ada Toast; terenkripsi ke hp_ROOM_1_s.
+- abii: diputar di bawah Mode Dicuri, bisa disimpan ke Music/OurWorld Bukti.
+- data.bin + native. Alur web diuji di Chromium dengan data tiruan; Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: CARI HP TAHAP 3: MODE DICURI + 10 FOTO (APK BARU) ===
 - abii: di layar Cari HP, Mode Dicuri (password ayangg dicek ke slot 0 data.bin), push {bb:'hp',a:'curi'|'stop'}; foto tampil di situ, ketuk = simpan ke galeri.
 - ayangg: harus menyalakan "Bisa dicari" + "Izinkan foto saat Mode Dicuri". Mode: tanpa bunyi/senter, notifikasi terlihat, berlaku 24 jam.

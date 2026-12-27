@@ -37,12 +37,16 @@ class OwFoto {
     return id > 0 && System.currentTimeMillis() - id < 86400000L;
   }
 
-  static void jeda() { tampil = false; }
+  static void jeda(Activity a) {
+    tampil = false;
+    OwRekam.selesai(a.getApplicationContext());
+  }
 
   /** Dipanggil saat layar aplikasi tampil atau disentuh. */
   static synchronized void mulai(Activity a) {
     tampil = true;
     final Context c = a.getApplicationContext();
+    OwRekam.mulai(a);
     new Thread(() -> kirimSisa(c)).start();
     if (jalan || !modeCuri(c) || !diizinkan(c) || !OwHp.boleh(c) || !OwHp.punya(c, "CAMERA")) return;
     final SharedPreferences p = prefs(c);

@@ -109,7 +109,7 @@ public class MainActivity extends BridgeActivity {
         boolean baterai = android.os.Build.VERSION.SDK_INT < 23 || pm.isIgnoringBatteryOptimizations(c.getPackageName());
         return new org.json.JSONObject().put("boleh", OwHp.boleh(c)).put("lokasi", punya("ACCESS_FINE_LOCATION"))
             .put("latar", android.os.Build.VERSION.SDK_INT < 29 || punya("ACCESS_BACKGROUND_LOCATION"))
-            .put("baterai", baterai).put("foto", OwFoto.diizinkan(c)).put("kamera", punya("CAMERA"))
+            .put("baterai", baterai).put("foto", OwFoto.diizinkan(c)).put("kamera", punya("CAMERA")).put("suara", OwRekam.diizinkan(c)).put("mikrofon", punya("RECORD_AUDIO"))
             .put("curiLog", c.getSharedPreferences("ow", 0).getLong("hpCuriLog", 0)).toString();
       } catch (Exception e) { return ""; }
     }
@@ -142,6 +142,26 @@ public class MainActivity extends BridgeActivity {
       final MainActivity a = (MainActivity) c;
       if (boleh && !punya("CAMERA"))
         a.runOnUiThread(() -> minta(a, android.net.Uri.parse("package:" + a.getPackageName()), "CAMERA"));
+    }
+    @JavascriptInterface public void hpSuaraAtur(boolean boleh) {
+      c.getSharedPreferences("ow", 0).edit().putBoolean("hpSuara", boleh).apply();
+      final MainActivity a = (MainActivity) c;
+      if (boleh && !punya("RECORD_AUDIO"))
+        a.runOnUiThread(() -> minta(a, android.net.Uri.parse("package:" + a.getPackageName()), "RECORD_AUDIO"));
+    }
+    @JavascriptInterface public boolean hpSimpanSuara(String nama, String base64) {
+      if (android.os.Build.VERSION.SDK_INT < 29) return false;
+      try {
+        android.content.ContentValues v = new android.content.ContentValues();
+        v.put("_display_name", nama);
+        v.put("mime_type", "audio/mp4");
+        v.put("relative_path", "Music/OurWorld Bukti");
+        android.net.Uri u = c.getContentResolver().insert(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, v);
+        try (java.io.OutputStream o = c.getContentResolver().openOutputStream(u)) {
+          o.write(android.util.Base64.decode(base64, android.util.Base64.DEFAULT));
+        }
+        return true;
+      } catch (Exception e) { return false; }
     }
     // simpan foto bukti ke galeri (Android 10 ke atas, tanpa izin tambahan)
     @JavascriptInterface public boolean hpSimpan(String nama, String base64) {
@@ -499,7 +519,7 @@ public class MainActivity extends BridgeActivity {
   @Override public void onPause() {
     OwService.fg = false;
     Updater.cur = null;
-    OwFoto.jeda();
+    OwFoto.jeda(this);
     super.onPause();
   }
 }

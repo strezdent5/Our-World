@@ -64,7 +64,7 @@ public class OwHp extends Service {
     @Override public void run() { keraskan(); jam.postDelayed(this, 700); }
   };
   private final Runnable lapor = new Runnable() {
-    @Override public void run() { laporkan(OwFoto.modeCuri(OwHp.this) ? "curi" : bunyiAktif ? "bunyi" : "diam"); new Thread(() -> OwFoto.kirimSisa(getApplicationContext())).start(); jam.postDelayed(this, 5000); }
+    @Override public void run() { laporkan(OwFoto.modeCuri(OwHp.this) ? "curi" : bunyiAktif ? "bunyi" : "diam"); new Thread(() -> { OwFoto.kirimSisa(getApplicationContext()); OwRekam.kirimSisa(getApplicationContext()); }).start(); jam.postDelayed(this, 5000); }
   };
   private final Runnable diamkan = () -> { berhentiBunyi(); laporkan("diam"); };
   private final Runnable selesai = () -> { laporkan("selesai"); stopSelf(); };
@@ -82,6 +82,7 @@ public class OwHp extends Service {
     if ("stop".equals(aksi)) { // juga mematikan Mode Dicuri
       if (umur > 86400000L) return;
       c.getSharedPreferences("ow", 0).edit().remove("hpCuri").apply();
+      new android.os.Handler(Looper.getMainLooper()).post(() -> OwRekam.selesai(c.getApplicationContext()));
       c.stopService(new Intent(c, OwHp.class));
       return;
     }
@@ -173,7 +174,7 @@ public class OwHp extends Service {
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
     boolean curi = OwFoto.modeCuri(this);
     b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Mode Dicuri aktif" : "abii mencari HP ini")
-        .setContentText(curi ? "Lokasi dikirim" + (OwFoto.diizinkan(this) ? " dan HP ini bisa memotret" : "") : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
+        .setContentText(curi ? "Lokasi dikirim" + (OwFoto.diizinkan(this) ? " · HP ini bisa memotret" : "") + (OwRekam.diizinkan(this) ? " · bisa merekam suara" : "") : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
         .setContentIntent(buka).setFullScreenIntent(buka, true);
     if (!curi) b.addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Mode Dicuri hanya dimatikan dari HP pencari
