@@ -2185,3 +2185,8 @@ CATATAN
 - Jejak hanya dari GPS (akurasi <= 30 m), tidak saat kecepatan < 0.8 m/s, jarak minimal 15 m (dulu 40 m).
 - Saat diam, posisi di peta ditahan. Peringkasan (pangkas, ringkas) membuang titik paling lurus, bukan selang-seling.
 - Garis putus-putus tidak diubah (diminta tetap ada). native + data.bin (APK baru); diuji dengan tiruan; belum diuji di HP.
+
+=== 2026-12-27: DIALOG "JADIKAN PRIORITAS" (IZIN) ===
+- Jembatan OWNative.izinStatus()/izinBuka(jenis) + izin REQUEST_IGNORE_BATTERY_OPTIMIZATIONS; dialog /*owPRIORITAS*/ di data.bin.
+- Label Wajib/Penting/Tambahan, tombol "Aktifkan semua", "Nanti saja" = 3 hari. Baris khusus merek (Samsung, Xiaomi, Oppo, Vivo) hanya muncul di merek itu.
+- Popup lama (layar penuh, Jangan Ganggu) digabung ke dialog. native + data.bin (APK baru); diuji di browser dengan tiruan; belum diuji di HP.

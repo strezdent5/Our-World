@@ -140,20 +140,120 @@ public class MainActivity extends BridgeActivity {
       a.runOnUiThread(() -> {
         // Mikrofon dan kamera TIDAK diminta di sini: Android memintanya sendiri saat VN / kamera dipakai.
         if (android.os.Build.VERSION.SDK_INT >= 33) a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
-        if (android.os.Build.VERSION.SDK_INT >= 34 && !a.getSystemService(NotificationManager.class).canUseFullScreenIntent()) {
-          try { a.startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", android.net.Uri.parse("package:" + a.getPackageName()))); } catch (Exception e) { }
-        }
-        // Supaya SOS tetap berbunyi saat mode Jangan Ganggu: minta izin sekali saja
+        // izin lain ditawarkan lewat dialog "Jadikan prioritas" di halaman
+      });
+    }
+
+    // izin biasa yang dipakai aplikasi; yang belum diberikan
+    private java.util.List<String> aksesKurang() {
+      java.util.List<String> k = new java.util.ArrayList<>();
+      if (android.os.Build.VERSION.SDK_INT < 23) return k;
+      for (String z : new String[]{"ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "CAMERA", "RECORD_AUDIO", "READ_PHONE_STATE"})
+        if (c.checkSelfPermission("android.permission." + z) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+          k.add("android.permission." + z);
+      return k;
+    }
+
+    // merek yang membatasi aplikasi di latar dengan pengaturan sendiri
+    private String merek() {
+      String m = android.os.Build.MANUFACTURER.toLowerCase(java.util.Locale.US);
+      for (String x : new String[]{"xiaomi", "redmi", "poco", "oppo", "realme", "oneplus", "vivo", "iqoo", "huawei", "honor"})
+        if (m.contains(x)) return x;
+      return "";
+    }
+
+    private boolean buka(MainActivity a, Intent i) {
+      try { a.startActivity(i); return true; } catch (Exception e) { return false; }
+    }
+
+    // status izin untuk dialog "Jadikan prioritas": true = sudah aktif
+    @JavascriptInterface public String izinStatus() {
+      try {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        int v = android.os.Build.VERSION.SDK_INT;
+        org.json.JSONObject o = new org.json.JSONObject();
+        o.put("notif", v < 24 || nm.areNotificationsEnabled());
+        o.put("baterai", v < 23 || ((android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE))
+            .isIgnoringBatteryOptimizations(c.getPackageName()));
+        o.put("dnd", v < 23 || nm.isNotificationPolicyAccessGranted());
+        o.put("layar", v < 34 || nm.canUseFullScreenIntent());
+        o.put("akses", aksesKurang().isEmpty());
+        o.put("pasang", v < 26 || c.getPackageManager().canRequestPackageInstalls());
         SharedPreferences p = c.getSharedPreferences("ow", 0);
-        if (android.os.Build.VERSION.SDK_INT >= 23 && !p.getBoolean("sosTanya", false)
-            && !a.getSystemService(NotificationManager.class).isNotificationPolicyAccessGranted()) {
-          p.edit().putBoolean("sosTanya", true).apply();
-          new android.app.AlertDialog.Builder(a).setTitle("Izin untuk SOS")
-              .setMessage("Supaya dering darurat tetap bunyi saat Jangan Ganggu, nyalakan akses untuk Our World.")
-              .setPositiveButton("Buka pengaturan", (d, w) -> {
-                try { a.startActivity(new Intent("android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS")); } catch (Exception e) { }
-              })
-              .setNegativeButton("Nanti", null).show();
+        o.put("gps", ((android.location.LocationManager) c.getSystemService(Context.LOCATION_SERVICE))
+            .isProviderEnabled("gps"));
+        if (v >= 26) {
+          android.app.NotificationChannel ch = nm.getNotificationChannel("ow_chat");
+          if (ch != null) o.put("tembus", ch.canBypassDnd());
+        }
+        // status dua ini tidak bisa dibaca Android: cukup dicatat halamannya sudah pernah dibuka
+        String m = merek();
+        if (m.length() > 0) o.put("mulai", p.getBoolean("izinMulai", false) ? "dibuka" : (Object) false);
+        if (m.equals("xiaomi") || m.equals("redmi") || m.equals("poco"))
+          o.put("popup", p.getBoolean("izinPopup", false) ? "dibuka" : (Object) false);
+        if (android.os.Build.MANUFACTURER.equalsIgnoreCase("samsung"))
+          o.put("tidur", p.getBoolean("izinTidur", false) ? "dibuka" : (Object) false);
+        o.put("depan", ((MainActivity) c).hasWindowFocus()); // false = dialog Android sedang terbuka
+        return o.toString();
+      } catch (Exception e) { return ""; }
+    }
+
+    @JavascriptInterface public void izinBuka(final String jenis) {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> {
+        android.net.Uri paket = android.net.Uri.parse("package:" + a.getPackageName());
+        try {
+          if ("gps".equals(jenis)) {
+            a.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+          } else if ("tembus".equals(jenis)) {
+            a.startActivity(new Intent("android.settings.CHANNEL_NOTIFICATION_SETTINGS")
+                .putExtra("android.provider.extra.APP_PACKAGE", a.getPackageName())
+                .putExtra("android.provider.extra.CHANNEL_ID", "ow_chat"));
+          } else if ("mulai".equals(jenis)) {
+            c.getSharedPreferences("ow", 0).edit().putBoolean("izinMulai", true).apply();
+            String[][] halaman = {
+                {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+                {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
+                {"com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity"},
+                {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
+                {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"}};
+            boolean ok = false;
+            for (String[] h : halaman)
+              if (!ok) ok = buka(a, new Intent().setClassName(h[0], h[1]));
+            if (!ok) a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+          } else if ("popup".equals(jenis)) {
+            c.getSharedPreferences("ow", 0).edit().putBoolean("izinPopup", true).apply();
+            if (!buka(a, new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", a.getPackageName())))
+              a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+          } else if ("tidur".equals(jenis)) {
+            c.getSharedPreferences("ow", 0).edit().putBoolean("izinTidur", true).apply();
+            if (!buka(a, new Intent().setClassName("com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity")))
+              a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+          } else if ("akses".equals(jenis)) {
+            java.util.List<String> k = aksesKurang();
+            SharedPreferences p = c.getSharedPreferences("ow", 0);
+            boolean bisa = !p.getBoolean("aksesDiminta", false);
+            for (String z : k) if (android.os.Build.VERSION.SDK_INT >= 23 && a.shouldShowRequestPermissionRationale(z)) bisa = true;
+            p.edit().putBoolean("aksesDiminta", true).apply();
+            if (bisa && android.os.Build.VERSION.SDK_INT >= 23) a.requestPermissions(k.toArray(new String[0]), 80);
+            else a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+          } else if ("pasang".equals(jenis)) {
+            a.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", paket));
+          } else if ("notif".equals(jenis)) {
+            if (android.os.Build.VERSION.SDK_INT >= 33
+                && a.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS"))
+              a.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
+            else a.startActivity(new Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                .putExtra("android.provider.extra.APP_PACKAGE", a.getPackageName()));
+          } else if ("baterai".equals(jenis)) {
+            a.startActivity(new Intent("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", paket));
+          } else if ("dnd".equals(jenis)) {
+            a.startActivity(new Intent("android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS"));
+          } else if ("layar".equals(jenis)) {
+            a.startActivity(new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT", paket));
+          }
+        } catch (Exception e) {
+          try { a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket)); } catch (Exception x) { }
         }
       });
     }
