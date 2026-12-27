@@ -102,6 +102,28 @@ public class MainActivity extends BridgeActivity {
     }
     @JavascriptInterface public String sosTerlihat() { return Long.toString(c.getSharedPreferences("ow", 0).getLong("sosLihat", 0)); }
     @JavascriptInterface public void sosDiam() { OwSos.berhenti(c); }
+    // Cari HP: pemilik HP menyalakan/mematikan sendiri "bisa dicari"
+    @JavascriptInterface public String hpStatus() {
+      try {
+        return new org.json.JSONObject().put("boleh", OwHp.boleh(c)).put("lokasi", punya("ACCESS_FINE_LOCATION"))
+            .put("latar", android.os.Build.VERSION.SDK_INT < 29 || punya("ACCESS_BACKGROUND_LOCATION")).toString();
+      } catch (Exception e) { return ""; }
+    }
+    @JavascriptInterface public void hpAtur(boolean boleh) {
+      c.getSharedPreferences("ow", 0).edit().putBoolean("hpBoleh", boleh).apply();
+      if (!boleh) c.stopService(new Intent(c, OwHp.class));
+    }
+    @JavascriptInterface public void hpIzin() {
+      final MainActivity a = (MainActivity) c;
+      a.runOnUiThread(() -> {
+        android.net.Uri paket = android.net.Uri.parse("package:" + a.getPackageName());
+        try {
+          if (!punya("ACCESS_FINE_LOCATION")) minta(a, paket, "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION");
+          else if (android.os.Build.VERSION.SDK_INT >= 29 && !punya("ACCESS_BACKGROUND_LOCATION"))
+            a.startActivity(new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", paket));
+        } catch (Exception e) { }
+      });
+    }
     @JavascriptInterface public boolean ambilTelp() { boolean x = mauTelp; mauTelp = false; return x; }
     @JavascriptInterface public void musikBerhenti() { OwMusic.berhenti(c); }
     // true selagi telepon berdering / tersambung: musik tidak boleh dipaksa bunyi

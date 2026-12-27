@@ -1,0 +1,312 @@
+package com.kita.ourworld;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.AudioTrack;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
+import android.os.BatteryManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+
+/** Cari HP: bunyi, getar, senter, dan kirim lokasi. Hanya jalan kalau pemilik HP sudah mengizinkan di Pengaturan. */
+public class OwHp extends Service {
+  private static final long LAMA_BUNYI = 180000, LAMA_LACAK = 600000;
+  private static final int NOTIF = 27;
+  private AudioTrack nada;
+  private Vibrator getar;
+  private PowerManager.WakeLock bangun;
+  private LocationManager lm;
+  private Location posisi;
+  private String kamera;
+  private boolean senterNyala, bunyiAktif;
+  private long id;
+  private final Handler jam = new Handler(Looper.getMainLooper());
+  private final ExecutorService kirim = Executors.newSingleThreadExecutor();
+
+  private final LocationListener dengar = new LocationListener() {
+    @Override public void onLocationChanged(Location l) { pakai(l); }
+    @Override public void onStatusChanged(String p, int s, Bundle b) { }
+    @Override public void onProviderEnabled(String p) { }
+    @Override public void onProviderDisabled(String p) { }
+  };
+  private final Runnable kedip = new Runnable() {
+    @Override public void run() { senter(!senterNyala); jam.postDelayed(this, 500); }
+  };
+  private final Runnable volume = new Runnable() {
+    @Override public void run() { keraskan(); jam.postDelayed(this, 700); }
+  };
+  private final Runnable lapor = new Runnable() {
+    @Override public void run() { laporkan(bunyiAktif ? "bunyi" : "diam"); jam.postDelayed(this, 5000); }
+  };
+  private final Runnable diamkan = () -> { berhentiBunyi(); laporkan("diam"); };
+  private final Runnable selesai = () -> { laporkan("selesai"); stopSelf(); };
+
+  static boolean boleh(Context c) { return c.getSharedPreferences("ow", 0).getBoolean("hpBoleh", false); }
+
+  static boolean punya(Context c, String izin) {
+    return Build.VERSION.SDK_INT < 23 || c.checkSelfPermission("android.permission." + izin) == PackageManager.PERMISSION_GRANTED;
+  }
+
+  /** Perintah dari push. Dipanggil di luar thread utama. */
+  static void perintah(Context c, String aksi, long id, long t) {
+    if (c.getSharedPreferences("ow", 0).getInt("who", 1) != 1) return; // uji coba: hanya HP ayangg yang bisa dicari
+    if (Math.abs(System.currentTimeMillis() - t) > 600000) return;
+    if ("stop".equals(aksi)) { c.stopService(new Intent(c, OwHp.class)); return; }
+    if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
+    Intent i = new Intent(c, OwHp.class).putExtra("id", id);
+    try {
+      if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
+    } catch (Exception e) { tulis(c, isi(c, id, "ditolak", null)); }
+  }
+
+  static void ketemu(Context c) {
+    try { c.startService(new Intent(c, OwHp.class).setAction("ow.KETEMU")); } catch (Exception e) { }
+  }
+
+  @Override public IBinder onBind(Intent i) { return null; }
+
+  @Override public int onStartCommand(Intent in, int flags, int startId) {
+    if (in == null) { stopSelf(); return START_NOT_STICKY; }
+    if ("ow.KETEMU".equals(in.getAction())) {
+      jam.removeCallbacks(lapor);
+      laporkan("ketemu");
+      stopSelf();
+      return START_NOT_STICKY;
+    }
+    id = in.getLongExtra("id", 0);
+    tampil();
+    jam.removeCallbacksAndMessages(null);
+    bunyi();
+    lacak();
+    jam.post(kedip);
+    jam.post(lapor);
+    jam.postDelayed(diamkan, LAMA_BUNYI);
+    jam.postDelayed(selesai, LAMA_LACAK);
+    if (OwService.fg) {
+      try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
+    }
+    return START_NOT_STICKY;
+  }
+
+  private void tampil() {
+    NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26) {
+      NotificationChannel ch = new NotificationChannel("ow_hp", "Cari HP", NotificationManager.IMPORTANCE_HIGH);
+      ch.setSound(null, null);
+      nm.createNotificationChannel(ch);
+    }
+    int tanda = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
+    PendingIntent buka = PendingIntent.getActivity(this, 71,
+        new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), tanda);
+    PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
+    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_hp")
+        : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
+    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("abii mencari HP ini")
+        .setContentText("HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
+        .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
+        .setContentIntent(buka).setFullScreenIntent(buka, true)
+        .addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok);
+    Notification n = b.build();
+    if (Build.VERSION.SDK_INT >= 29) {
+      // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi
+      try {
+        if (!punya(this, "ACCESS_FINE_LOCATION")) throw new SecurityException();
+        startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK | ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+      } catch (Exception e) {
+        startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+      }
+    } else startForeground(NOTIF, n);
+  }
+
+  private void lacak() {
+    if (!punya(this, "ACCESS_FINE_LOCATION")) return;
+    try {
+      lm = (LocationManager) getSystemService(LOCATION_SERVICE);
+      lm.removeUpdates(dengar);
+      for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+        if (!lm.getAllProviders().contains(p)) continue;
+        Location l = lm.getLastKnownLocation(p);
+        if (l != null) pakai(l);
+        lm.requestLocationUpdates(p, 2000, 0, dengar, Looper.getMainLooper());
+      }
+    } catch (Exception e) { }
+  }
+
+  // Simpan titik terbaik: lebih akurat, atau titik lama sudah basi.
+  private void pakai(Location l) {
+    if (posisi == null || l.getTime() - posisi.getTime() > 15000
+        || (l.getTime() >= posisi.getTime() && l.getAccuracy() <= posisi.getAccuracy())) posisi = l;
+  }
+
+  private static JSONObject isi(Context c, long id, String status, Location l) {
+    JSONObject o = new JSONObject();
+    try {
+      o.put("id", id).put("t", System.currentTimeMillis()).put("st", status);
+      if (l != null) o.put("la", l.getLatitude()).put("ln", l.getLongitude())
+          .put("ac", Math.round(l.getAccuracy())).put("tl", l.getTime());
+      o.put("izin", punya(c, "ACCESS_FINE_LOCATION"));
+      o.put("latar", Build.VERSION.SDK_INT < 29 || punya(c, "ACCESS_BACKGROUND_LOCATION"));
+      Intent b = c.getApplicationContext().registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+      if (b != null) o.put("bt", b.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 / Math.max(1, b.getIntExtra(BatteryManager.EXTRA_SCALE, 100)));
+      ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+      NetworkCapabilities n = Build.VERSION.SDK_INT >= 23 ? cm.getNetworkCapabilities(cm.getActiveNetwork()) : null;
+      if (n != null) o.put("net", n.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ? "Wi-Fi" : "Seluler");
+    } catch (Exception e) { }
+    return o;
+  }
+
+  // Dokumen terenkripsi hp_ milik akun ini, dibaca HP yang mencari.
+  private static void tulis(Context c, JSONObject o) {
+    try {
+      SharedPreferences p = c.getSharedPreferences("ow", 0);
+      String mk = p.getString("mk", null);
+      if (mk == null) return;
+      String d = OwService.encLive(new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"), o);
+      OwService.rtdbPut("hp_" + OwService.room(mk) + "_" + p.getInt("who", 1), d);
+    } catch (Exception e) { }
+  }
+
+  private void laporkan(String status) {
+    final JSONObject o = isi(this, id, status, posisi);
+    final Context app = getApplicationContext();
+    try { kirim.execute(() -> tulis(app, o)); } catch (Exception e) { }
+  }
+
+  private void senter(boolean nyala) {
+    if (Build.VERSION.SDK_INT < 23) return;
+    try {
+      CameraManager cm = (CameraManager) getSystemService(CAMERA_SERVICE);
+      if (kamera == null) {
+        for (String k : cm.getCameraIdList()) {
+          Boolean ada = cm.getCameraCharacteristics(k).get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+          if (ada != null && ada) { kamera = k; break; }
+        }
+      }
+      if (kamera == null) return;
+      cm.setTorchMode(kamera, nyala);
+      senterNyala = nyala;
+    } catch (Exception e) { }
+  }
+
+  private static AudioAttributes alarm() {
+    return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+  }
+
+  // Nada "cari HP": tiga nada naik lalu hening sebentar, beda dari sirene SOS.
+  private static AudioTrack buatNada() {
+    final int hz = 22050;
+    short[] s = new short[hz * 3 / 2];
+    double[] f = {1320, 1760, 2350};
+    for (int i = 0; i < s.length; i++) {
+      double d = (double) i / hz;
+      int n = (int) (d / 0.25);
+      if (n < 3 && d % 0.25 < 0.2) s[i] = (short) (Math.signum(Math.sin(2 * Math.PI * f[n] * d)) * 30000);
+    }
+    AudioTrack t = new AudioTrack(alarm(),
+        new AudioFormat.Builder().setSampleRate(hz).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
+        s.length * 2, AudioTrack.MODE_STATIC, AudioManager.AUDIO_SESSION_ID_GENERATE);
+    t.write(s, 0, s.length);
+    t.setLoopPoints(0, s.length, -1);
+    return t;
+  }
+
+  private void bunyi() {
+    if (bunyiAktif) return;
+    bunyiAktif = true;
+    try {
+      bangun = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ourworld:hp");
+      bangun.acquire(LAMA_LACAK + 5000);
+    } catch (Exception e) { }
+    SharedPreferences p = getSharedPreferences("ow", 0);
+    AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+    NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    if (!p.contains("hpVol")) {
+      SharedPreferences.Editor e = p.edit().putInt("hpVol", am.getStreamVolume(AudioManager.STREAM_ALARM));
+      if (Build.VERSION.SDK_INT >= 23 && nm.isNotificationPolicyAccessGranted())
+        e.putInt("hpDnd", nm.getCurrentInterruptionFilter());
+      e.apply();
+    }
+    volume.run();
+    try { nada = buatNada(); nada.play(); } catch (Exception e) { nada = null; }
+    try {
+      getar = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+      long[] pola = {0, 500, 300, 500, 900};
+      if (Build.VERSION.SDK_INT >= 26) getar.vibrate(VibrationEffect.createWaveform(pola, 0), alarm());
+      else getar.vibrate(pola, 0, alarm());
+    } catch (Exception e) { }
+  }
+
+  private void keraskan() {
+    try {
+      NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+      if (Build.VERSION.SDK_INT >= 23 && nm.isNotificationPolicyAccessGranted()
+          && nm.getCurrentInterruptionFilter() != NotificationManager.INTERRUPTION_FILTER_ALL)
+        nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL);
+    } catch (Exception e) { }
+    try {
+      AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+      am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0);
+    } catch (Exception e) { }
+  }
+
+  private void berhentiBunyi() {
+    bunyiAktif = false;
+    jam.removeCallbacks(volume);
+    jam.removeCallbacks(kedip);
+    senter(false);
+    try { if (nada != null) { nada.stop(); nada.release(); } } catch (Exception e) { }
+    nada = null;
+    try { if (getar != null) getar.cancel(); } catch (Exception e) { }
+    SharedPreferences p = getSharedPreferences("ow", 0);
+    if (!p.contains("hpVol")) return;
+    try {
+      ((AudioManager) getSystemService(AUDIO_SERVICE)).setStreamVolume(AudioManager.STREAM_ALARM, p.getInt("hpVol", 0), 0);
+    } catch (Exception e) { }
+    try {
+      int dnd = p.getInt("hpDnd", 0);
+      if (Build.VERSION.SDK_INT >= 23 && dnd > 0)
+        ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).setInterruptionFilter(dnd);
+    } catch (Exception e) { }
+    p.edit().remove("hpVol").remove("hpDnd").apply();
+  }
+
+  @Override public void onDestroy() {
+    jam.removeCallbacksAndMessages(null);
+    berhentiBunyi();
+    try { if (lm != null) lm.removeUpdates(dengar); } catch (Exception e) { }
+    try { if (bangun != null && bangun.isHeld()) bangun.release(); } catch (Exception e) { }
+    kirim.shutdown(); // laporan terakhir tetap dikirim
+    OwHpActivity.tutup();
+    super.onDestroy();
+  }
+}

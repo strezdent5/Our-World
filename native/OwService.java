@@ -203,6 +203,10 @@ public class OwService {
     Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
     ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
     JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+    if ("hp".equals(isi.optString("bb"))) { // cari HP
+      OwHp.perintah(c, isi.optString("a"), isi.optLong("id", 0), isi.optLong("t", 0));
+      return;
+    }
     if (fg && !"sos".equals(isi.optString("bb")) && !"aman".equals(isi.optString("bb"))) return; // SOS tetap berbunyi walau aplikasi terbuka
     if ("sos".equals(isi.optString("bb"))) { // darurat: berbunyi berapa pun telatnya
       OwSosData.masuk(c, isi.optLong("t", 0), isi.optDouble("la", 0), isi.optDouble("ln", 0));

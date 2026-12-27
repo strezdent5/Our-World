@@ -1,3 +1,10 @@
+=== 2026-12-27: CARI HP TAHAP 1 (APK BARU) ===
+- Uji coba: hanya akun abii mencari HP ayangg. Menu di Pengaturan (#owHpJs, /*owHP*/).
+- HP ayangg harus menyalakan sendiri "Bisa dicari kalau HP hilang" + izin lokasi sepanjang waktu (ACCESS_BACKGROUND_LOCATION). Default mati.
+- Push {bb:'hp',a:'mulai'|'stop',id}; native/OwHp.java (bunyi 3 menit, getar, senter, lokasi 10 menit ke dokumen hp_ROOM_1), OwHpActivity.java (tombol Ketemu!).
+- Belum ada: Mode Dicuri, 10 foto, rekaman suara, lokasi terakhir otomatis.
+- data.bin + native. Alur web diuji di Chromium dengan data tiruan; Java belum dikompilasi lokal; belum diuji di HP asli.
+
 === 2026-12-27: SOS BERBUNYI BERAPA PUN TELATNYA + "SAYA SUDAH AMAN" (APK BARU) ===
 - Dokumen baru sos_ROOM_who (t,s,la,ln,aman) dan sosack_ROOM_who (id,lihat). Pengirim: /*owKIRIMSOS*/, penerima: /*owCEKSOS*/.
 - Sirene berbunyi walau push terlambat; dibatalkan "Saya sudah aman" -> hanya notifikasi. Bunyi sekali per SOS.
