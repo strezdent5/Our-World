@@ -179,8 +179,12 @@ public class OwHp extends Service {
 
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    boolean curi = OwFoto.modeCuri(this);
+    // TODO 2026-12-27: desain notifikasi Shotami disamarkan sementara (netral, tanpa pop-up) sambil menunggu desain baru dari GPT
+    String chanId = curi ? "ow_hp_s" : "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
-      NotificationChannel ch = new NotificationChannel("ow_hp", "Shota", NotificationManager.IMPORTANCE_HIGH);
+      NotificationChannel ch = new NotificationChannel(chanId, "Shota",
+          curi ? NotificationManager.IMPORTANCE_LOW : NotificationManager.IMPORTANCE_HIGH);
       ch.setSound(null, null);
       nm.createNotificationChannel(ch);
     }
@@ -188,14 +192,13 @@ public class OwHp extends Service {
     PendingIntent buka = PendingIntent.getActivity(this, 71,
         new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), tanda);
     PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
-    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_hp")
-        : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
-    boolean curi = OwFoto.modeCuri(this);
-    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Shotami aktif" : "abii memakai Shota")
-        .setContentText(curi ? "Lokasi dikirim" + (OwFoto.diizinkan(this) ? " · HP ini bisa memotret" : "") + (OwRekam.diizinkan(this) ? " · bisa merekam suara" : "") : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
+    Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, chanId)
+        : new Notification.Builder(this).setPriority(curi ? Notification.PRIORITY_LOW : Notification.PRIORITY_MAX);
+    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("Our World")
+        .setContentText(curi ? "Sinkronisasi berjalan" : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
-        .setContentIntent(buka).setFullScreenIntent(buka, true);
-    if (!curi) b.addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Shotami hanya dimatikan dari HP pencari
+        .setContentIntent(buka);
+    if (!curi) b.setFullScreenIntent(buka, true).addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Shotami hanya dimatikan dari HP pencari
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
       // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi

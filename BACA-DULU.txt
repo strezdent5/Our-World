@@ -1,3 +1,9 @@
+=== 2026-12-27: SAMARKAN NOTIFIKASI "SHOTAMI AKTIF" SEMENTARA (native, PERLU APK BARU) ===
+- native/OwHp.java, fungsi tampil(): saat mode Shotami (curi==true), judul/teks notifikasi diganti netral ("Our World" / "Sinkronisasi berjalan"), channel baru "ow_hp_s" dengan IMPORTANCE_LOW (tidak pop-up/heads-up, tidak full-screen intent). Mode Shota biasa (curi==false, "abii memakai Shota") tidak diubah: tetap HIGH, full-screen, ada tombol "Ketemu!".
+- Alasan: sementara, sambil desain notifikasi baru dibuatkan GPT. Logika lokasi/foto/suara/foreground service TIDAK diubah sama sekali, hanya tampilan notifikasinya.
+- Catatan teknis: Android mewajibkan ada notifikasi selama foreground service lokasi berjalan, jadi tidak bisa benar-benar disembunyikan 100%; ini sudah versi paling netral/tidak mencolok.
+- Perubahan di native/, jadi PERLU APK BARU. VERSION dan OTA.json tidak disentuh. Push tanpa menunggu build GitHub selesai.
+
 === 2026-12-27: MATIKAN SEMENTARA FITUR KUNCI APK SAAT SHOTA (native, PERLU APK BARU) ===
 - native/OwHpLain.java, fungsi kunci(): ditambah "if (true) return;" di baris paling atas, SEBELUM logika lama (tidak dihapus). Jadi overlay "HP ini hilang... Our World terkunci" (yang biasanya nutupin layar penuh saat mode Shotami/modeCuri aktif) untuk sementara tidak pernah muncul lagi.
 - Dipanggil dari MainActivity.java (2 tempat) dan OwHp.java (2 tempat) — tidak diubah, cuma kunci()-nya sendiri yang dibikin no-op.
