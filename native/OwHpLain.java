@@ -38,7 +38,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Tambahan Cari HP: kirim push dari latar, posisi HP, jejak, Bluetooth panas-dingin, dan kunci Our World. */
+/** Tambahan Shota: kirim push dari latar, posisi HP, jejak, Bluetooth panas-dingin, dan kunci Our World. */
 @SuppressWarnings("MissingPermission")
 class OwHpLain {
   private static final ParcelUuid TANDA = ParcelUuid.fromString("7b1f0a52-3c1d-4f7e-9a51-0c6a2d9e4b10");
@@ -134,7 +134,7 @@ class OwHpLain {
     return s.toString();
   }
 
-  // ---------- jejak selama Mode Dicuri (tersimpan di HP, ikut terkirim saat online) ----------
+  // ---------- jejak selama Shotami (tersimpan di HP, ikut terkirim saat online) ----------
   static synchronized JSONArray jejak(Context c) {
     try { return new JSONArray(prefs(c).getString("hpJejak", "[]")); } catch (Exception e) { return new JSONArray(); }
   }
@@ -216,7 +216,7 @@ class OwHpLain {
   /** Kekuatan sinyal (dBm, negatif); 0 kalau HP pasangan tidak terdeteksi. */
   static int sinyal() { return System.currentTimeMillis() - sinyalPada < 5000 ? sinyal : 0; }
 
-  // ---------- kunci Our World selama Mode Dicuri ----------
+  // ---------- kunci Our World selama Shotami ----------
   static void kunci(final Activity a) {
     if (a == null) return;
     a.runOnUiThread(() -> {

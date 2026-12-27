@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/** Mode Dicuri: 10 foto (depan dan belakang bergantian), hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
+/** Shotami: 10 foto (depan dan belakang bergantian), hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
 @SuppressWarnings("deprecation")
 class OwFoto {
   private static final int JUMLAH = 10;
@@ -54,7 +54,7 @@ class OwFoto {
     if (p.getLong("hpFotoId", 0) != id) p.edit().putLong("hpFotoId", id).putInt("hpFotoN", 0).apply();
     if (p.getInt("hpFotoN", 0) >= JUMLAH) return;
     jalan = true;
-    Toast.makeText(c, "Mode Dicuri: HP ini sedang memotret", Toast.LENGTH_LONG).show();
+    Toast.makeText(c, "Shotami: HP ini sedang memotret", Toast.LENGTH_LONG).show();
     new Thread(() -> {
       try {
         for (int i = p.getInt("hpFotoN", 0); i < JUMLAH && tampil && modeCuri(c) && p.getLong("hpCuri", 0) == id; i++) {

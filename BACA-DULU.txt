@@ -1,3 +1,6 @@
+=== 2026-12-27: GANTI NAMA: "Cari HP" -> "Shota", "Mode Dicuri" -> "Shotami" ===
+- Nama buatan user. Hanya teks yang tampil (web + notifikasi/Toast native). Nama kode (owHP, owCURI, OwHp*, bb "hp", aksi "curi") TIDAK diubah.
+
 === 2026-12-27: CARI HP TAHAP 5: SISA FITUR, TANPA DUA ARAH (APK BARU) ===
 - Kunci Our World saat Mode Dicuri (overlay "owKunci"), jejak lokasi di peta (maks 200 titik), peringatan baterai saat aplikasi tertutup (native/OwBatre.java, cek tiap 15 menit), panas-dingin Bluetooth (native/OwHpLain.java), notifikasi HP online lagi, suara abii diputar di HP ayangg, petunjuk posisi HP.
 - Izin baru: Bluetooth (ayangg: ketuk baris "Bisa dicari"; abii: diminta saat mulai mencari).

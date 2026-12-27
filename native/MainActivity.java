@@ -102,7 +102,7 @@ public class MainActivity extends BridgeActivity {
     }
     @JavascriptInterface public String sosTerlihat() { return Long.toString(c.getSharedPreferences("ow", 0).getLong("sosLihat", 0)); }
     @JavascriptInterface public void sosDiam() { OwSos.berhenti(c); }
-    // Cari HP: pemilik HP menyalakan/mematikan sendiri "bisa dicari"
+    // Shota: pemilik HP menyalakan/mematikan sendiri "bisa dicari"
     @JavascriptInterface public String hpStatus() {
       try {
         android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
@@ -140,7 +140,7 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception e) { }
       });
     }
-    // Mode Dicuri: pemilik HP mengizinkan foto sendiri
+    // Shotami: pemilik HP mengizinkan foto sendiri
     @JavascriptInterface public void hpFotoAtur(boolean boleh) {
       c.getSharedPreferences("ow", 0).edit().putBoolean("hpFoto", boleh).apply();
       final MainActivity a = (MainActivity) c;

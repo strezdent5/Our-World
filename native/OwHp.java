@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/** Cari HP: bunyi, getar, senter, dan kirim lokasi. Hanya jalan kalau pemilik HP sudah mengizinkan di Pengaturan. */
+/** Shota: bunyi, getar, senter, dan kirim lokasi. Hanya jalan kalau pemilik HP sudah mengizinkan di Pengaturan. */
 public class OwHp extends Service {
   private static final long LAMA_BUNYI = 180000, LAMA_LACAK = 600000;
   private static final int NOTIF = 27;
@@ -82,7 +82,7 @@ public class OwHp extends Service {
   static void perintah(Context c, String aksi, long id, long t) {
     if (c.getSharedPreferences("ow", 0).getInt("who", 1) != 1) return; // uji coba: hanya HP ayangg yang bisa dicari
     long umur = Math.abs(System.currentTimeMillis() - t);
-    if ("stop".equals(aksi)) { // juga mematikan Mode Dicuri
+    if ("stop".equals(aksi)) { // juga mematikan Shotami
       if (umur > 86400000L) return;
       c.getSharedPreferences("ow", 0).edit().remove("hpCuri").apply();
       new android.os.Handler(Looper.getMainLooper()).post(() -> OwRekam.selesai(c.getApplicationContext()));
@@ -169,7 +169,7 @@ public class OwHp extends Service {
     }
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    jam.postDelayed(selesai, curi ? 6 * 3600000L : LAMA_LACAK); // Mode Dicuri: jejak 6 jam
+    jam.postDelayed(selesai, curi ? 6 * 3600000L : LAMA_LACAK); // Shotami: jejak 6 jam
     if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
     else if (!curi && OwService.fg) {
       try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
@@ -180,7 +180,7 @@ public class OwHp extends Service {
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
     if (Build.VERSION.SDK_INT >= 26) {
-      NotificationChannel ch = new NotificationChannel("ow_hp", "Cari HP", NotificationManager.IMPORTANCE_HIGH);
+      NotificationChannel ch = new NotificationChannel("ow_hp", "Shota", NotificationManager.IMPORTANCE_HIGH);
       ch.setSound(null, null);
       nm.createNotificationChannel(ch);
     }
@@ -191,11 +191,11 @@ public class OwHp extends Service {
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_hp")
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
     boolean curi = OwFoto.modeCuri(this);
-    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Mode Dicuri aktif" : "abii mencari HP ini")
+    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Shotami aktif" : "abii mencari HP ini")
         .setContentText(curi ? "Lokasi dikirim" + (OwFoto.diizinkan(this) ? " · HP ini bisa memotret" : "") + (OwRekam.diizinkan(this) ? " · bisa merekam suara" : "") : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
         .setContentIntent(buka).setFullScreenIntent(buka, true);
-    if (!curi) b.addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Mode Dicuri hanya dimatikan dari HP pencari
+    if (!curi) b.addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Shotami hanya dimatikan dari HP pencari
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
       // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi

@@ -369,7 +369,7 @@ public class OwService {
       nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
     nm.notify(20, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_lock_idle_low_battery)
         .setContentTitle("🔋 Baterai " + nama + (persen >= 0 ? " tinggal " + persen + "%" : " menipis"))
-        .setContentText("Lokasi terakhirnya sudah disimpan, buka Cari HP kalau perlu")
+        .setContentText("Lokasi terakhirnya sudah disimpan, buka Shota kalau perlu")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 56))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
@@ -379,7 +379,7 @@ public class OwService {
     if (Build.VERSION.SDK_INT >= 26)
       nm.createNotificationChannel(new NotificationChannel("ow_brum_kabar", "Kabar brum brum", NotificationManager.IMPORTANCE_HIGH));
     nm.notify(21, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
-        .setContentTitle("📶 HP " + nama + " online lagi").setContentText("Buka Cari HP untuk mencoba lagi")
+        .setContentTitle("📶 HP " + nama + " online lagi").setContentText("Buka Shota untuk mencoba lagi")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 57))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }

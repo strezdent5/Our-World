@@ -16,7 +16,7 @@ import java.io.FileOutputStream;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/** Mode Dicuri: satu rekaman suara 30 detik, hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
+/** Shotami: satu rekaman suara 30 detik, hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
 @SuppressWarnings("deprecation")
 class OwRekam {
   private static MediaRecorder rekam;
@@ -51,7 +51,7 @@ class OwRekam {
       mulaiPada = System.currentTimeMillis();
       habis = () -> selesai(c);
       jam.postDelayed(habis, 30000);
-      Toast.makeText(c, "Mode Dicuri: HP ini sedang merekam suara", Toast.LENGTH_LONG).show();
+      Toast.makeText(c, "Shotami: HP ini sedang merekam suara", Toast.LENGTH_LONG).show();
     } catch (Exception e) {
       try { rekam.release(); } catch (Exception x) { }
       rekam = null;
