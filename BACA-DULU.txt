@@ -2170,3 +2170,9 @@ CATATAN
 === 2026-12-27: BRUM BRUM: RIWAYAT OFFLINE TIDAK HILANG ===
 - susul(): draf perjalanan baru dihapus setelah simpanBx() berhasil (dulu terhapus walau belum tersimpan).
 - Hanya www/data.bin. Diuji dengan tiruan di node (offline dan online); belum diuji di HP.
+
+=== 2026-12-27: BRUM BRUM: TAHAN SINYAL LEMAH ===
+- pushReq memakai alamat pasangan tersimpan, disegarkan di belakang layar.
+- "Sudah sampai" diantrekan sebelum menyimpan riwayat; draf dipasang dulu (buangDraf setelah tersimpan).
+- mulai() menunggu susul() paling lama 2,5 detik. fget/fput punya batas waktu opsional; rute 12 detik.
+- Hanya www/data.bin. Diuji dengan tiruan di node; belum diuji di HP.
