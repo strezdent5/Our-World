@@ -1,3 +1,11 @@
+=== 2026-12-27: GANTI NAMA "CARI HP"/"MODE DICURI" -> SHOTA/SHOTAMI: SISA YANG KELEWAT (BUTUH APK BARU) ===
+- Lanjutan rename sebelumnya yang masih menyisakan beberapa teks lama.
+- www/data.bin (halaman Pengaturan > Shota): judul toggle "Bisa dicari kalau HP hilang" -> "Bisa ditemukan lewat Shota"; teks status "Mati. Ketuk untuk mengizinkan abii mencari HP ini" -> "...mengizinkan abii memakai Shota".
+- native/OwHpActivity.java (layar kunci Shota, bukan saat Shotami): "abii mencari HP ini" -> "abii memakai Shota". "HP ini hilang" (khusus tampilan Shotami) TIDAK diubah, bukan rujukan ke nama fitur.
+- native/OwHp.java (judul notifikasi Shota, bukan saat Shotami aktif): "abii mencari HP ini" -> "abii memakai Shota".
+- Komentar kode (/*owHP: ...*/, // cari HP, // Nada "cari HP") dan identifier (owHpJs, owCURI, bb:'hp', aksi 'curi') sengaja TIDAK disentuh, sesuai catatan rename sebelumnya.
+- data.bin + native (karena native/ berubah, ini APK BARU, bukan update kecil). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka kedua sandi; 29 blok <script> lolos node --check. Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
+
 === 2026-12-27: GANTI NAMA: "Cari HP" -> "Shota", "Mode Dicuri" -> "Shotami" ===
 - Nama buatan user. Hanya teks yang tampil (web + notifikasi/Toast native). Nama kode (owHP, owCURI, OwHp*, bb "hp", aksi "curi") TIDAK diubah.
 

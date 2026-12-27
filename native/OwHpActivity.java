@@ -40,7 +40,7 @@ public class OwHpActivity extends Activity {
     l.setBackgroundColor(0xff13265a);
     l.setPadding(64, 64, 64, 64);
     boolean curi = OwFoto.modeCuri(this);
-    l.addView(teks(curi ? "HP ini hilang" : "abii mencari HP ini", 26));
+    l.addView(teks(curi ? "HP ini hilang" : "abii memakai Shota", 26));
     l.addView(teks(curi ? "Tolong kembalikan ke pemiliknya" : "Lokasi sedang dikirim", 16));
     if (curi && OwFoto.diizinkan(this)) l.addView(teks("Kamera aktif saat layar ini disentuh", 14));
     if (curi && OwRekam.diizinkan(this)) l.addView(teks("Suara direkam saat layar ini disentuh", 14));

@@ -191,7 +191,7 @@ public class OwHp extends Service {
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_hp")
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
     boolean curi = OwFoto.modeCuri(this);
-    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Shotami aktif" : "abii mencari HP ini")
+    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Shotami aktif" : "abii memakai Shota")
         .setContentText(curi ? "Lokasi dikirim" + (OwFoto.diizinkan(this) ? " · HP ini bisa memotret" : "") + (OwRekam.diizinkan(this) ? " · bisa merekam suara" : "") : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
         .setContentIntent(buka).setFullScreenIntent(buka, true);
