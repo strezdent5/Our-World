@@ -1,3 +1,9 @@
+=== 2026-12-27: MATIKAN SEMENTARA FITUR KUNCI APK SAAT SHOTA (native, PERLU APK BARU) ===
+- native/OwHpLain.java, fungsi kunci(): ditambah "if (true) return;" di baris paling atas, SEBELUM logika lama (tidak dihapus). Jadi overlay "HP ini hilang... Our World terkunci" (yang biasanya nutupin layar penuh saat mode Shotami/modeCuri aktif) untuk sementara tidak pernah muncul lagi.
+- Dipanggil dari MainActivity.java (2 tempat) dan OwHp.java (2 tempat) — tidak diubah, cuma kunci()-nya sendiri yang dibikin no-op.
+- Ini perubahan di native/, jadi PERLU APK BARU (bukan update data.bin). VERSION dan OTA.json tidak disentuh (biar workflow apk.yml yang urus build & update versi).
+- Untuk mengaktifkan lagi: hapus baris "if (true) return;" itu.
+
 === 2026-12-27: PENGATURAN: SEMBUNYIKAN SEMENTARA TAMPILAN FOTO BERDUA & SHOTA/SHOTAMI DI AYANGG (TANPA APK BARU) ===
 - Tujuan: tampilan Pengaturan dirapikan, desain barunya menyusul lewat GPT; sistem/logikanya TIDAK diubah, hanya disembunyikan dari tampilan.
 - Tombol "Ganti foto berdua" dan "Kecilkan / atur ulang foto berdua" disembunyikan (style="display:none") di kedua akun. "Ganti foto profil chat" tetap tampil.
