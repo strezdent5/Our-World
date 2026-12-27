@@ -1,3 +1,10 @@
+=== 2026-12-27: PENGATURAN: SEMBUNYIKAN SEMENTARA TAMPILAN FOTO BERDUA & SHOTA/SHOTAMI DI AYANGG (TANPA APK BARU) ===
+- Tujuan: tampilan Pengaturan dirapikan, desain barunya menyusul lewat GPT; sistem/logikanya TIDAK diubah, hanya disembunyikan dari tampilan.
+- Tombol "Ganti foto berdua" dan "Kecilkan / atur ulang foto berdua" disembunyikan (style="display:none") di kedua akun. "Ganti foto profil chat" tetap tampil.
+- Seluruh tampilan Shota (toggle, checklist kesiapan, tombol latihan, izin foto/suara Shotami) dibungkus dalam <div id="owHpWrap"> yang disembunyikan HANYA di sisi ayangg (WHO==1). Di sisi abii (yang mencari), tampilan "Shota ayangg" tetap ada sebagai referensi desain GPT.
+- Logika di belakang layar tidak disentuh: deteksi otomatis, cek baterai, simpan/pulihkan izin ke database (izinSimpan/izinPulihkan), semuanya tetap jalan walau tampilannya di ayangg tidak terlihat.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka dengan kedua sandi, node --check lolos. Belum diuji di HP asli; push tanpa menunggu build GitHub selesai.
+
 === 2026-12-27: SHOTA/SHOTAMI: IZIN JUGA DISIMPAN DI DATABASE (TANPA APK BARU) ===
 - Status izin Shota (boleh dicari) dan Shotami (izin foto, izin suara) di HP ayangg sekarang juga disimpan ke Firestore (dokumen izin_<ROOM>_<akun>), lewat fput yang sudah ada; sebelumnya cuma tersimpan lokal di HP (SharedPreferences). Tujuan: nanti bisa dibaca akun admin/orang tua, dan supaya tidak hilang kalau APK dihapus/pasang ulang.
 - Setiap toggle (Shota on/off, izin foto, izin suara) ikut menulis ke database (izinSimpan).
