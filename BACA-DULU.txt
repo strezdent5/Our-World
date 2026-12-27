@@ -1,3 +1,9 @@
+=== 2026-12-27: SHOTA/SHOTAMI: IZIN JUGA DISIMPAN DI DATABASE (TANPA APK BARU) ===
+- Status izin Shota (boleh dicari) dan Shotami (izin foto, izin suara) di HP ayangg sekarang juga disimpan ke Firestore (dokumen izin_<ROOM>_<akun>), lewat fput yang sudah ada; sebelumnya cuma tersimpan lokal di HP (SharedPreferences). Tujuan: nanti bisa dibaca akun admin/orang tua, dan supaya tidak hilang kalau APK dihapus/pasang ulang.
+- Setiap toggle (Shota on/off, izin foto, izin suara) ikut menulis ke database (izinSimpan).
+- Saat halaman Pengaturan dibuka dan Shota lagi mati tapi database bilang dulu pernah aktif, muncul konfirmasi sekali "Pulihkan pengaturan Our World seperti sebelum APK dipasang ulang?" (izinPulihkan); kalau ya, saklar boleh/foto/suara dinyalakan lagi. Izin OS Android (lokasi/kamera/mikrofon) tetap harus diberikan ulang manual oleh pemilik HP, tidak bisa dipulihkan dari database.
+- Hanya www/data.bin (update kecil, pakai fput/fget yang sudah ada). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka dengan kedua sandi, dan node --check lolos untuk skrip owHpJs. Belum diuji di HP asli.
+
 === 2026-12-27: GANTI NAMA "CARI HP"/"MODE DICURI" -> SHOTA/SHOTAMI: SISA YANG KELEWAT (BUTUH APK BARU) ===
 - Lanjutan rename sebelumnya yang masih menyisakan beberapa teks lama.
 - www/data.bin (halaman Pengaturan > Shota): judul toggle "Bisa dicari kalau HP hilang" -> "Bisa ditemukan lewat Shota"; teks status "Mati. Ketuk untuk mengizinkan abii mencari HP ini" -> "...mengizinkan abii memakai Shota".
