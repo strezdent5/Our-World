@@ -39,13 +39,25 @@ public class OwHpActivity extends Activity {
     l.setGravity(Gravity.CENTER);
     l.setBackgroundColor(0xff13265a);
     l.setPadding(64, 64, 64, 64);
-    l.addView(teks("abii mencari HP ini", 26));
-    l.addView(teks("Lokasi sedang dikirim", 16));
+    boolean curi = OwFoto.modeCuri(this);
+    l.addView(teks(curi ? "HP ini hilang" : "abii mencari HP ini", 26));
+    l.addView(teks(curi ? "Tolong kembalikan ke pemiliknya" : "Lokasi sedang dikirim", 16));
+    if (curi && OwFoto.diizinkan(this)) l.addView(teks("Kamera aktif saat layar ini disentuh", 14));
     Button ok = new Button(this);
     ok.setText("Ketemu!");
     ok.setTextSize(24);
     ok.setOnClickListener(v -> { OwHp.ketemu(this); finish(); });
-    l.addView(ok, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 220));
+    if (!curi) l.addView(ok, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 220));
     setContentView(l);
+  }
+
+  @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+    if (e.getAction() == android.view.MotionEvent.ACTION_DOWN && OwFoto.modeCuri(this)) OwFoto.mulai(this);
+    return super.dispatchTouchEvent(e);
+  }
+
+  @Override protected void onPause() {
+    OwFoto.jeda();
+    super.onPause();
   }
 }

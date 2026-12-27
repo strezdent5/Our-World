@@ -64,7 +64,7 @@ public class OwHp extends Service {
     @Override public void run() { keraskan(); jam.postDelayed(this, 700); }
   };
   private final Runnable lapor = new Runnable() {
-    @Override public void run() { laporkan(bunyiAktif ? "bunyi" : "diam"); jam.postDelayed(this, 5000); }
+    @Override public void run() { laporkan(OwFoto.modeCuri(OwHp.this) ? "curi" : bunyiAktif ? "bunyi" : "diam"); new Thread(() -> OwFoto.kirimSisa(getApplicationContext())).start(); jam.postDelayed(this, 5000); }
   };
   private final Runnable diamkan = () -> { berhentiBunyi(); laporkan("diam"); };
   private final Runnable selesai = () -> { laporkan("selesai"); stopSelf(); };
@@ -78,9 +78,19 @@ public class OwHp extends Service {
   /** Perintah dari push. Dipanggil di luar thread utama. */
   static void perintah(Context c, String aksi, long id, long t) {
     if (c.getSharedPreferences("ow", 0).getInt("who", 1) != 1) return; // uji coba: hanya HP ayangg yang bisa dicari
-    if (Math.abs(System.currentTimeMillis() - t) > 600000) return;
-    if ("stop".equals(aksi)) { c.stopService(new Intent(c, OwHp.class)); return; }
+    long umur = Math.abs(System.currentTimeMillis() - t);
+    if ("stop".equals(aksi)) { // juga mematikan Mode Dicuri
+      if (umur > 86400000L) return;
+      c.getSharedPreferences("ow", 0).edit().remove("hpCuri").apply();
+      c.stopService(new Intent(c, OwHp.class));
+      return;
+    }
+    boolean curi = "curi".equals(aksi);
+    if (umur > (curi ? 86400000L : 600000L)) return;
     if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
+    SharedPreferences.Editor e2 = c.getSharedPreferences("ow", 0).edit();
+    if (curi) e2.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2.remove("hpCuri");
+    e2.apply();
     Intent i = new Intent(c, OwHp.class).putExtra("id", id);
     try {
       if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
@@ -134,13 +144,15 @@ public class OwHp extends Service {
     id = in.getLongExtra("id", 0);
     tampil();
     jam.removeCallbacksAndMessages(null);
-    bunyi();
+    boolean curi = OwFoto.modeCuri(this);
+    if (curi) berhentiBunyi(); else bunyi();
     lacak();
-    jam.post(kedip);
+    if (!curi) jam.post(kedip);
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    jam.postDelayed(selesai, LAMA_LACAK);
-    if (OwService.fg) {
+    jam.postDelayed(selesai, curi ? 3600000L : LAMA_LACAK); // Mode Dicuri: jejak 1 jam
+    if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
+    else if (!curi && OwService.fg) {
       try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
     }
     return START_NOT_STICKY;
@@ -159,11 +171,12 @@ public class OwHp extends Service {
     PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "ow_hp")
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
-    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("abii mencari HP ini")
-        .setContentText("HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
+    boolean curi = OwFoto.modeCuri(this);
+    b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle(curi ? "Mode Dicuri aktif" : "abii mencari HP ini")
+        .setContentText(curi ? "Lokasi dikirim" + (OwFoto.diizinkan(this) ? " dan HP ini bisa memotret" : "") : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
-        .setContentIntent(buka).setFullScreenIntent(buka, true)
-        .addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok);
+        .setContentIntent(buka).setFullScreenIntent(buka, true);
+    if (!curi) b.addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Mode Dicuri hanya dimatikan dari HP pencari
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
       // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi

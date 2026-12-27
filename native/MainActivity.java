@@ -109,12 +109,16 @@ public class MainActivity extends BridgeActivity {
         boolean baterai = android.os.Build.VERSION.SDK_INT < 23 || pm.isIgnoringBatteryOptimizations(c.getPackageName());
         return new org.json.JSONObject().put("boleh", OwHp.boleh(c)).put("lokasi", punya("ACCESS_FINE_LOCATION"))
             .put("latar", android.os.Build.VERSION.SDK_INT < 29 || punya("ACCESS_BACKGROUND_LOCATION"))
-            .put("baterai", baterai).toString();
+            .put("baterai", baterai).put("foto", OwFoto.diizinkan(c)).put("kamera", punya("CAMERA"))
+            .put("curiLog", c.getSharedPreferences("ow", 0).getLong("hpCuriLog", 0)).toString();
       } catch (Exception e) { return ""; }
     }
     @JavascriptInterface public void hpAtur(boolean boleh) {
       c.getSharedPreferences("ow", 0).edit().putBoolean("hpBoleh", boleh).apply();
-      if (!boleh) c.stopService(new Intent(c, OwHp.class));
+      if (!boleh) {
+        c.getSharedPreferences("ow", 0).edit().remove("hpCuri").apply();
+        c.stopService(new Intent(c, OwHp.class));
+      }
     }
     @JavascriptInterface public void hpIzin() {
       final MainActivity a = (MainActivity) c;
@@ -131,6 +135,28 @@ public class MainActivity extends BridgeActivity {
           }
         } catch (Exception e) { }
       });
+    }
+    // Mode Dicuri: pemilik HP mengizinkan foto sendiri
+    @JavascriptInterface public void hpFotoAtur(boolean boleh) {
+      c.getSharedPreferences("ow", 0).edit().putBoolean("hpFoto", boleh).apply();
+      final MainActivity a = (MainActivity) c;
+      if (boleh && !punya("CAMERA"))
+        a.runOnUiThread(() -> minta(a, android.net.Uri.parse("package:" + a.getPackageName()), "CAMERA"));
+    }
+    // simpan foto bukti ke galeri (Android 10 ke atas, tanpa izin tambahan)
+    @JavascriptInterface public boolean hpSimpan(String nama, String base64) {
+      if (android.os.Build.VERSION.SDK_INT < 29) return false;
+      try {
+        android.content.ContentValues v = new android.content.ContentValues();
+        v.put("_display_name", nama);
+        v.put("mime_type", "image/jpeg");
+        v.put("relative_path", "Pictures/OurWorld Bukti");
+        android.net.Uri u = c.getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+        try (java.io.OutputStream o = c.getContentResolver().openOutputStream(u)) {
+          o.write(android.util.Base64.decode(base64, android.util.Base64.DEFAULT));
+        }
+        return true;
+      } catch (Exception e) { return false; }
     }
     // owHP2: latihan lokal (bunyi+getar+senter 5 detik, tanpa internet/RTDB) supaya ayangg bisa coba sendiri
     @JavascriptInterface public void hpLatihan() {
@@ -421,6 +447,7 @@ public class MainActivity extends BridgeActivity {
     super.onResume();
     OwService.fg = true;
     Updater.cur = this;
+    OwFoto.mulai(this);
     ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(2);
     OwCall.cancel(this);
     Updater.resync();
@@ -472,6 +499,7 @@ public class MainActivity extends BridgeActivity {
   @Override public void onPause() {
     OwService.fg = false;
     Updater.cur = null;
+    OwFoto.jeda();
     super.onPause();
   }
 }

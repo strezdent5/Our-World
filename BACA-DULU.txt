@@ -1,3 +1,10 @@
+=== 2026-12-27: CARI HP TAHAP 3: MODE DICURI + 10 FOTO (APK BARU) ===
+- abii: di layar Cari HP, Mode Dicuri (password ayangg dicek ke slot 0 data.bin), push {bb:'hp',a:'curi'|'stop'}; foto tampil di situ, ketuk = simpan ke galeri.
+- ayangg: harus menyalakan "Bisa dicari" + "Izinkan foto saat Mode Dicuri". Mode: tanpa bunyi/senter, notifikasi terlihat, berlaku 24 jam.
+- native/OwFoto.java: 10 foto depan/belakang bergantian, hanya saat aplikasi tampil atau layar Mode Dicuri disentuh; terenkripsi ke hp_ROOM_1_f0..f9, yang gagal dikirim ulang. Kode /*owCURI*/.
+- Belum ada: rekaman suara, kunci Our World, jejak lokasi tersimpan, jarak suara.
+- data.bin + native. Alur web diuji di Chromium dengan data tiruan; Java belum dikompilasi; belum diuji di HP asli.
+
 === 2026-12-27: CARI HP TAHAP 2: OTOMATIS (CEK KESIAPAN + LATIHAN + BATERAI) (APK BARU) ===
 - Pengaturan ayangg: kotak checklist kesiapan (lokasi, lokasi latar, baterai tidak dibatasi) + tombol "Coba bunyi, getar & senter" (latihan 5 detik lokal, tanpa internet/RTDB).
 - Native: MainActivity.hpStatus() tambah field "baterai" (isIgnoringBatteryOptimizations); hpIzin() juga buka halaman "Abaikan optimisasi baterai" kalau itu yang belum; hpLatihan()/battLevel()/battSimpanLokasi() bridge baru; OwHp aksi ow.LATIHAN; OwHp.simpanBaterai() (lokasi terakhir yang sudah diketahui Android, tanpa GPS baru).
