@@ -1,3 +1,13 @@
+=== 2026-12-28: DUNGEON BERDUA - PERBAIKAN PATAH-PATAH DI HP YANG JOIN (update kecil) ===
+- Keluhan: saat main berdua, HP yang buat ruang ("saya") lancar, tapi HP yang join ("pasangan") lihat gerakan patah-patah (musuh, avatar host, dll).
+- Sebab: HP host mengirim snapshot posisi lewat data channel cuma ~20x/detik (tiap 50ms) lewat channel unreliable+unordered; HP yang join langsung mengganti seluruh state (G) tiap paket datang tanpa interpolasi sama sekali, jadi posisi musuh & avatar host "diam" lalu melompat tiap 50ms (terlihat 60fps di layar). Kode prediksi gerakan sendiri (prediksi()) sudah menghaluskan avatar milik sendiri, tapi tidak untuk musuh/avatar lawan.
+- Bug tambahan di HP host: baris di langkah() yang mengoreksi posisi avatar pasangan (`batas(p,rem.px,rem.py)`) menimpa PAKSA posisi tiap frame ke nilai lama, membatalkan gerakan halus yang baru saja dihitung — ikut diperbaiki jadi mengejar posisi secara halus (lerp), bukan snap.
+- Perbaikan (native/ tidak disentuh, hanya www/data.bin):
+  1) HP yang join: cache posisi musuh (dispE/tgtE per id) & avatar host (dispP/tgtP) dihaluskan tiap frame (halusKan(), rate ~14/detik) menuju posisi terakhir yang diterima, bukan loncat langsung. Direset saat ganti ruang/level atau saat sambungan ulang.
+  2) HP host: koreksi posisi avatar pasangan di langkah() diganti dari snap paksa jadi kejar halus (lerp) dengan rate yang sama.
+- Peluru (G.b/G.eb) tidak diubah karena sudah diekstrapolasi tiap frame lewat kecepatan (vx,vy) di prediksi(), jadi sudah halus.
+- Hanya www/data.bin (update kecil, tidak perlu APK baru). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka kedua sandi, node --check lolos. Belum diuji sambungan asli 2 HP — logika diverifikasi lewat pembacaan kode manual dan cek sintaks.
+
 === 2026-12-28: PERBAIKAN - IZIN TIDAK TERSIMPAN KE DATABASE KARENA TOGGLE SHOTA SUDAH DISEMBUNYIKAN (update kecil) ===
 - Bug: izinSimpan() cuma dipanggil dari onclick toggle Shota/izin foto/izin suara. Setelah tampilan Shota disembunyikan di HP ayangg (commit sebelumnya), toggle itu tidak bisa diklik lagi sama sekali, jadi izinSimpan() tidak pernah jalan lagi -> dokumen izin_<ROOM>_<WHO> di database tidak pernah ter-update -> izinPulihkan() tidak pernah punya apa pun untuk dipulihkan, konfirmasi "Pulihkan pengaturan Our World..." tidak pernah muncul.
 - Perbaikan: izinSimpan() sekarang juga dipanggil otomatis setiap kali halaman Pengaturan dibuka (tidak cuma saat toggle diklik), jadi status tetap tersinkron ke database walau tampilannya tersembunyi.
