@@ -1,3 +1,9 @@
+=== 2026-12-28: SEMENTARA MUNCULKAN TOGGLE SHOTA SAMPAI TERSIMPAN, LALU SEMBUNYIKAN LAGI (update kecil) ===
+- Keluhan: toggle Shota di Pengaturan HP ayangg sudah disembunyikan sejak update desain sebelumnya (owHpSembunyi), jadi tidak bisa diaktifkan sama sekali, status di database selalu mati, konfirmasi pemulihan tidak pernah ada yang bisa dipulihkan.
+- Perbaikan (sementara, atas permintaan): toggle Shota ditampilkan lagi di HP ayangg SAMPAI status aktif berhasil tersimpan ke database (izinSimpan sukses dengan boleh:true), lalu otomatis disembunyikan lagi sendiri (ditandai di HP, tidak muncul lagi walau buka-tutup app). Kalau sudah pernah aktif dari sebelumnya, langsung tersembunyi juga.
+- Nanti kalau desain GPT sudah jadi dan dikirim, toggle sementara ini diganti desain barunya.
+- Hanya www/data.bin. Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi, 29 blok node --check lolos, diuji logika tampil/sembunyi dengan tiruan di node. Belum diuji di HP asli.
+
 === 2026-12-28: PERBAIKAN - SIMPANAN IZIN TIDAK TERTIMPA "MATI" (update kecil) ===
 - Sebab: saat dimuat, izinSimpan() tetap menulis boleh:false walau pembacaan gagal (sinyal putus/timeout), sehingga simpanan lama boleh:true hilang dan konfirmasi pemulihan tidak bisa muncul lagi.
 - Perbaikan: saat dimuat, status hanya disimpan kalau izin sedang aktif. Mematikan lewat tombol tetap tersimpan.
