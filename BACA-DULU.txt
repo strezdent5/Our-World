@@ -1,3 +1,8 @@
+=== 2026-12-28: DUNGEON BERDUA: DESAIN MONSTER BARU + TANGAN SAAT MENYERANG ===
+- gMusuh: semua monster dan bos digambar ulang (bervolume, mata dan taring lebih jelas; bos bermahkota, bertanduk, berzirah).
+- Lengan berkepalan: diangkat saat ancang-ancang, menghantam saat menyerang, menjulur saat menyeruduk; satu kaki terangkat lalu menghentak. HP, damage, ukuran, dan waktu serangan tidak berubah.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium mode sendiri; belum di HP asli dan belum berdua.
+
 === 2026-12-28: DUNGEON BERDUA: GAYA DUNIA BARU (ARENA CERAH) ===
 - Hanya gambar dunianya (latarPeta + warna latar/kabut/vinyet di blok /*owLBR*/): rumput cerah, jalan batu, tebing membulat, air di sekeliling, pohon rimbun, batu, kristal. Peta, karakter, dan cara main tidak berubah.
 - Ruang licin tetap terlihat es, ruang berduri tetap berlantai tanah kemerahan.
