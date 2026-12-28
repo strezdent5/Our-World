@@ -1,3 +1,9 @@
+=== 2026-12-28: PERBAIKAN - SIMPANAN IZIN TIDAK TERTIMPA "MATI" (update kecil) ===
+- Sebab: saat dimuat, izinSimpan() tetap menulis boleh:false walau pembacaan gagal (sinyal putus/timeout), sehingga simpanan lama boleh:true hilang dan konfirmasi pemulihan tidak bisa muncul lagi.
+- Perbaikan: saat dimuat, status hanya disimpan kalau izin sedang aktif. Mematikan lewat tombol tetap tersimpan.
+- Simpanan yang sudah terlanjur tertimpa: aktifkan ulang Shota sekali di HP ayangg.
+- Hanya www/data.bin. Belum diuji di HP.
+
 === 2026-12-28: PERBAIKAN - KONFIRMASI PEMULIHAN TIDAK PERNAH MUNCUL SAMA SEKALI (update kecil) ===
 - Keluhan: setelah perbaikan sebelumnya (commit eedbcf0, izinSimpan() otomatis saat Pengaturan dibuka) dan perbaikan per-akun (commit fb29785), konfirmasi "Pulihkan pengaturan Our World..." tetap tidak pernah muncul sama sekali walau sudah update.
 - Sebab: di baris inisialisasi, izinSimpan() (menulis status SEKARANG ke database) dipanggil SEBELUM izinPulihkan() (membaca status LAMA dari database untuk ditawarkan pemulihan) — izinSimpan();izinPulihkan();. Keduanya async dan tidak saling menunggu, dan izinSimpan() dipanggil lebih dulu, jadi permintaan tulis "boleh:false" (status setelah pasang ulang APK) ke database hampir selalu sampai duluan dan menimpa nilai lama "boleh:true" SEBELUM izinPulihkan() sempat membacanya. Akibatnya izinPulihkan() selalu membaca boleh:false, dan konfirmasi tidak pernah dianggap ada yang bisa dipulihkan.
