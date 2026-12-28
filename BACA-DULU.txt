@@ -1,3 +1,8 @@
+=== 2026-12-28: PERBAIKAN - IZIN TIDAK TERSIMPAN KE DATABASE KARENA TOGGLE SHOTA SUDAH DISEMBUNYIKAN (update kecil) ===
+- Bug: izinSimpan() cuma dipanggil dari onclick toggle Shota/izin foto/izin suara. Setelah tampilan Shota disembunyikan di HP ayangg (commit sebelumnya), toggle itu tidak bisa diklik lagi sama sekali, jadi izinSimpan() tidak pernah jalan lagi -> dokumen izin_<ROOM>_<WHO> di database tidak pernah ter-update -> izinPulihkan() tidak pernah punya apa pun untuk dipulihkan, konfirmasi "Pulihkan pengaturan Our World..." tidak pernah muncul.
+- Perbaikan: izinSimpan() sekarang juga dipanggil otomatis setiap kali halaman Pengaturan dibuka (tidak cuma saat toggle diklik), jadi status tetap tersinkron ke database walau tampilannya tersembunyi.
+- Hanya www/data.bin (update kecil, tidak perlu APK baru). Byte 0-151 dipertahankan, lolos uji buka kedua sandi, node --check lolos.
+
 === 2026-12-28: TOMBOL BARU "REKAM VIDEO" & "REKAM SUARA" 1 KLIK, DURASI/KAMERA MANUAL, TANPA PASSWORD, DIAM-DIAM (native, PERLU APK BARU) ===
 - Layar pencarian di HP abii nambah 2 blok baru di bawah "Ambil foto":
   1) "Rekam video" - abii isi durasi (1-60 detik) & pilih kamera (depan/belakang) manual, tekan tombol, HP ayangg langsung rekam video (dengan audio) sesuai pilihan, diam-diam, tanpa password, ayangg tidak diberi tahu. Video tampil otomatis begitu diterima.
