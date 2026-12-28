@@ -108,6 +108,66 @@ class OwRekam {
     } catch (Exception e) { }
   }
 
+  // ---------- owSUARA1 (2026-12-28): tombol "Rekam suara" 1 klik, durasi dipilih manual, tanpa password, diam-diam ----------
+  private static MediaRecorder rekamSatu; // state terpisah dari 'rekam' (Shotami), supaya tombol "stop" Shota tidak saling ganggu
+
+  static void sekali(Context c, int detik) {
+    if (rekamSatu != null || !diizinkan(c) || !OwHp.punya(c, "RECORD_AUDIO")) return;
+    final int dtk = Math.max(1, Math.min(120, detik <= 0 ? 10 : detik)); // batas aman 1-120 detik
+    try {
+      File f = new File(c.getCacheDir(), "hpsuara1.m4a");
+      rekamSatu = new MediaRecorder();
+      rekamSatu.setAudioSource(MediaRecorder.AudioSource.MIC);
+      rekamSatu.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+      rekamSatu.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+      rekamSatu.setAudioSamplingRate(22050);
+      rekamSatu.setAudioEncodingBitRate(32000);
+      rekamSatu.setOutputFile(f.getAbsolutePath());
+      rekamSatu.prepare();
+      rekamSatu.start();
+      final long awal = System.currentTimeMillis();
+      jam.postDelayed(() -> selesaiSatu(c, f, awal), dtk * 1000L);
+    } catch (Exception e) {
+      try { rekamSatu.release(); } catch (Exception x) { }
+      rekamSatu = null;
+    }
+  }
+
+  private static void selesaiSatu(Context c, File f, long awal) {
+    if (rekamSatu == null) return;
+    boolean jadi = true;
+    try { rekamSatu.stop(); } catch (Exception e) { jadi = false; }
+    try { rekamSatu.release(); } catch (Exception e) { }
+    rekamSatu = null;
+    long detik = Math.max(1, (System.currentTimeMillis() - awal) / 1000);
+    if (!jadi || !f.exists()) { f.delete(); return; }
+    new Thread(() -> { simpanSatu(c, awal, detik, f); kirimSatu(c); }).start();
+  }
+
+  private static void simpanSatu(Context c, long t, long detik, File asli) {
+    try {
+      String mk = prefs(c).getString("mk", null);
+      if (mk == null || !asli.exists()) return;
+      JSONObject o = new JSONObject().put("t", t).put("detik", detik)
+          .put("au", Base64.encodeToString(baca(asli), Base64.NO_WRAP));
+      String d = OwService.encLive(new SecretKeySpec(Base64.decode(mk, Base64.DEFAULT), "AES"), o);
+      try (FileOutputStream out = new FileOutputStream(new File(c.getFilesDir(), "hpsuara1_kirim"))) {
+        out.write(d.getBytes("UTF-8"));
+      }
+      asli.delete();
+    } catch (Exception e) { }
+  }
+
+  static void kirimSatu(Context c) {
+    synchronized (KIRIM) { try {
+      String mk = prefs(c).getString("mk", null);
+      File f = new File(c.getFilesDir(), "hpsuara1_kirim");
+      if (mk == null || !f.exists()) return;
+      String doc = "hp_" + OwService.room(mk) + "_" + prefs(c).getInt("who", 1) + "_s1";
+      if (OwService.rtdbPut(doc, new String(baca(f), "UTF-8"))) f.delete();
+    } catch (Exception e) { } }
+  }
+
   // Yang belum terkirim disimpan terenkripsi dan dicoba lagi.
   static void kirimSisa(Context c) {
     synchronized (KIRIM) {

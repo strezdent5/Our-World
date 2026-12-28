@@ -49,7 +49,8 @@ public class OwHp extends Service {
   private LocationManager lm;
   private Location posisi;
   private String kamera;
-  private boolean senterNyala, bunyiAktif, modeFoto1; // owFOTO1 (2026-12-28)
+  private boolean senterNyala, bunyiAktif, modeFoto1, modeVideo, modeSuara1; // owFOTO1/owVIDEO/owSUARA1 (2026-12-28)
+  private int diamDetik; private boolean diamDepan;
   private long id;
   private final Handler jam = new Handler(Looper.getMainLooper());
   private final ExecutorService kirim = Executors.newSingleThreadExecutor();
@@ -69,8 +70,12 @@ public class OwHp extends Service {
   private final Runnable lapor = new Runnable() {
     @Override public void run() {
       boolean curiSkrg = OwFoto.modeCuri(OwHp.this), lokasiSkrg = modeLokasi(OwHp.this);
-      laporkan(curiSkrg ? "curi" : lokasiSkrg ? "lokasi" : modeFoto1 ? "foto1" : bunyiAktif ? "bunyi" : "diam");
-      new Thread(() -> { OwFoto.kirimSisa(getApplicationContext()); OwFoto.kirimSatu(getApplicationContext()); OwRekam.kirimSisa(getApplicationContext()); }).start();
+      laporkan(curiSkrg ? "curi" : lokasiSkrg ? "lokasi" : modeFoto1 ? "foto1" : modeVideo ? "video" : modeSuara1 ? "suara1" : bunyiAktif ? "bunyi" : "diam");
+      new Thread(() -> {
+        OwFoto.kirimSisa(getApplicationContext()); OwFoto.kirimSatu(getApplicationContext());
+        OwRekam.kirimSisa(getApplicationContext()); OwRekam.kirimSatu(getApplicationContext());
+        OwVideo.kirimSisa(getApplicationContext());
+      }).start();
       jam.postDelayed(this, (curiSkrg || lokasiSkrg) ? 20000 : 5000);
     }
   };
@@ -89,11 +94,13 @@ public class OwHp extends Service {
     return Build.VERSION.SDK_INT < 23 || c.checkSelfPermission("android.permission." + izin) == PackageManager.PERMISSION_GRANTED;
   }
 
-  /** Perintah dari push. Dipanggil di luar thread utama. */
-  static void perintah(Context c, String aksi, long id, long t) {
+  /** Perintah dari push. Dipanggil di luar thread utama. isi = payload JSON push yang sudah didekripsi. */
+  static void perintah(Context c, JSONObject isi) {
+    String aksi = isi.optString("a");
+    long id = isi.optLong("id", 0), t = isi.optLong("t", 0);
     if (c.getSharedPreferences("ow", 0).getInt("who", 1) != 1) return; // uji coba: hanya HP ayangg yang bisa dicari
     long umur = Math.abs(System.currentTimeMillis() - t);
-    if ("stop".equals(aksi)) { // juga mematikan Shotami dan "Lihat lokasi"
+    if ("stop".equals(aksi)) { // juga mematikan Shotami, "Lihat lokasi", video, dan rekam suara 1 klik
       if (umur > 86400000L) return;
       c.getSharedPreferences("ow", 0).edit().remove("hpCuri").remove("hpLok").apply();
       new android.os.Handler(Looper.getMainLooper()).post(() -> OwRekam.selesai(c.getApplicationContext()));
@@ -106,17 +113,24 @@ public class OwHp extends Service {
     boolean lokasi = "lokasi".equals(aksi);
     // owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari Shotami (curi).
     boolean foto1 = "foto1".equals(aksi);
+    // owVIDEO/owSUARA1 (2026-12-28): tombol video & rekam suara 1 klik, durasi & kamera (video) dipilih manual, tanpa password, diam-diam.
+    boolean video = "video".equals(aksi);
+    boolean suara1 = "suara1".equals(aksi);
+    int detik = isi.optInt("detik", 0);
+    boolean depan = isi.optBoolean("depan", false);
+    boolean diam4 = curi || lokasi || foto1 || video || suara1;
     if (umur > 86400000L) return;
     // perintah baru sampai setelah HP ini lama offline: beri tahu pencari
     if (umur > 120000L && boleh(c)) try { OwHpLain.push(c, new JSONObject().put("bb", "online")); } catch (Exception e) { }
-    if (!curi && !lokasi && !foto1 && umur > 600000L) { if (boleh(c)) simpanBaterai(c); return; }
+    if (!diam4 && umur > 600000L) { if (boleh(c)) simpanBaterai(c); return; }
     if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
     SharedPreferences.Editor e2 = c.getSharedPreferences("ow", 0).edit();
     if (curi) e2.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2.remove("hpCuri");
     if (lokasi) e2.putLong("hpLok", id); else e2.remove("hpLok");
     e2.apply();
     OwHpLain.kunci(Updater.cur);
-    Intent i = new Intent(c, OwHp.class).putExtra("id", id).putExtra("foto1", foto1);
+    Intent i = new Intent(c, OwHp.class).putExtra("id", id).putExtra("foto1", foto1)
+        .putExtra("video", video).putExtra("suara1", suara1).putExtra("detik", detik).putExtra("depan", depan);
     try {
       if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
     } catch (Exception e) { tulis(c, isi(c, id, "ditolak", null)); }
@@ -168,29 +182,37 @@ public class OwHp extends Service {
     }
     id = in.getLongExtra("id", 0);
     modeFoto1 = in.getBooleanExtra("foto1", false); // owFOTO1 (2026-12-28): 1 klik = 1 foto depan + 1 belakang, diam-diam
+    // owVIDEO/owSUARA1 (2026-12-28): tombol video & rekam suara 1 klik, durasi & kamera (video) dipilih manual dari HP abii, diam-diam
+    modeVideo = in.getBooleanExtra("video", false);
+    modeSuara1 = in.getBooleanExtra("suara1", false);
+    diamDetik = in.getIntExtra("detik", 0);
+    diamDepan = in.getBooleanExtra("depan", false);
     tampil();
     jam.removeCallbacksAndMessages(null);
     boolean curi = OwFoto.modeCuri(this);
     boolean lokasi = modeLokasi(this); // owLOKASI (2026-12-28): cuma lokasi, diam-diam, tanpa bunyi/getar/senter/suara/layar
-    boolean diamDiam = curi || lokasi || modeFoto1;
+    boolean diamDiam = curi || lokasi || modeFoto1 || modeVideo || modeSuara1;
     if (diamDiam) berhentiBunyi(); else bunyi();
     lacak();
     OwHpLain.sensorMulai(this);
     if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
+    if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
+    if (modeSuara1) OwRekam.sekali(this, diamDetik);
     if (!diamDiam) { jam.post(kedip); OwHpLain.siarMulai(this); ambilSuara(); }
     else {
       OwHpLain.siarStop();
       try { // jejak tetap tercatat walau layar mati
         if (bangun == null || !bangun.isHeld()) {
           bangun = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ourworld:hp");
-          bangun.acquire(curi ? 6 * 3600000L : LAMA_LACAK + 60000L);
+          bangun.acquire(curi ? 6 * 3600000L : (modeVideo || modeSuara1) ? Math.max(1, diamDetik) * 1000L + 60000L : LAMA_LACAK + 60000L);
         }
       } catch (Exception e) { }
     }
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    // Shotami: jejak 6 jam; foto 1 klik saja (tanpa lokasi/curi): 30 detik, cukup utk ambil+kirim 2 foto; "Lihat lokasi" & biasa: 10 menit
-    jam.postDelayed(selesai, curi ? 6 * 3600000L : (modeFoto1 && !lokasi) ? 30000L : LAMA_LACAK);
+    // Shotami: jejak 6 jam; foto 1 klik: 30 detik; video/suara 1 klik: durasi manual + waktu kirim; "Lihat lokasi" & biasa: 10 menit
+    long lamaDiam = (modeFoto1 && !lokasi) ? 30000L : (modeVideo || modeSuara1) ? Math.max(1, diamDetik) * 1000L + 30000L : LAMA_LACAK;
+    jam.postDelayed(selesai, curi ? 6 * 3600000L : lamaDiam);
     if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
     else if (!diamDiam && OwService.fg) {
       try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
@@ -200,7 +222,7 @@ public class OwHp extends Service {
 
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-    boolean diamDiam = OwFoto.modeCuri(this) || modeLokasi(this) || modeFoto1; // Shotami, "Lihat lokasi", atau foto 1 klik: semuanya senyap
+    boolean diamDiam = OwFoto.modeCuri(this) || modeLokasi(this) || modeFoto1 || modeVideo || modeSuara1; // semuanya senyap
     // TODO 2026-12-27: desain notifikasi Shotami/"Lihat lokasi" disamarkan sementara (netral, tanpa pop-up) sambil menunggu desain baru dari GPT
     String chanId = diamDiam ? "ow_hp_s" : "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
