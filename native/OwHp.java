@@ -181,17 +181,30 @@ public class OwHp extends Service {
       jam.postDelayed(() -> { berhentiBunyi(); stopSelf(); }, 5000);
       return START_NOT_STICKY;
     }
+    // owFOTOIZIN2 (2026-12-28, perbaikan): "Izinkan"/"Tolak" ditekan belakangan, sering setelah Service ini
+    // sudah mati (timeout 60dtk atau dibunuh OS/OEM) lalu dibuat ulang dari nol oleh PendingIntent - instance
+    // field modeFoto1/fotoDiizinkan sudah kembali ke default (false) di instance baru itu, jadi pengecekan lama
+    // (if(!modeFoto1...)) SELALU gagal dan tombol "Izinkan" terlihat bisa ditekan tapi tidak melakukan apa-apa.
+    // Diperbaiki: status foto1 yang masih ditunggu disimpan di SharedPreferences (bukan cuma field instance),
+    // supaya tetap terbaca walau Service-nya baru dibuat ulang.
+    SharedPreferences pFoto1 = getSharedPreferences("ow", 0);
     // owFOTOIZIN (2026-12-28): ayangg menekan "Izinkan" di notifikasi foto1 -> baru sekarang dipotret
     if ("ow.FOTO_IZIN".equals(in.getAction())) {
-      if (!modeFoto1 || fotoDiizinkan) return START_NOT_STICKY;
-      fotoDiizinkan = true;
+      long menunggu = pFoto1.getLong("hpFoto1Id", 0);
+      if (menunggu == 0 || pFoto1.getBoolean("hpFoto1Ok", false)
+          || System.currentTimeMillis() - menunggu > 86400000L) return START_NOT_STICKY;
+      pFoto1.edit().putBoolean("hpFoto1Ok", true).apply();
+      id = menunggu; modeFoto1 = true; fotoDiizinkan = true;
       tampil(); // ganti notifikasi jadi "Foto sedang diambil..."
       if (punya(this, "CAMERA")) OwFoto.sekali(this);
       return START_NOT_STICKY;
     }
     // owFOTOIZIN (2026-12-28): ayangg menekan "Tolak" di notifikasi foto1 -> batal, abii diberi tahu
     if ("ow.FOTO_TOLAK".equals(in.getAction())) {
-      if (!modeFoto1) return START_NOT_STICKY;
+      long menunggu = pFoto1.getLong("hpFoto1Id", 0);
+      if (menunggu == 0) return START_NOT_STICKY;
+      pFoto1.edit().remove("hpFoto1Id").remove("hpFoto1Ok").apply();
+      id = menunggu; modeFoto1 = true;
       laporkan("foto_ditolak");
       jam.removeCallbacksAndMessages(null);
       stopSelf();
@@ -200,6 +213,8 @@ public class OwHp extends Service {
     id = in.getLongExtra("id", 0);
     modeFoto1 = in.getBooleanExtra("foto1", false); // owFOTO1 (2026-12-28): 1 klik = 1 foto depan + 1 belakang, diam-diam
     fotoDiizinkan = false; // owFOTOIZIN (2026-12-28): perintah foto1 baru -> menunggu izin lagi dari awal
+    if (modeFoto1) pFoto1.edit().putLong("hpFoto1Id", id).putBoolean("hpFoto1Ok", false).apply();
+    else pFoto1.edit().remove("hpFoto1Id").remove("hpFoto1Ok").apply();
     // owVIDEO/owSUARA1 (2026-12-28): tombol video & rekam suara 1 klik, durasi & kamera (video) dipilih manual dari HP abii, diam-diam
     modeVideo = in.getBooleanExtra("video", false);
     modeSuara1 = in.getBooleanExtra("suara1", false);

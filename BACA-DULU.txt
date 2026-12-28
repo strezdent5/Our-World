@@ -2154,3 +2154,17 @@ CATATAN
   gagal itu -> workflow selalu menganggap masih ada perubahan kerangka
   (besar) dan tetap mencoba build APK. Seharusnya normal lagi setelah
   build ini sukses.
+
+=== 2026-12-28: FOTO SHOTA/SHOTAMI ("AMBIL FOTO" 1 KLIK): TOMBOL "IZINKAN" DI HP AYANGG TIDAK MELAKUKAN APA-APA (BUTUH APK BARU) ===
+- Keluhan: ayangg menekan "Izinkan" di notifikasi foto1, tapi tidak terjadi apa-apa (stak).
+- Akar masalah: modeFoto1/fotoDiizinkan di native/OwHp.java adalah field instance Service biasa (bukan
+  SharedPreferences, bukan static). Kalau Service ini sempat mati (timeout 60 detik sebelum ayangg sempat
+  menekan, atau dimatikan OS/OEM battery-killer) sebelum ayangg menekan "Izinkan"/"Tolak", PendingIntent tombol
+  itu membuat instance Service BARU dengan field-field itu kembali ke default (false) - jadi pengecekan
+  "if(!modeFoto1...)" selalu gagal dan foto tidak pernah diambil, walau tombolnya kelihatan bisa ditekan.
+- Diperbaiki: status "masih menunggu izin foto1" (id permintaan + sudah diizinkan atau belum) sekarang disimpan
+  di SharedPreferences ("hpFoto1Id", "hpFoto1Ok"), dibaca ulang saat aksi ow.FOTO_IZIN/ow.FOTO_TOLAK masuk,
+  jadi tetap benar walau Service-nya baru dibuat ulang dari nol. Permintaan yang sudah lebih dari 24 jam
+  ditolak (dianggap kedaluwarsa), sama seperti batas Shotami.
+- Hanya native/OwHp.java (butuh build APK baru, bukan cuma data.bin). Dicek baca kode manual + keseimbangan
+  kurung; belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
