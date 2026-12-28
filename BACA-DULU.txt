@@ -1,3 +1,10 @@
+=== 2026-12-28: PERBAIKAN - KONFIRMASI PEMULIHAN TIDAK IKUT GANTI AKUN (update kecil) ===
+- Keluhan: konfirmasi "Pulihkan pengaturan Our World seperti sebelum APK dipasang ulang?" seharusnya cuma muncul setelah APK dipasang ulang ATAU setelah ganti akun, bukan dicek ulang terus-menerus.
+- Sebab: penanda localStorage.owIzinTawar yang mencegah konfirmasi muncul berkali-kali bersifat GLOBAL di HP (satu nilai untuk semua akun). Setelah konfirmasi pernah tampil sekali untuk satu akun, penanda ini tersimpan selamanya di HP dan tidak ikut terhapus kalau cuma ganti akun (tanpa pasang ulang APK) -> akun baru tidak pernah ditawari pemulihan walau datanya ada di database.
+- Perbaikan (izinPulihkan(), hanya www/data.bin): penanda diganti jadi per-akun, localStorage['owIzinTawar_'+ROOM] (bukan localStorage.owIzinTawar global). Jadi tiap ROOM/akun dicek dan ditandai sendiri-sendiri; pasang ulang APK tetap membersihkan semua penanda (localStorage ikut terhapus), ganti akun ke ROOM yang belum pernah ditawari pemulihan tetap akan dicek.
+- Logika lama lainnya (izinSimpan() otomatis saat halaman Pengaturan dimuat, dari commit eedbcf0) tidak diubah.
+- Hanya www/data.bin (update kecil, tidak perlu APK baru). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka dengan kedua sandi, 29 blok <script> lolos node --check. Belum diuji di HP asli dengan skenario ganti akun sungguhan.
+
 === 2026-12-28: BRUM BRUM: UBIN PETA DISIMPAN DI HP (HEMAT KUOTA) (update kecil) ===
 - Keluhan: tiap peta brum brum dibuka, HP selalu minta ulang gambar peta ("ubin") dari internet walau jalan yang sama sudah pernah dilihat sebelumnya, bikin kuota data habis.
 - Perbaikan (fungsi pasangUbin, hanya www/data.bin): ditambah fungsi cTL() yang membungkus L.tileLayer() khusus untuk peta navigasi brum brum (bmMap). Setiap ubin yang mau ditampilkan dicek dulu ke Cache Storage browser (nama cache 'owUbinV1'):
