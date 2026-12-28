@@ -16,11 +16,7 @@ import java.io.FileOutputStream;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/**
- * owVIDEO (2026-12-28): tombol "Rekam video" 1 klik, durasi & kamera dipilih manual dari HP abii,
- * tanpa password, diam-diam (ayangg tidak diberi tahu). Terpisah dari Shotami.
- * Durasi dibatasi 1-60 detik (batas aman supaya ukuran video & waktu kirim tetap wajar).
- */
+
 @SuppressWarnings("deprecation")
 class OwVideo {
   private static final Object KIRIM = new Object();
