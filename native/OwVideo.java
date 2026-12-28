@@ -46,6 +46,8 @@ class OwVideo {
       }
       if (pilih < 0) return;
       cam = Camera.open(pilih);
+      cam.setPreviewTexture(new SurfaceTexture(0));
+      cam.startPreview();
       cam.unlock();
       rec = new MediaRecorder();
       rec.setCamera(cam);
@@ -56,7 +58,6 @@ class OwVideo {
           : CamcorderProfile.get(pilih, CamcorderProfile.QUALITY_LOW);
       rec.setProfile(prof);
       rec.setOutputFile(f.getAbsolutePath());
-      rec.setPreviewTexture(new SurfaceTexture(0));
       rec.setOrientationHint(info.orientation);
       rec.prepare();
       rec.start();
