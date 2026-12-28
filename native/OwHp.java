@@ -222,12 +222,13 @@ public class OwHp extends Service {
 
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-    boolean diamDiam = OwFoto.modeCuri(this) || modeLokasi(this) || modeFoto1 || modeVideo || modeSuara1; // semuanya senyap
-    // TODO 2026-12-27: desain notifikasi Shotami/"Lihat lokasi" disamarkan sementara (netral, tanpa pop-up) sambil menunggu desain baru dari GPT
-    String chanId = diamDiam ? "ow_hp_s" : "ow_hp";
+    boolean curi = OwFoto.modeCuri(this), lokasi = modeLokasi(this);
+    // owJUJUR (2026-12-28): semua mode (Shota biasa, Shotami, Lihat lokasi, foto/video/suara 1 klik) sekarang
+    // memakai notifikasi yang SAMA: tampil penuh (full-screen), importance TINGGI, judul & isi JUJUR sesuai
+    // yang sedang terjadi, dan tombol "Ketemu!"/"Mengerti" - tidak ada lagi versi senyap/disamarkan.
+    String chanId = "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
-      NotificationChannel ch = new NotificationChannel(chanId, "Shota",
-          diamDiam ? NotificationManager.IMPORTANCE_LOW : NotificationManager.IMPORTANCE_HIGH);
+      NotificationChannel ch = new NotificationChannel(chanId, "Shota", NotificationManager.IMPORTANCE_HIGH);
       ch.setSound(null, null);
       nm.createNotificationChannel(ch);
     }
@@ -236,12 +237,18 @@ public class OwHp extends Service {
         new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), tanda);
     PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, chanId)
-        : new Notification.Builder(this).setPriority(diamDiam ? Notification.PRIORITY_LOW : Notification.PRIORITY_MAX);
+        : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
+    String isi = curi ? "Shotami aktif: kamera dan mikrofon HP ini bisa diambil dari jarak jauh"
+        : lokasi ? "Lokasi HP ini sedang dilihat"
+        : modeFoto1 ? "Foto sedang diambil dari kamera depan dan belakang"
+        : modeVideo ? "Video sedang direkam dari HP ini"
+        : modeSuara1 ? "Suara sedang direkam dari HP ini"
+        : "HP berbunyi dan lokasinya sedang dikirim";
     b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("Our World")
-        .setContentText(diamDiam ? "Sinkronisasi berjalan" : "HP berbunyi dan lokasinya sedang dikirim").setCategory(Notification.CATEGORY_ALARM)
+        .setContentText(isi).setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
-        .setContentIntent(buka);
-    if (!diamDiam) b.setFullScreenIntent(buka, true).addAction(android.R.drawable.ic_lock_silent_mode, "Ketemu!", ok); // Shotami/"Lihat lokasi" hanya dimatikan dari HP pencari
+        .setContentIntent(buka)
+        .setFullScreenIntent(buka, true).addAction(android.R.drawable.ic_lock_silent_mode, "Mengerti", ok); // hanya dimatikan dari HP pencari
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
       // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi

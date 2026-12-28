@@ -218,7 +218,8 @@ class OwHpLain {
 
   // ---------- kunci Our World selama Shotami ----------
   static void kunci(final Activity a) {
-    if (true) return; // TODO 2026-12-27: fitur kunci APK dimatikan sementara atas permintaan, logikanya tidak dihapus
+    // owJUJUR (2026-12-28): diaktifkan lagi - saat Shotami aktif, HP ayangg menampilkan layar penuh ini
+    // (jujur, tidak bisa ditutup diam-diam) supaya pemiliknya tahu kamera/mikrofon sedang dipakai.
     if (a == null) return;
     a.runOnUiThread(() -> {
       ViewGroup akar = (ViewGroup) a.findViewById(android.R.id.content);
