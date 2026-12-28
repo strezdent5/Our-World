@@ -1,4 +1,8 @@
-
+=== 2026-12-28: DUNGEON BERDUA: GAYA DUNIA BARU (ARENA CERAH) ===
+- Hanya gambar dunianya (latarPeta + warna latar/kabut/vinyet di blok /*owLBR*/): rumput cerah, jalan batu, tebing membulat, air di sekeliling, pohon rimbun, batu, kristal. Peta, karakter, dan cara main tidak berubah.
+- Ruang licin tetap terlihat es, ruang berduri tetap berlantai tanah kemerahan.
+- Belum diubah: gerbang, obor, tepi kabut bergerigi.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Diuji di Chromium mode sendiri; belum di HP asli (kelancaran juga) dan belum berdua.
 
 === 2026-12-26: BRUM BRUM: KALIMAT POPUP "KHAWATIR" DIPENDEKKAN ===
 - Jadi "Yuk, pergi ke lokasinya."
