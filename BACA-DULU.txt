@@ -1,3 +1,14 @@
+=== 2026-12-28: BRUM BRUM: UBIN PETA DISIMPAN DI HP (HEMAT KUOTA) (update kecil) ===
+- Keluhan: tiap peta brum brum dibuka, HP selalu minta ulang gambar peta ("ubin") dari internet walau jalan yang sama sudah pernah dilihat sebelumnya, bikin kuota data habis.
+- Perbaikan (fungsi pasangUbin, hanya www/data.bin): ditambah fungsi cTL() yang membungkus L.tileLayer() khusus untuk peta navigasi brum brum (bmMap). Setiap ubin yang mau ditampilkan dicek dulu ke Cache Storage browser (nama cache 'owUbinV1'):
+  1) Kalau ubin untuk petak peta itu sudah pernah diambil (lewat jalan yang sama) -> langsung dipakai dari penyimpanan HP, TANPA internet.
+  2) Kalau belum ada (jalan baru) -> tetap diambil dari internet seperti biasa, lalu otomatis disimpan ke cache supaya lain kali tidak perlu internet lagi.
+  3) Kalau Cache Storage tidak tersedia atau fetch() gagal (misal server tile menolak CORS) -> otomatis jatuh balik ke cara lama (muat langsung lewat <img>, tanpa cache), supaya peta tetap jalan dan tidak kosong.
+- Kunci cache dibuat dari URL ubin dengan parameter token (punya AK/ST ArcGIS) dibuang dulu, supaya pergantian token tidak bikin ubin yang sama dianggap beda dan diunduh ulang.
+- Logika lama (gagal satelit -> pindah ke peta biasa, retry ubin yang error 3x, dst.) TIDAK diubah, tetap jalan seperti sebelumnya.
+- Hanya peta brum brum (bmMap) yang dicache; peta kecil di SOS dan di Shota/Cari HP TIDAK diubah.
+- Hanya www/data.bin (update kecil, tidak perlu APK baru). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka dengan kedua sandi, 29 blok <script> lolos node --check. Belum diuji di HP asli — khususnya belum dipastikan server tile ArcGIS/CARTO mengizinkan fetch() lintas-origin (CORS); kalau ditolak, otomatis balik ke cara lama (tetap jalan, hanya belum hemat kuota untuk kasus itu).
+
 === 2026-12-28: DUNGEON BERDUA - PERBAIKAN PATAH-PATAH DI HP YANG JOIN (update kecil) ===
 - Keluhan: saat main berdua, HP yang buat ruang ("saya") lancar, tapi HP yang join ("pasangan") lihat gerakan patah-patah (musuh, avatar host, dll).
 - Sebab: HP host mengirim snapshot posisi lewat data channel cuma ~20x/detik (tiap 50ms) lewat channel unreliable+unordered; HP yang join langsung mengganti seluruh state (G) tiap paket datang tanpa interpolasi sama sekali, jadi posisi musuh & avatar host "diam" lalu melompat tiap 50ms (terlihat 60fps di layar). Kode prediksi gerakan sendiri (prediksi()) sudah menghaluskan avatar milik sendiri, tapi tidak untuk musuh/avatar lawan.
