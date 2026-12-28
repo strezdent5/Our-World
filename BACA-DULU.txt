@@ -1,3 +1,7 @@
+=== 2026-12-28: DUNGEON BERDUA: PERBAIKAN "MENYAMBUNGKAN" TERUS ===
+- Dugaan penyebab: dungeon hanya memakai STUN kalau server TURN belum pernah disimpan, sedangkan telepon punya TURN bawaan. buatPc() sekarang memakai TURN yang sama (window.owTurnAwal, UDP dan TCP); TURN simpanan tetap diutamakan. Waktu kumpul kandidat 3 -> 6 detik.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Sambungan berdua BELUM diuji; perlu dicoba di dua HP.
+
 === 2026-12-28: DUNGEON BERDUA: DESAIN MONSTER BARU + TANGAN SAAT MENYERANG ===
 - gMusuh: semua monster dan bos digambar ulang (bervolume, mata dan taring lebih jelas; bos bermahkota, bertanduk, berzirah).
 - Lengan berkepalan: diangkat saat ancang-ancang, menghantam saat menyerang, menjulur saat menyeruduk; satu kaki terangkat lalu menghentak. HP, damage, ukuran, dan waktu serangan tidak berubah.
