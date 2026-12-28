@@ -2320,3 +2320,17 @@ CATATAN
 
 === 2026-12-27: PERBAIKAN BUILD APK GAGAL ===
 - native/OwService.java: updateNotificationChannel tidak ada di NotificationManager (penyebab paling mungkin build gagal sejak 0735133). Diganti createNotificationChannel. Android hanya menerapkannya kalau channel belum pernah diubah manual.
+
+
+=== 2026-12-28: PERBAIKAN BUILD APK GAGAL (fitur video/rekam suara) ===
+- native/OwVideo.java: setPreviewTexture() sempat dipanggil di objek
+  MediaRecorder (rec), padahal method itu milik Camera -> "cannot find
+  symbol", build APK gagal sejak commit "Tombol baru: Rekam video &
+  Rekam suara 1 klik" (3269518).
+- Diperbaiki: cam.setPreviewTexture() + cam.startPreview() dipanggil
+  di objek Camera (cam) sebelum cam.unlock(), baru rec dipasangi kamera.
+- Catatan: commit-commit setelahnya yang cuma mengubah www/data.bin ikut
+  gagal juga, karena OTA.json "base" belum pernah maju sejak commit yang
+  gagal itu -> workflow selalu menganggap masih ada perubahan kerangka
+  (besar) dan tetap mencoba build APK. Seharusnya normal lagi setelah
+  build ini sukses.
