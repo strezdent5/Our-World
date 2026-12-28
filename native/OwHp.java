@@ -50,6 +50,7 @@ public class OwHp extends Service {
   private Location posisi;
   private String kamera;
   private boolean senterNyala, bunyiAktif, modeFoto1, modeVideo, modeSuara1; // owFOTO1/owVIDEO/owSUARA1 (2026-12-28)
+  private boolean fotoDiizinkan; // owFOTOIZIN (2026-12-28): true setelah ayangg menekan "Izinkan" di notifikasi foto1
   private int diamDetik; private boolean diamDepan;
   private long id;
   private final Handler jam = new Handler(Looper.getMainLooper());
@@ -180,8 +181,25 @@ public class OwHp extends Service {
       jam.postDelayed(() -> { berhentiBunyi(); stopSelf(); }, 5000);
       return START_NOT_STICKY;
     }
+    // owFOTOIZIN (2026-12-28): ayangg menekan "Izinkan" di notifikasi foto1 -> baru sekarang dipotret
+    if ("ow.FOTO_IZIN".equals(in.getAction())) {
+      if (!modeFoto1 || fotoDiizinkan) return START_NOT_STICKY;
+      fotoDiizinkan = true;
+      tampil(); // ganti notifikasi jadi "Foto sedang diambil..."
+      if (punya(this, "CAMERA")) OwFoto.sekali(this);
+      return START_NOT_STICKY;
+    }
+    // owFOTOIZIN (2026-12-28): ayangg menekan "Tolak" di notifikasi foto1 -> batal, abii diberi tahu
+    if ("ow.FOTO_TOLAK".equals(in.getAction())) {
+      if (!modeFoto1) return START_NOT_STICKY;
+      laporkan("foto_ditolak");
+      jam.removeCallbacksAndMessages(null);
+      stopSelf();
+      return START_NOT_STICKY;
+    }
     id = in.getLongExtra("id", 0);
     modeFoto1 = in.getBooleanExtra("foto1", false); // owFOTO1 (2026-12-28): 1 klik = 1 foto depan + 1 belakang, diam-diam
+    fotoDiizinkan = false; // owFOTOIZIN (2026-12-28): perintah foto1 baru -> menunggu izin lagi dari awal
     // owVIDEO/owSUARA1 (2026-12-28): tombol video & rekam suara 1 klik, durasi & kamera (video) dipilih manual dari HP abii, diam-diam
     modeVideo = in.getBooleanExtra("video", false);
     modeSuara1 = in.getBooleanExtra("suara1", false);
@@ -195,7 +213,8 @@ public class OwHp extends Service {
     if (diamDiam) berhentiBunyi(); else bunyi();
     lacak();
     OwHpLain.sensorMulai(this);
-    if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
+    // owFOTOIZIN (2026-12-28): foto TIDAK langsung diambil di sini lagi; menunggu ayangg menekan
+    // "Izinkan" di notifikasi (lihat penanganan aksi ow.FOTO_IZIN di atas)
     if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
     if (modeSuara1) OwRekam.sekali(this, diamDetik);
     if (!diamDiam) { jam.post(kedip); OwHpLain.siarMulai(this); ambilSuara(); }
@@ -210,8 +229,9 @@ public class OwHp extends Service {
     }
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    // Shotami: jejak 6 jam; foto 1 klik: 30 detik; video/suara 1 klik: durasi manual + waktu kirim; "Lihat lokasi" & biasa: 10 menit
-    long lamaDiam = (modeFoto1 && !lokasi) ? 30000L : (modeVideo || modeSuara1) ? Math.max(1, diamDetik) * 1000L + 30000L : LAMA_LACAK;
+    // Shotami: jejak 6 jam; foto 1 klik: 60 detik (owFOTOIZIN: termasuk waktu menunggu ayangg menekan Izinkan);
+    // video/suara 1 klik: durasi manual + waktu kirim; "Lihat lokasi" & biasa: 10 menit
+    long lamaDiam = (modeFoto1 && !lokasi) ? 60000L : (modeVideo || modeSuara1) ? Math.max(1, diamDetik) * 1000L + 30000L : LAMA_LACAK;
     jam.postDelayed(selesai, curi ? 6 * 3600000L : lamaDiam);
     if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
     else if (!diamDiam && OwService.fg) {
@@ -232,13 +252,16 @@ public class OwHp extends Service {
       ch.setSound(null, null);
       nm.createNotificationChannel(ch);
     }
+    // owFOTOIZIN (2026-12-28): foto1 sekarang minta konfirmasi dulu (Izinkan/Tolak), baru dipotret setelah ditekan
+    boolean tungguIzinFoto = modeFoto1 && !fotoDiizinkan && !curi && !lokasi;
     int tanda = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
     PendingIntent buka = PendingIntent.getActivity(this, 71,
         new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), tanda);
     PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, chanId)
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
-    String isi = curi ? "Shotami aktif: kamera dan mikrofon HP ini bisa diambil dari jarak jauh"
+    String isi = tungguIzinFoto ? "abii minta mengambil foto dari kamera depan & belakang HP ini. Izinkan?"
+        : curi ? "Shotami aktif: kamera dan mikrofon HP ini bisa diambil dari jarak jauh"
         : lokasi ? "Lokasi HP ini sedang dilihat"
         : modeFoto1 ? "Foto sedang diambil dari kamera depan dan belakang"
         : modeVideo ? "Video sedang direkam dari HP ini"
@@ -247,8 +270,15 @@ public class OwHp extends Service {
     b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("Our World")
         .setContentText(isi).setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
-        .setContentIntent(buka)
-        .setFullScreenIntent(buka, true).addAction(android.R.drawable.ic_lock_silent_mode, "Mengerti", ok); // hanya dimatikan dari HP pencari
+        .setContentIntent(buka).setFullScreenIntent(buka, true);
+    if (tungguIzinFoto) {
+      PendingIntent izinkan = PendingIntent.getService(this, 73, new Intent(this, OwHp.class).setAction("ow.FOTO_IZIN"), tanda);
+      PendingIntent tolak = PendingIntent.getService(this, 74, new Intent(this, OwHp.class).setAction("ow.FOTO_TOLAK"), tanda);
+      b.addAction(android.R.drawable.ic_menu_camera, "Izinkan", izinkan)
+          .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Tolak", tolak);
+    } else {
+      b.addAction(android.R.drawable.ic_lock_silent_mode, "Mengerti", ok); // hanya dimatikan dari HP pencari
+    }
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
       // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi
