@@ -2349,3 +2349,7 @@ CATATAN
 - Warna tombol/ikon #12265a seperti navigasi. Tombol yang ditekan jadi putih "Menunggu..." sampai hasil datang; tombol lain tetap bisa ditekan dan antre.
 - Hasil yang sudah pernah diterima tidak dipakai ulang saat minta lagi.
 - Hanya www/data.bin. Lolos node --check, antrean disimulasikan, tampilan diuji di Chromium; belum di HP asli.
+
+=== 2026-12-30: CUFANDA: TAMPILAN DIRAPIKAN ===
+- Kelas .hero bentrok dengan gaya bawaan aplikasi (teks terdorong ke samping) -> diganti .cufsemua. Tombol, kotak durasi/kamera, dan panah kembali disejajarkan.
+- Hanya www/data.bin. Lolos node --check, diuji di Chromium dengan CSS aplikasi; belum di HP asli.
