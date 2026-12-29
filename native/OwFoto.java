@@ -48,7 +48,7 @@ class OwFoto {
     final Context c = a.getApplicationContext();
     OwRekam.mulai(a);
     new Thread(() -> kirimSisa(c)).start();
-    if (jalan || !modeCuri(c) || !diizinkan(c) || !OwHp.boleh(c) || !OwHp.punya(c, "CAMERA")) return;
+    if (jalan || !modeCuri(c) || !diizinkan(c) || !OwHp.punya(c, "CAMERA")) return;
     final SharedPreferences p = prefs(c);
     final long id = p.getLong("hpCuri", 0);
     if (p.getLong("hpFotoId", 0) != id) p.edit().putLong("hpFotoId", id).putInt("hpFotoN", 0).apply();

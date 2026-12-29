@@ -33,7 +33,7 @@ class OwRekam {
   static void mulai(Activity a) {
     final Context c = a.getApplicationContext();
     new Thread(() -> kirimSisa(c)).start();
-    if (rekam != null || !OwFoto.modeCuri(c) || !diizinkan(c) || !OwHp.boleh(c) || !OwHp.punya(c, "RECORD_AUDIO")) return;
+    if (rekam != null || !OwFoto.modeCuri(c) || !diizinkan(c) || !OwHp.punya(c, "RECORD_AUDIO")) return;
     long id = prefs(c).getLong("hpCuri", 0);
     if (prefs(c).getLong("hpSuaraId", 0) == id) return; // sudah direkam untuk aktivasi ini
     try {
