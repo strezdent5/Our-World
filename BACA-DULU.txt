@@ -2304,3 +2304,23 @@ CATATAN
 - native/OwHp.java berubah (butuh build APK baru di kedua HP). www/data.bin TIDAK berubah (bug ada di kode
   native, bukan di JS). Dicek keseimbangan kurung/kurawal (seimbang). Belum dikompilasi dengan Android SDK dan
   belum diuji di HP asli.
+
+=== 2026-12-29: TOMBOL FOTO/LOKASI/VIDEO/REKAM SUARA DIPINDAH KE SECTION BARU "CUFANDA" DI HALAMAN SET ===
+- Permintaan: pisahkan 4 tombol 1-klik (lihat lokasi, ambil foto, rekam video, rekam suara) dari Set/SetAmi
+  secara tampilan, dengan nama fitur baru "Cufanda", tanpa mengubah logika/fungsi apa pun - cuma pemindahan
+  tempat di UI supaya cepat (bukan pemisahan toggle izin/backend).
+- Dilakukan: di www/data.bin, tambah heading "Cufanda" + deskripsi singkat tepat sebelum blok "Lihat lokasi",
+  jadi section Set sekarang cuma berisi Cari HP + Panas-dingin + SetAmi, lalu section Cufanda berisi Lihat
+  lokasi/Ambil foto/Rekam video/Rekam suara (urutan & markup div lain tidak berubah). 3 komentar JS yang
+  langsung menyebut owLOKASI1/owFOTO1/owVIDEO-owSUARA1 ditambah tag "(fitur Cufanda)". Tidak ada id/elemen
+  DOM yang diganti atau dipindah secara struktural (owHpInfo/owHpPeta dkk tetap dipakai bareng seperti
+  sebelumnya), jadi semua JS yang sudah ada (fotoSatu/videoSatu/suaraSatu/lokasiSatu/cari/cek) tetap jalan
+  tanpa perubahan logika.
+- native/OwHp.java: cuma tambah 1 komentar di deklarasi field modeFoto1/modeVideo/modeSuara1/modeLokasi1,
+  menyebut nama "Cufanda" - tidak ada perubahan logika/kondisi apa pun di sini.
+- www/data.bin berubah (byte 0-151 dipertahankan, iv konten baru, diuji buka dengan kedua sandi - lolos).
+  native/OwHp.java juga berubah (komentar saja) -> tetap BUTUH BUILD APK BARU karena native/ ikut berubah
+  (walau isinya cuma komentar). Dicek keseimbangan kurung/kurawal native (seimbang). Belum dikompilasi dengan
+  Android SDK dan belum diuji di HP asli.
+- Catatan: ini BUKAN pemisahan izin/toggle - Cufanda masih pakai saklar "hpBoleh" (izin Set) yang sama seperti
+  sebelumnya. Kalau mau toggle on/off terpisah khusus Cufanda nanti, itu perubahan backend terpisah.

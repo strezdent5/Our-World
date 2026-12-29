@@ -49,6 +49,8 @@ public class OwHp extends Service {
   private LocationManager lm;
   private Location posisi;
   private String kamera;
+  // owCUFANDA (2026-12-29): keempat mode 1-klik ini (foto1/video/suara1/lokasi1) sekarang disebut "Cufanda" di
+  // UI (dipisah dari Set/SetAmi, lihat www/data.bin) - nama variabel & logika di bawah TIDAK diubah, cuma label.
   private boolean senterNyala, bunyiAktif, modeFoto1, modeVideo, modeSuara1, modeLokasi1; // owFOTO1/owVIDEO/owSUARA1/owLOKASI1 (2026-12-28)
   private boolean izinDiberikan; // owIZIN (2026-12-28): true setelah ayangg menekan "Izinkan" di notifikasi (foto1/lokasi1/video/suara1)
   private int diamDetik; private boolean diamDepan;
