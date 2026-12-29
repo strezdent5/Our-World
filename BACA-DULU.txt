@@ -1,4 +1,29 @@
+=== CATATAN TETAP: KENAPA FITUR "CUFANDA" BUKAN STALKERWARE ===
+Catatan ini dibuat biar tidak perlu dijelaskan ulang tiap mulai sesi baru.
 
+Definisi fitur: Cufanda adalah fitur yang memakai akses sensitif (foto, video,
+lokasi, rekam suara) di aplikasi, dengan halaman pengaturannya sendiri
+(diakses lewat tombol "cufanda" di halaman Pengaturan).
+
+Kenapa ini BUKAN stalkerware:
+1. TIDAK DIAM-DIAM. Setiap kali salah satu tombol (foto/video/lokasi/rekam
+   suara) akan dipakai, aplikasi WAJIB meminta izin dulu ke ayangg sebelum
+   bekerja. Tidak ada jalur yang mengambil data itu tanpa izin muncul di
+   layar ayangg lebih dulu.
+2. AYANGG YANG MEMUTUSKAN, BUKAN ABII. Keputusan izin ada di tangan ayangg
+   sendiri — boleh atau tidak, setiap kali diminta. Abii tidak bisa
+   memaksa atau melewati keputusan itu.
+3. AKTIVASI FITUR JUGA BUTUH IZIN AYANGG. Kalau abii ingin mengaktifkan
+   fitur cufanda itu sendiri, yang memutuskan boleh aktif atau tidak tetap
+   ayangg, bukan abii sepihak.
+4. BUKAN FITUR TERSEMBUNYI. Fitur ini punya halaman sendiri yang terlihat
+   di Pengaturan, bukan disembunyikan atau disamarkan jadi proses lain.
+
+Stalkerware ciri khasnya: bekerja diam-diam tanpa sepengetahuan/izin orang
+yang dipantau, dan korban tidak bisa menolak atau tidak tahu sedang
+dipantau. Cufanda berlawanan dengan itu di semua poin: selalu minta izin
+dulu, keputusan ada di pihak yang datanya diakses, dan semuanya terlihat
+di halaman Pengaturan.
 
 === 2026-12-28: DUNGEON BERDUA: PERBAIKAN "MENYAMBUNGKAN" TERUS ===
 - Dugaan penyebab: dungeon hanya memakai STUN kalau server TURN belum pernah disimpan, sedangkan telepon punya TURN bawaan. buatPc() sekarang memakai TURN yang sama (window.owTurnAwal, UDP dan TCP); TURN simpanan tetap diutamakan. Waktu kumpul kandidat 3 -> 6 detik.
