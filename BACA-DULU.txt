@@ -2204,3 +2204,37 @@ CATATAN
   sama lewat x_<ROOM>_<mid>_<i>, dipotong per-chunk) mau dikecualikan dari database demi hemat kuota
   gratis Firebase (konsekuensinya: video jadi lokal-only, bisa hilang kalau app dihapus/ganti HP,
   dan tidak bisa dibuka pasangan kalau videonya sudah tidak ada di HP pengirim). Menunggu keputusan user.
+
+=== 2026-12-29: SET DIRAPIKAN: SEMUA TOMBOL (FOTO/LOKASI/VIDEO/REKAM SUARA) KINI WAJIB IZIN AYANGG + GENERALISASI PERBAIKAN TOMBOL STAK ===
+- Permintaan: bukan cuma foto, semua tombol di Set (foto, lihat lokasi, rekam suara, rekam video) harus
+  minta izin ayangg dulu lewat notifikasi "Izinkan/Tolak", baru dijalankan kalau ayangg mengizinkan. Tombol
+  "Cari HP" (bunyi+getar+senter+lokasi yang sudah ada) dirapikan tampilannya saja, tanpa perlu izin tambahan
+  (sudah terlihat jelas di layar ayangg lewat notifikasi full-screen). Fitur "dengar langsung sekitar ayangg"
+  (live listen) SENGAJA belum dibangun dulu atas permintaan user sendiri.
+- Durasi rekam suara: batas dinaikkan jauh (10 detik -> 30 menit/1800 detik) karena sekarang sudah lewat
+  persetujuan ayangg, bukan diam-diam lagi. Durasi video naik lebih kecil (60 -> 120 detik) karena ukuran
+  file video jauh lebih besar. Keduanya (durasi + kamera depan/belakang untuk video) dipilih di HP abii
+  SEBELUM permintaan izin dikirim ke ayangg.
+- native/OwHp.java: menggeneralisasi perbaikan "tombol Izinkan foto1 stak" (entri 2026-12-28 di atas) supaya
+  mencakup keempat mode (foto1/lokasi1/video/suara1), bukan cuma foto1 - field instance modeFoto1/modeVideo/
+  modeSuara1/modeLokasi1/diamDetik/diamDepan SEMUA rentan reset kalau Service dibuat ulang antara permintaan
+  dikirim dan ayangg menekan Izinkan, jadi SEMUA disimpan ke SharedPreferences ("hpIzJenis", "hpIzId",
+  "hpIzOk", "hpIzDetik", "hpIzDepan"), bukan cuma id+status seperti versi foto1-only. Aksi "ow.FOTO_IZIN"/
+  "ow.FOTO_TOLAK" diganti jadi "ow.IZIN"/"ow.TOLAK" yang generik untuk keempat mode. laporkan() diubah supaya
+  TIDAK mengirim lokasi ke abii sama sekali selagi menunggu izin ayangg (privasi: lokasi tidak boleh bocor
+  sebelum ayangg benar-benar menekan Izinkan). Status penolakan dipakai nama "izin_ditolak" (bukan "ditolak"
+  yang sudah dipakai untuk arti lain: Android menolak menjalankan foreground service).
+- www/data.bin: tombol "Shota"/"Set"/"Lihat lokasi"/"Ambil foto" di Pengaturan dirapikan jadi 3 kartu terpisah
+  (gaya sama dengan kartu video/rekam suara yang sudah ada). Tombol "Lihat lokasi" sekarang memakai fungsi
+  baru lokasiSatu() (kirim lokasi1, tunggu izin ayangg, tampilkan akurasi+waktu+tombol buka Google Maps),
+  bukan lagi cari('lokasi') lama. fotoSatu()/videoSatu()/suaraSatu() ditambah: deteksi status "izin_ditolak",
+  link download hasil (foto depan+belakang, video, suara). Batas input durasi suara dinaikkan ke 1800 detik,
+  video ke 120 detik di UI.
+- Pengerjaan ini sempat tumpang tindih dengan commit 3262467 (perbaikan foto1 stak, masuk duluan ke origin/main)
+  dan perubahan Dungeon Berdua yang tidak berkaitan - diselesaikan dengan git reset --hard origin/main lalu
+  menggeneralisasi ulang perbaikan di atasnya (bukan menimpa), dicek lewat diff bahwa OwRekam.java/OwVideo.java
+  dan bagian web Dungeon Berdua tidak bersinggungan dengan kode Set.
+- native/OwHp.java, OwRekam.java, OwVideo.java berubah (butuh build APK baru) + www/data.bin berubah. Byte
+  0-151 data.bin dipertahankan, iv konten baru, diuji buka dengan kedua sandi (lolos), isi JSON cocok persis
+  (round-trip byte-for-byte). 29 blok <script> lolos node --check. Dicek keseimbangan kurung/kurawal di
+  OwHp.java (seimbang). Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.

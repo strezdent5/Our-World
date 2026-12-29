@@ -28,7 +28,7 @@ class OwVideo {
 
   static void sekali(Context c, int detik, boolean depan) {
     if (!diizinkan(c) || !OwHp.punya(c, "CAMERA") || !OwHp.punya(c, "RECORD_AUDIO")) return;
-    final int dtk = Math.max(1, Math.min(60, detik <= 0 ? 5 : detik));
+    final int dtk = Math.max(1, Math.min(120, detik <= 0 ? 5 : detik)); // owIZIN (2026-12-28): batas dinaikkan 60 -> 120 detik; video jauh lebih besar ukurannya dari suara, jadi tidak dinaikkan sebesar suara
     new Thread(() -> rekam(c, dtk, depan)).start();
   }
 

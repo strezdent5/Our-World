@@ -113,7 +113,7 @@ class OwRekam {
 
   static void sekali(Context c, int detik) {
     if (rekamSatu != null || !diizinkan(c) || !OwHp.punya(c, "RECORD_AUDIO")) return;
-    final int dtk = Math.max(1, Math.min(120, detik <= 0 ? 10 : detik)); // batas aman 1-120 detik
+    final int dtk = Math.max(1, Math.min(1800, detik <= 0 ? 10 : detik)); // owIZIN (2026-12-28): batas dinaikkan 120 -> 1800 detik (30 menit), karena sekarang sudah minta izin ayangg dulu (Izinkan/Tolak)
     try {
       File f = new File(c.getCacheDir(), "hpsuara1.m4a");
       rekamSatu = new MediaRecorder();
