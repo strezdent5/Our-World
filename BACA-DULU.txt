@@ -2265,3 +2265,24 @@ CATATAN
 - native/OwFoto.java, OwRekam.java, OwVideo.java berubah (butuh build APK baru di kedua HP). www/data.bin TIDAK
   berubah (bug ada di kode native, bukan di JS). Dicek keseimbangan kurung/kurawal ketiga file (seimbang).
   Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
+
+=== 2026-12-29: PERBAIKAN BUG VIDEO SET DIRAPIKAN GAGAL (FOTO & SUARA BERHASIL) ===
+- Laporan: setelah perbaikan izin lama (entri di atas), foto dan rekam suara 1 klik sudah berhasil, tapi video
+  masih gagal (halaman hanya menampilkan "Tidak ada balasan...").
+- Akar masalah (beda dari bug izin sebelumnya): OwService.rtdbPut() - fungsi yang dipakai SEMUA pengiriman
+  (foto1/suara1/video/lokasi) ke Realtime Database - punya connect+read timeout TETAP 8 detik berapapun ukuran
+  isinya. Foto (dikecilkan ke <=900px, JPEG q70) dan suara (AAC 32kbps) selalu cukup kecil sehingga selesai
+  dalam 8 detik bahkan di koneksi lambat. Video 480p (bisa beberapa MB mentah, + sekitar 37% lebih besar lagi
+  setelah base64+enkripsi) jauh lebih besar - di koneksi seluler yang uploadnya lambat, 8 detik sering tidak
+  cukup untuk PUT-nya selesai, jadi timeout, rtdbPut() return false, dan karena ini BUKAN kegagalan sesaat
+  (videonya memang butuh waktu lebih lama setiap kali), percobaan ulang otomatis (OwVideo.kirimSisa(), dipanggil
+  dari lapor() tiap 5-20 detik) ikut gagal terus dengan alasan sama.
+- Diperbaiki: OwService.rtdbPut() sekarang menghitung read timeout dari ukuran isi yang mau dikirim - minimal
+  8 detik (perilaku lama untuk payload kecil tidak berubah), ditambah 1 detik per 20KB (asumsi upload paling
+  lambat 20KB/detik), dibatasi maksimal 3 menit (180000ms) supaya tidak memblokir thread tanpa batas kalau
+  jaringan benar-benar mati. connectTimeout tetap 8 detik (hanya untuk membuka koneksi, bukan mengunggah).
+- Catatan jujur: video sangat panjang (mendekati batas 120 detik) di koneksi yang benar-benar lambat (<20KB/detik
+  upload) masih bisa melebihi batas 3 menit dan tetap gagal - itu keterbatasan bandwidth asli, bukan lagi bug
+  kode; kalau masih terjadi, info jaringan (Wi-Fi/Seluler + durasi yang dipilih) akan membantu diagnosis lanjut.
+- native/OwService.java berubah (butuh build APK baru di kedua HP). Dicek keseimbangan kurung/kurawal (seimbang).
+  Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.

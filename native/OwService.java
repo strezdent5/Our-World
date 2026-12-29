@@ -83,16 +83,22 @@ public class OwService {
   }
 
   // Tulis satu dokumen terenkripsi ke Realtime Database.
+  // owVIDEOBUG (2026-12-29): timeout dulu tetap 8 detik berapapun ukuran isinya - cukup untuk foto (dikecilkan ke
+  // <=900px) dan suara (AAC 32kbps), tapi video 480p (bisa beberapa MB, + ~37% lagi dari base64+enkripsi) sering
+  // tidak selesai diunggah dalam 8 detik di koneksi seluler yang lambat, jadi selalu timeout dan gagal terus
+  // (bukan sesaat, jadi percobaan ulang otomatis pun ikut gagal). Sekarang timeout menyesuaikan ukuran isi:
+  // minimal 8 detik, ditambah 1 detik per 20KB (asumsi upload paling lambat 20KB/detik), dibatasi maksimal 3 menit.
   static boolean rtdbPut(String id, String d) {
     HttpURLConnection c = null;
     try {
+      byte[] b = JSONObject.quote(d).getBytes("UTF-8");
+      int tmo = (int) Math.min(180000L, 8000L + b.length / 20L);
       c = (HttpURLConnection) new URL(DB + "/r/" + id + ".json").openConnection();
       c.setConnectTimeout(8000);
-      c.setReadTimeout(8000);
+      c.setReadTimeout(tmo);
       c.setDoOutput(true);
       c.setRequestMethod("PUT");
       c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-      byte[] b = JSONObject.quote(d).getBytes("UTF-8");
       c.setFixedLengthStreamingMode(b.length);
       OutputStream os = c.getOutputStream();
       os.write(b);
