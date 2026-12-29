@@ -25,6 +25,9 @@ import java.io.File;
 import java.io.FileOutputStream;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.net.wifi.WifiManager;
+import android.telephony.SignalStrength;
+import android.telephony.TelephonyManager;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -112,6 +115,14 @@ public class OwHp extends Service {
     boolean curi = "curi".equals(aksi);
     // Mode diam lama "lokasi" (tanpa izin ayangg) sudah dihapus; perintahnya diabaikan.
     if ("lokasi".equals(aksi)) return;
+    // owSTATUS1 (2026-12-30): baterai/jaringan/online - tidak menyentuh kamera/mikrofon/lokasi,
+    // jadi langsung dijawab tanpa notifikasi Izinkan/Tolak seperti laporan baterai otomatis.
+    if ("status1".equals(aksi)) {
+      if (umur > 86400000L) return;
+      if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
+      tulis(c, isi(c, id, "status1", null));
+      return;
+    }
     boolean semua1 = "semua1".equals(aksi);
     int detikSuara = isi.optInt("detikSuara", 10);
     // owLOKASI1 (2026-12-28): tombol "Lihat lokasi" sekarang minta izin (Izinkan/Tolak) tiap kali ditekan, sama seperti foto1
@@ -421,10 +432,30 @@ public class OwHp extends Service {
       if (pos.length() > 0) o.put("pos", pos);
       o.put("latar", Build.VERSION.SDK_INT < 29 || punya(c, "ACCESS_BACKGROUND_LOCATION"));
       Intent b = c.getApplicationContext().registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-      if (b != null) o.put("bt", b.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 / Math.max(1, b.getIntExtra(BatteryManager.EXTRA_SCALE, 100)));
+      if (b != null) {
+        o.put("bt", b.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) * 100 / Math.max(1, b.getIntExtra(BatteryManager.EXTRA_SCALE, 100)));
+        o.put("cas", b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0);
+      }
+      o.put("online", true); // tulisan ini sendiri cuma terjadi kalau HP sedang menyala & tersambung
       ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
       NetworkCapabilities n = Build.VERSION.SDK_INT >= 23 ? cm.getNetworkCapabilities(cm.getActiveNetwork()) : null;
-      if (n != null) o.put("net", n.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ? "Wi-Fi" : "Seluler");
+      o.put("conn", n != null);
+      if (n != null) {
+        boolean wifi = n.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
+        o.put("net", wifi ? "Wi-Fi" : "Seluler");
+        try {
+          if (wifi) {
+            WifiManager wm = (WifiManager) c.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            int rssi = wm.getConnectionInfo().getRssi();
+            o.put("sig", WifiManager.calculateSignalLevel(rssi, 5));
+          } else if (n.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) && Build.VERSION.SDK_INT >= 28
+              && punya(c, "READ_PHONE_STATE")) {
+            TelephonyManager tm = (TelephonyManager) c.getSystemService(Context.TELEPHONY_SERVICE);
+            SignalStrength ss = tm.getSignalStrength();
+            if (ss != null) o.put("sig", ss.getLevel());
+          }
+        } catch (Exception e) { }
+      }
     } catch (Exception e) { }
     return o;
   }
