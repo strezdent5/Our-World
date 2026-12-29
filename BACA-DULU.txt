@@ -2175,3 +2175,32 @@ CATATAN
 - Diganti di semua tempat: komentar kode di native/OwHp.java, OwFoto.java, OwRekam.java, OwHpActivity.java, OwService.java, OwHpLain.java, MainActivity.java (termasuk nama NotificationChannel Android, Toast, dan teks notifikasi), serta semua teks UI di www/data.bin (judul halaman "Set ayangg", tombol "Set"/"Nyalakan SetAmi"/"Matikan SetAmi", kartu pengaturan, dst).
 - Tidak ada perubahan logika/alur, cuma penggantian nama tampilan dan nama internal. byte 0-151 data.bin dipertahankan, iv konten baru, diuji buka dengan kedua sandi (lolos). 29 blok <script> lolos node --check.
 - native/ berubah (komentar & nama channel notifikasi) + www/data.bin berubah -> BUTUH BUILD APK BARU di kedua HP supaya nama channel notifikasi "Set" (bukan "Shota") benar-benar terpasang di sistem Android.
+
+=== 2026-12-29: JARING PENGAMAN FOTO ALBUM/PROFIL: TAHAN WALAU APP DITUTUP/DATA DIHAPUS (BUTUH APK BARU) ===
+- Keluhan: hapus data APK lalu login akun lain -> beberapa foto Album & foto profil hilang.
+- Akar masalah: foto Album (S.mem) dan 3 slot foto profil (S.prof[1..3], ayangg/abii/foto-berdua)
+  memang sudah otomatis dikirim ke Firebase Realtime Database "cufanda" (dokumen p_<ROOM>_<id> per
+  foto + dokumen utama s_<ROOM> untuk struktur/urutan), dipicu ~250ms setelah tiap perubahan lewat
+  save()->sched()->sync(), juga tiap 5 menit/buka-tutup app/online lagi - TAPI ini semua jalan di
+  JavaScript halaman. Kalau HP di-force-close / data app dihapus / offline persis setelah foto
+  ditambahkan, sebelum fetch() sempat selesai, foto itu belum sempat terkirim dan jadi hilang
+  permanen begitu penyimpanan lokal (IndexedDB/localStorage) ikut terhapus.
+- Diperbaiki: native/OwFotoKirim.java (baru) - JobService generik (beda dari OwKirim yang khusus
+  SOS/BrumBrum): tiap kali halaman mau menulis {doc, isi} ke database (foto Album/profil, atau
+  dokumen struktur s_<ROOM>), salinannya DULUAN dititipkan lewat file ke sini (bukan SharedPreferences,
+  karena foto bisa beberapa MB), lalu dijadwalkan lewat JobScheduler (persisted, retry otomatis).
+  Kalau halaman sendiri berhasil mengirim duluan, halaman memanggil OWNative.antreFotoHapus(doc)
+  supaya tidak dikirim dobel oleh Android nanti.
+- MainActivity.java: tambah jembatan antreFoto(doc,isiJson) & antreFotoHapus(doc) ke OwFotoKirim.
+- patch-manifest.sh: daftarkan <service android:name=".OwFotoKirim"> (BIND_JOB_SERVICE) + cek gagal pasang.
+- www/data.bin: di doSync(), tiap upload foto (p_<ROOM>_<pid>) dan tiap tulis dokumen struktur
+  (s_<ROOM>) sekarang juga memanggil OWNative.antreFoto(...) sebagai cadangan sebelum/bersamaan
+  dengan fetch() biasa. Byte 0-151 dipertahankan, iv konten baru, lolos uji buka kedua sandi + cek
+  sintaks JS (node --check, 29 blok script).
+- native/ berubah (file baru + MainActivity.java + patch-manifest.sh) + www/data.bin berubah ->
+  BUTUH BUILD APK BARU di kedua HP. Belum dikompilasi dengan Android SDK dan belum diuji di HP asli
+  (termasuk belum diuji skenario aslinya: hapus data app lalu login akun lain).
+- Belum diputuskan: apakah video yang dikirim di Chat (saat ini JUGA ikut terkirim ke database yang
+  sama lewat x_<ROOM>_<mid>_<i>, dipotong per-chunk) mau dikecualikan dari database demi hemat kuota
+  gratis Firebase (konsekuensinya: video jadi lokal-only, bisa hilang kalau app dihapus/ganti HP,
+  dan tidak bisa dibuka pasangan kalau videonya sudah tidak ada di HP pengirim). Menunggu keputusan user.
