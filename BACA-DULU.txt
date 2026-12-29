@@ -2318,3 +2318,8 @@ CATATAN
   Android SDK dan belum diuji di HP asli.
 - Catatan: ini BUKAN pemisahan izin/toggle - Cufanda masih pakai saklar "hpBoleh" (izin Set) yang sama seperti
   sebelumnya. Kalau mau toggle on/off terpisah khusus Cufanda nanti, itu perubahan backend terpisah.
+
+=== 2026-12-29: CUFANDA PINDAH KE HALAMAN SENDIRI ===
+- Fitur Cufanda (Lihat lokasi, Ambil foto, Rekam video, Rekam suara — satu kali, semua lewat popup Izinkan/Tolak di HP ayangg) dikeluarkan dari halaman "Shota ayangg" dan dipindah ke halaman barunya sendiri (#owCuf), dengan tombol kembali sendiri.
+- Tombol baru "Cufanda" ditambahkan di Pengaturan, di bawah tombol "Shota ayangg" (grup tombol yang sama). Shota dan Shotami tidak diubah, tetap di halaman Shota seperti sebelumnya.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check per blok <script>). Belum diuji jalan nyata di Chromium/HP.
