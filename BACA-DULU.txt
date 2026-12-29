@@ -2344,3 +2344,8 @@ CATATAN
 - Halaman #owCuf dirombak: senada tema biru-putih, teks dipangkas, kartu berikon + tombol "Minta".
 - Status Lokasi & Foto kini tampil di halaman Cufanda (#owCufLokSt, #owCufFotoSt); sebelumnya tertulis di halaman Set.
 - Hanya www/data.bin. Lolos node --check, tampilan diuji di Chromium; belum di HP asli.
+
+=== 2026-12-30: CUFANDA: WARNA NAVY + TOMBOL TERKUNCI SAAT MENUNGGU ===
+- Warna tombol/ikon #12265a seperti navigasi. Tombol yang ditekan jadi putih "Menunggu..." sampai hasil datang; tombol lain tetap bisa ditekan dan antre.
+- Hasil yang sudah pernah diterima tidak dipakai ulang saat minta lagi.
+- Hanya www/data.bin. Lolos node --check, antrean disimulasikan, tampilan diuji di Chromium; belum di HP asli.
