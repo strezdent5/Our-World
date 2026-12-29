@@ -2323,3 +2323,9 @@ CATATAN
 - Fitur Cufanda (Lihat lokasi, Ambil foto, Rekam video, Rekam suara — satu kali, semua lewat popup Izinkan/Tolak di HP ayangg) dikeluarkan dari halaman "Shota ayangg" dan dipindah ke halaman barunya sendiri (#owCuf), dengan tombol kembali sendiri.
 - Tombol baru "Cufanda" ditambahkan di Pengaturan, di bawah tombol "Shota ayangg" (grup tombol yang sama). Shota dan Shotami tidak diubah, tetap di halaman Shota seperti sebelumnya.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check per blok <script>). Belum diuji jalan nyata di Chromium/HP.
+
+=== 2026-12-29: CUFANDA: PERBAIKAN TOMBOL UNDUH FOTO/VIDEO/SUARA ===
+- Tombol unduh foto/video/suara sebelumnya pakai tautan <a href="data:...;base64,.." download>, yang tidak memicu apa-apa di WebView Android (hanya bekerja di browser biasa). Ini bug lama, bukan dari pemindahan halaman sebelumnya.
+- Diganti memakai saveBlob() — fungsi yang sama yang sudah dipakai fitur Chat untuk simpan foto/video/VN (Capacitor Filesystem + Share, muncul dialog "Simpan atau bagikan" di HP asli).
+- Lihat lokasi tidak kena bug ini (tombolnya "Buka di Google Maps", bukan unduh file). Tidak ada perubahan tampilan.
+- Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check per blok <script>). Belum diuji unduh nyata di HP asli.
