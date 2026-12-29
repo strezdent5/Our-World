@@ -1,9 +1,4 @@
-=== 2026-12-28: LEPASKAN KETERGANTUNGAN SHOTAMI (FOTO/SUARA) KE SHOTA (BUILD APK BARU) ===
-- Keluhan: fitur Shotami (foto/suara diam-diam) gantung ke fitur Shota (status "boleh dicari"/lokasi), padahal keduanya fitur berbeda.
-- Sebab: di bagian SetAmi (foto & rekam suara otomatis saat layar disentuh, dipicu modeCuri), syarat untuk jalan ikut mengecek OwHp.boleh(c) (status Shota), selain syarat izin Shotami sendiri (hpFoto/hpSuara). Jadi kalau Shota mati, SetAmi ikut tidak jalan walau Shotami sendiri sudah diizinkan.
-- Perbaikan: baris syarat di OwFoto.java (mulai(), SetAmi foto) dan OwRekam.java (mulai(), SetAmi suara) tidak lagi mengecek OwHp.boleh(c). Sekarang cuma gantung ke izin Shotami sendiri (hpFoto/hpSuara) + izin OS kamera/mikrofon. Fungsi sekali-klik (sekali(), rekamSatu(), OwVideo) tidak diubah -- memang sudah independen sebelumnya.
-- native/OwFoto.java dan native/OwRekam.java diubah -> BUTUH BUILD APK BARU, bukan cukup update data.bin.
-- Belum dicoba kompilasi penuh (tidak ada Android SDK di sini), cuma dicek baris if-nya tetap seimbang kurung dan logikanya. Harus dites compile + jalan beneran lewat GitHub Actions / Android Studio.
+
 
 === 2026-12-28: DUNGEON BERDUA: PERBAIKAN "MENYAMBUNGKAN" TERUS ===
 - Dugaan penyebab: dungeon hanya memakai STUN kalau server TURN belum pernah disimpan, sedangkan telepon punya TURN bawaan. buatPc() sekarang memakai TURN yang sama (window.owTurnAwal, UDP dan TCP); TURN simpanan tetap diutamakan. Waktu kumpul kandidat 3 -> 6 detik.
