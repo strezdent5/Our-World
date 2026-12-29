@@ -241,7 +241,13 @@ public class OwHp extends Service {
     boolean lokasi = modeLokasi(this); // owLOKASI (2026-12-28, versi lama): tidak lagi dipakai UI, dibiarkan untuk kompatibilitas
     boolean diamDiam = curi || lokasi || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1;
     if (diamDiam) berhentiBunyi(); else bunyi();
-    lacak();
+    // owLOKFIX (2026-12-29): lacak() menyalakan GPS (lm.requestLocationUpdates) secara nyata, jadi tidak boleh
+    // dipanggil untuk foto1/video/suara1 murni (sendirian) - fitur itu tidak butuh lokasi sama sekali. Sebelumnya
+    // lacak() dipanggil tanpa syarat untuk SEMUA jenis perintah, jadi indikator/izin lokasi di HP ayangg ikut
+    // menyala walau yang diminta cuma foto/video/rekam suara. "Lihat lokasi" (lokasi1), SetAmi (curi), mode lama
+    // (lokasi), dan "Cari HP" biasa (bukan salah satu dari keempatnya) tetap perlu lokasi seperti sebelumnya.
+    boolean perluLokasi = curi || lokasi || modeLokasi1 || !(modeFoto1 || modeVideo || modeSuara1);
+    if (perluLokasi) lacak();
     OwHpLain.sensorMulai(this);
     // owIZIN (2026-12-28): foto/video/rekam suara/lokasi TIDAK langsung dijalankan di sini lagi; menunggu ayangg
     // menekan "Izinkan" di notifikasi (lihat penanganan aksi ow.IZIN di atas)
@@ -315,9 +321,13 @@ public class OwHp extends Service {
     }
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
+      // owLOKFIX (2026-12-29): jangan deklarasikan tipe LOCATION kalau perintah ini murni foto1/video/suara1
+      // (tidak butuh lokasi sama sekali) - sebelumnya tipe LOCATION selalu diminta asal izinnya ada, jadi
+      // Android ikut menandai/menampilkan indikator lokasi walau yang sedang jalan cuma kamera/mikrofon.
+      boolean perluLokasi = curi || lokasi || modeLokasi1 || !(modeFoto1 || modeVideo || modeSuara1);
       // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi
       try {
-        if (!punya(this, "ACCESS_FINE_LOCATION")) throw new SecurityException();
+        if (!perluLokasi || !punya(this, "ACCESS_FINE_LOCATION")) throw new SecurityException();
         startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK | ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
       } catch (Exception e) {
         startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);

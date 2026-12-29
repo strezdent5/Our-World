@@ -2286,3 +2286,21 @@ CATATAN
   kode; kalau masih terjadi, info jaringan (Wi-Fi/Seluler + durasi yang dipilih) akan membantu diagnosis lanjut.
 - native/OwService.java berubah (butuh build APK baru di kedua HP). Dicek keseimbangan kurung/kurawal (seimbang).
   Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
+
+=== 2026-12-29: PERBAIKAN BUG SET DIRAPIKAN: TOMBOL FOTO/VIDEO/REKAM SUARA IKUT MENGAKTIFKAN LOKASI ===
+- Keluhan: setelah "Set dirapikan", tombol foto/video/rekam suara 1 klik ikut menampilkan/mengaktifkan lokasi di
+  HP ayangg, padahal cuma tombol "Lihat lokasi" yang seharusnya begitu.
+- Akar masalah: di OwHp.onStartCommand(), lacak() (menyalakan lm.requestLocationUpdates() - GPS beneran) dan,
+  untuk SDK>=29, startForeground() dengan FOREGROUND_SERVICE_TYPE_LOCATION di tampil(), dipanggil TANPA SYARAT
+  untuk SEMUA jenis perintah (foto1/lokasi1/video/suara1), bukan cuma waktu lokasi1 yang aktif. Jadi walau teks
+  notifikasi & logika kirim/tahan datanya sudah benar beda-beda per tombol (lihat entri owIZIN sebelumnya),
+  GPS & tipe foreground-service "location" tetap dinyalakan di background untuk foto1/video/suara1 juga, bikin
+  indikator/izin lokasi di HP ayangg ikut menyala walau yang diminta cuma foto/video/rekam suara.
+- Diperbaiki: ditambah boolean perluLokasi = curi || lokasi || modeLokasi1 || !(modeFoto1||modeVideo||modeSuara1)
+  di dua tempat (onStartCommand() sebelum lacak(), dan tampil() sebelum startForeground()) - lacak() & tipe
+  LOCATION cuma dipanggil/dideklarasikan kalau perintahnya memang lokasi1, SetAmi (curi), mode lama (lokasi),
+  atau "Cari HP" biasa (bukan salah satu dari keempat tombol 1-klik). foto1/video/suara1 sendirian sekarang
+  tidak menyentuh GPS sama sekali.
+- native/OwHp.java berubah (butuh build APK baru di kedua HP). www/data.bin TIDAK berubah (bug ada di kode
+  native, bukan di JS). Dicek keseimbangan kurung/kurawal (seimbang). Belum dikompilasi dengan Android SDK dan
+  belum diuji di HP asli.
