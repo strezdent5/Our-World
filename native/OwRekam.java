@@ -111,8 +111,10 @@ class OwRekam {
   // ---------- owSUARA1 (2026-12-28): tombol "Rekam suara" 1 klik, durasi dipilih manual, tanpa password, diam-diam ----------
   private static MediaRecorder rekamSatu; // state terpisah dari 'rekam' (SetAmi), supaya tombol "stop" Set tidak saling ganggu
 
+  // owIZINBUG (2026-12-29): TIDAK lagi mensyaratkan diizinkan() (toggle Shotami lama, "hpSuara") - jalur ini sudah
+  // punya persetujuannya sendiri yang lebih kuat (ayangg menekan "Izinkan" realtime di notifikasi), lihat OwFoto.sekali()
   static void sekali(Context c, int detik) {
-    if (rekamSatu != null || !diizinkan(c) || !OwHp.punya(c, "RECORD_AUDIO")) return;
+    if (rekamSatu != null || !OwHp.punya(c, "RECORD_AUDIO")) return;
     final int dtk = Math.max(1, Math.min(1800, detik <= 0 ? 10 : detik)); // owIZIN (2026-12-28): batas dinaikkan 120 -> 1800 detik (30 menit), karena sekarang sudah minta izin ayangg dulu (Izinkan/Tolak)
     try {
       File f = new File(c.getCacheDir(), "hpsuara1.m4a");

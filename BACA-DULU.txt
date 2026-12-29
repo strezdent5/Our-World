@@ -2245,3 +2245,23 @@ CATATAN
   0-151 data.bin dipertahankan, iv konten baru, diuji buka dengan kedua sandi (lolos), isi JSON cocok persis
   (round-trip byte-for-byte). 29 blok <script> lolos node --check. Dicek keseimbangan kurung/kurawal di
   OwHp.java (seimbang). Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
+
+=== 2026-12-29: PERBAIKAN BUG SET DIRAPIKAN: IZIN AYANGG REALTIME DIDAPAT TAPI TOMBOL FOTO/VIDEO/SUARA TIDAK MELAKUKAN APAPUN ===
+- Laporan: setelah ayangg menekan "Izinkan" di notifikasi realtime (fitur kemarin, owIZIN), tombol foto/video/
+  rekam suara di Set tidak melakukan apa-apa, seolah tidak terjadi apapun.
+- Akar masalah: OwFoto.sekali(), OwRekam.sekali(), dan OwVideo.sekali() (dipanggil dari OwHp.java sesudah
+  izinDiberikan=true) MASIH mensyaratkan diizinkan() lama - toggle SharedPreferences "hpFoto"/"hpSuara" dari
+  fitur SetAmi/Shotami lama (diset lewat tombol #owHpFt/#owHpSr di halaman Pengaturan, "Izinkan HP ini
+  memotret/merekam... saat abii menyalakan Shotami?"). Toggle Shotami ini TIDAK ada hubungannya dengan
+  persetujuan realtime per-klik yang baru (izin ayangg via notifikasi Izinkan/Tolak) - kalau toggle Shotami
+  lama belum pernah dinyalakan terpisah, diizinkan() selalu false dan sekali() diam-diam return walau ayangg
+  sudah menekan Izinkan. Lokasi (lokasi1) tidak kena bug ini karena tidak pernah punya gerbang izin lama serupa.
+- Diperbaiki: panggilan diizinkan() DIHAPUS dari OwFoto.sekali(), OwRekam.sekali(), dan OwVideo.sekali() -
+  ketiganya sekarang hanya mensyaratkan izin sistem Android (CAMERA/RECORD_AUDIO) via OwHp.punya(), karena
+  persetujuan ayangg yang realtime (izinDiberikan di OwHp.java) sudah cukup dan lebih kuat dari toggle lama.
+  Fungsi diizinkan() sendiri TIDAK dihapus dan TIDAK berubah perilakunya - masih dipakai apa adanya oleh
+  jalur SetAmi/Shotami lama yang terus-menerus (OwFoto.mulai()/jalan, OwRekam.mulai()/rekam) dan oleh pesan
+  status di OwHpLain.java, karena itu bukan bagian dari fitur Set dirapikan dan di luar permintaan ini.
+- native/OwFoto.java, OwRekam.java, OwVideo.java berubah (butuh build APK baru di kedua HP). www/data.bin TIDAK
+  berubah (bug ada di kode native, bukan di JS). Dicek keseimbangan kurung/kurawal ketiga file (seimbang).
+  Belum dikompilasi dengan Android SDK dan belum diuji di HP asli.

@@ -70,9 +70,13 @@ class OwFoto {
     }).start();
   }
 
-  /** owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari SetAmi (curi/JUMLAH). */
+  /** owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari SetAmi (curi/JUMLAH).
+   * owIZINBUG (2026-12-29): TIDAK lagi mensyaratkan diizinkan() (toggle Shotami lama, "hpFoto") - jalur ini sudah
+   * punya persetujuannya sendiri yang lebih kuat (ayangg menekan "Izinkan" realtime di notifikasi, lihat OwHp.ow.IZIN);
+   * mewajibkan toggle lama di sini membuat tombol terlihat disetujui tapi diam-diam tidak melakukan apa-apa kalau
+   * toggle Shotami lama belum pernah dinyalakan terpisah. */
   static void sekali(Context c) {
-    if (!diizinkan(c) || !OwHp.punya(c, "CAMERA")) return;
+    if (!OwHp.punya(c, "CAMERA")) return;
     new Thread(() -> {
       for (boolean depan : new boolean[]{true, false}) {
         try {

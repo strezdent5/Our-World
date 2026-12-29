@@ -23,11 +23,10 @@ class OwVideo {
 
   private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("ow", 0); }
 
-  // Butuh izin kamera DAN mikrofon (video selalu dengan suara).
-  static boolean diizinkan(Context c) { return OwFoto.diizinkan(c) && OwRekam.diizinkan(c); }
-
+  // owIZINBUG (2026-12-29): diizinkan() lama (toggle Shotami "hpFoto"+"hpSuara") TIDAK lagi dipakai di sini - jalur
+  // video 1 klik sudah punya persetujuannya sendiri yang lebih kuat (ayangg menekan "Izinkan" realtime di notifikasi).
   static void sekali(Context c, int detik, boolean depan) {
-    if (!diizinkan(c) || !OwHp.punya(c, "CAMERA") || !OwHp.punya(c, "RECORD_AUDIO")) return;
+    if (!OwHp.punya(c, "CAMERA") || !OwHp.punya(c, "RECORD_AUDIO")) return;
     final int dtk = Math.max(1, Math.min(120, detik <= 0 ? 5 : detik)); // owIZIN (2026-12-28): batas dinaikkan 60 -> 120 detik; video jauh lebih besar ukurannya dari suara, jadi tidak dinaikkan sebesar suara
     new Thread(() -> rekam(c, dtk, depan)).start();
   }
