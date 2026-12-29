@@ -2335,3 +2335,7 @@ CATATAN
 - Layar penuh di HP ayangg kini menampilkan pertanyaan izin + tombol Izinkan/Tolak.
 - Mode diam lama "lokasi" (mengirim lokasi tanpa izin) dihapus; perintahnya diabaikan.
 - Pasang APK baru di kedua HP (HP ayangg dulu) sebelum memakai tombolnya. Belum diuji di HP asli.
+
+=== 2026-12-30: CUFANDA: TOMBOL UNDUH TIDAK BERFUNGSI ===
+- Penyebab: saveBlob() hanya ada di dalam blok Chat, tidak bisa dipanggil dari Cufanda (ReferenceError). Sekarang diekspor sebagai window.owSimpan.
+- Hanya www/data.bin. Lolos node --check; belum diuji di HP asli.
