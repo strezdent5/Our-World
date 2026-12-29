@@ -16,7 +16,7 @@ import java.io.FileOutputStream;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/** Shotami: satu rekaman suara 30 detik, hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
+/** SetAmi: satu rekaman suara 30 detik, hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
 @SuppressWarnings("deprecation")
 class OwRekam {
   private static MediaRecorder rekam;
@@ -51,7 +51,7 @@ class OwRekam {
       mulaiPada = System.currentTimeMillis();
       habis = () -> selesai(c);
       jam.postDelayed(habis, 30000);
-      Toast.makeText(c, "Shotami: HP ini sedang merekam suara", Toast.LENGTH_LONG).show();
+      Toast.makeText(c, "SetAmi: HP ini sedang merekam suara", Toast.LENGTH_LONG).show();
     } catch (Exception e) {
       try { rekam.release(); } catch (Exception x) { }
       rekam = null;
@@ -109,7 +109,7 @@ class OwRekam {
   }
 
   // ---------- owSUARA1 (2026-12-28): tombol "Rekam suara" 1 klik, durasi dipilih manual, tanpa password, diam-diam ----------
-  private static MediaRecorder rekamSatu; // state terpisah dari 'rekam' (Shotami), supaya tombol "stop" Shota tidak saling ganggu
+  private static MediaRecorder rekamSatu; // state terpisah dari 'rekam' (SetAmi), supaya tombol "stop" Set tidak saling ganggu
 
   static void sekali(Context c, int detik) {
     if (rekamSatu != null || !diizinkan(c) || !OwHp.punya(c, "RECORD_AUDIO")) return;

@@ -2168,3 +2168,10 @@ CATATAN
   ditolak (dianggap kedaluwarsa), sama seperti batas Shotami.
 - Hanya native/OwHp.java (butuh build APK baru, bukan cuma data.bin). Dicek baca kode manual + keseimbangan
   kurung; belum dikompilasi dengan Android SDK dan belum diuji di HP asli.
+
+=== 2026-12-28: GANTI NAMA FITUR "SHOTA"/"SHOTAMI" -> "SET"/"SETAMI" ===
+- Permintaan: nama fitur "Shota" sering dikira berkaitan dengan hal seksual, padahal tidak ada hubungannya sama sekali (fitur ini cuma "bunyikan & lihat lokasi HP" / mode darurat HP hilang). Nama diganti supaya tidak disalahpahami.
+- "Shota" -> "Set" (fitur dasar: bunyi+getar+senter+lokasi). "Shotami" -> "SetAmi" (mode HP dicuri/hilang, butuh password pemilik HP).
+- Diganti di semua tempat: komentar kode di native/OwHp.java, OwFoto.java, OwRekam.java, OwHpActivity.java, OwService.java, OwHpLain.java, MainActivity.java (termasuk nama NotificationChannel Android, Toast, dan teks notifikasi), serta semua teks UI di www/data.bin (judul halaman "Set ayangg", tombol "Set"/"Nyalakan SetAmi"/"Matikan SetAmi", kartu pengaturan, dst).
+- Tidak ada perubahan logika/alur, cuma penggantian nama tampilan dan nama internal. byte 0-151 data.bin dipertahankan, iv konten baru, diuji buka dengan kedua sandi (lolos). 29 blok <script> lolos node --check.
+- native/ berubah (komentar & nama channel notifikasi) + www/data.bin berubah -> BUTUH BUILD APK BARU di kedua HP supaya nama channel notifikasi "Set" (bukan "Shota") benar-benar terpasang di sistem Android.

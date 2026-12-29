@@ -39,7 +39,7 @@ import java.util.concurrent.Executors;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/** Shota: bunyi, getar, senter, dan kirim lokasi. Hanya jalan kalau pemilik HP sudah mengizinkan di Pengaturan. */
+/** Set: bunyi, getar, senter, dan kirim lokasi. Hanya jalan kalau pemilik HP sudah mengizinkan di Pengaturan. */
 public class OwHp extends Service {
   private static final long LAMA_BUNYI = 180000, LAMA_LACAK = 600000;
   private static final int NOTIF = 27;
@@ -101,7 +101,7 @@ public class OwHp extends Service {
     long id = isi.optLong("id", 0), t = isi.optLong("t", 0);
     if (c.getSharedPreferences("ow", 0).getInt("who", 1) != 1) return; // uji coba: hanya HP ayangg yang bisa dicari
     long umur = Math.abs(System.currentTimeMillis() - t);
-    if ("stop".equals(aksi)) { // juga mematikan Shotami, "Lihat lokasi", video, dan rekam suara 1 klik
+    if ("stop".equals(aksi)) { // juga mematikan SetAmi, "Lihat lokasi", video, dan rekam suara 1 klik
       if (umur > 86400000L) return;
       c.getSharedPreferences("ow", 0).edit().remove("hpCuri").remove("hpLok").apply();
       new android.os.Handler(Looper.getMainLooper()).post(() -> OwRekam.selesai(c.getApplicationContext()));
@@ -110,9 +110,9 @@ public class OwHp extends Service {
       return;
     }
     boolean curi = "curi".equals(aksi);
-    // owLOKASI (2026-12-28): fitur dipisah dari Shota - cuma kirim lokasi, diam-diam, ayangg tidak diberi tahu (tanpa bunyi/getar/senter/suara)
+    // owLOKASI (2026-12-28): fitur dipisah dari Set - cuma kirim lokasi, diam-diam, ayangg tidak diberi tahu (tanpa bunyi/getar/senter/suara)
     boolean lokasi = "lokasi".equals(aksi);
-    // owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari Shotami (curi).
+    // owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari SetAmi (curi).
     boolean foto1 = "foto1".equals(aksi);
     // owVIDEO/owSUARA1 (2026-12-28): tombol video & rekam suara 1 klik, durasi & kamera (video) dipilih manual, tanpa password, diam-diam.
     boolean video = "video".equals(aksi);
@@ -244,7 +244,7 @@ public class OwHp extends Service {
     }
     jam.post(lapor);
     jam.postDelayed(diamkan, LAMA_BUNYI);
-    // Shotami: jejak 6 jam; foto 1 klik: 60 detik (owFOTOIZIN: termasuk waktu menunggu ayangg menekan Izinkan);
+    // SetAmi: jejak 6 jam; foto 1 klik: 60 detik (owFOTOIZIN: termasuk waktu menunggu ayangg menekan Izinkan);
     // video/suara 1 klik: durasi manual + waktu kirim; "Lihat lokasi" & biasa: 10 menit
     long lamaDiam = (modeFoto1 && !lokasi) ? 60000L : (modeVideo || modeSuara1) ? Math.max(1, diamDetik) * 1000L + 30000L : LAMA_LACAK;
     jam.postDelayed(selesai, curi ? 6 * 3600000L : lamaDiam);
@@ -258,12 +258,12 @@ public class OwHp extends Service {
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
     boolean curi = OwFoto.modeCuri(this), lokasi = modeLokasi(this);
-    // owJUJUR (2026-12-28): semua mode (Shota biasa, Shotami, Lihat lokasi, foto/video/suara 1 klik) sekarang
+    // owJUJUR (2026-12-28): semua mode (Set biasa, SetAmi, Lihat lokasi, foto/video/suara 1 klik) sekarang
     // memakai notifikasi yang SAMA: tampil penuh (full-screen), importance TINGGI, judul & isi JUJUR sesuai
     // yang sedang terjadi, dan tombol "Ketemu!"/"Mengerti" - tidak ada lagi versi senyap/disamarkan.
     String chanId = "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
-      NotificationChannel ch = new NotificationChannel(chanId, "Shota", NotificationManager.IMPORTANCE_HIGH);
+      NotificationChannel ch = new NotificationChannel(chanId, "Set", NotificationManager.IMPORTANCE_HIGH);
       ch.setSound(null, null);
       nm.createNotificationChannel(ch);
     }
@@ -276,7 +276,7 @@ public class OwHp extends Service {
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, chanId)
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
     String isi = tungguIzinFoto ? "abii minta mengambil foto dari kamera depan & belakang HP ini. Izinkan?"
-        : curi ? "Shotami aktif: kamera dan mikrofon HP ini bisa diambil dari jarak jauh"
+        : curi ? "SetAmi aktif: kamera dan mikrofon HP ini bisa diambil dari jarak jauh"
         : lokasi ? "Lokasi HP ini sedang dilihat"
         : modeFoto1 ? "Foto sedang diambil dari kamera depan dan belakang"
         : modeVideo ? "Video sedang direkam dari HP ini"

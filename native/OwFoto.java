@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
-/** Shotami: 10 foto (depan dan belakang bergantian), hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
+/** SetAmi: 10 foto (depan dan belakang bergantian), hanya selagi layar aplikasi tampil dan ada tanda terlihat. */
 @SuppressWarnings("deprecation")
 class OwFoto {
   private static final int JUMLAH = 10;
@@ -54,7 +54,7 @@ class OwFoto {
     if (p.getLong("hpFotoId", 0) != id) p.edit().putLong("hpFotoId", id).putInt("hpFotoN", 0).apply();
     if (p.getInt("hpFotoN", 0) >= JUMLAH) return;
     jalan = true;
-    Toast.makeText(c, "Shotami: HP ini sedang memotret", Toast.LENGTH_LONG).show();
+    Toast.makeText(c, "SetAmi: HP ini sedang memotret", Toast.LENGTH_LONG).show();
     new Thread(() -> {
       try {
         for (int i = p.getInt("hpFotoN", 0); i < JUMLAH && tampil && modeCuri(c) && p.getLong("hpCuri", 0) == id; i++) {
@@ -70,7 +70,7 @@ class OwFoto {
     }).start();
   }
 
-  /** owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari Shotami (curi/JUMLAH). */
+  /** owFOTO1 (2026-12-28): tombol 1 klik = 1 foto depan + 1 foto belakang, tanpa password, diam-diam. Terpisah dari SetAmi (curi/JUMLAH). */
   static void sekali(Context c) {
     if (!diizinkan(c) || !OwHp.punya(c, "CAMERA")) return;
     new Thread(() -> {

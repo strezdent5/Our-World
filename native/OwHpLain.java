@@ -38,7 +38,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Tambahan Shota: kirim push dari latar, posisi HP, jejak, Bluetooth panas-dingin, dan kunci Our World. */
+/** Tambahan Set: kirim push dari latar, posisi HP, jejak, Bluetooth panas-dingin, dan kunci Our World. */
 @SuppressWarnings("MissingPermission")
 class OwHpLain {
   private static final ParcelUuid TANDA = ParcelUuid.fromString("7b1f0a52-3c1d-4f7e-9a51-0c6a2d9e4b10");
@@ -134,7 +134,7 @@ class OwHpLain {
     return s.toString();
   }
 
-  // ---------- jejak selama Shotami (tersimpan di HP, ikut terkirim saat online) ----------
+  // ---------- jejak selama SetAmi (tersimpan di HP, ikut terkirim saat online) ----------
   static synchronized JSONArray jejak(Context c) {
     try { return new JSONArray(prefs(c).getString("hpJejak", "[]")); } catch (Exception e) { return new JSONArray(); }
   }
@@ -216,9 +216,9 @@ class OwHpLain {
   /** Kekuatan sinyal (dBm, negatif); 0 kalau HP pasangan tidak terdeteksi. */
   static int sinyal() { return System.currentTimeMillis() - sinyalPada < 5000 ? sinyal : 0; }
 
-  // ---------- kunci Our World selama Shotami ----------
+  // ---------- kunci Our World selama SetAmi ----------
   static void kunci(final Activity a) {
-    // owJUJUR (2026-12-28): diaktifkan lagi - saat Shotami aktif, HP ayangg menampilkan layar penuh ini
+    // owJUJUR (2026-12-28): diaktifkan lagi - saat SetAmi aktif, HP ayangg menampilkan layar penuh ini
     // (jujur, tidak bisa ditutup diam-diam) supaya pemiliknya tahu kamera/mikrofon sedang dipakai.
     if (a == null) return;
     a.runOnUiThread(() -> {
