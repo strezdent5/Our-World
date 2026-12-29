@@ -2339,3 +2339,8 @@ CATATAN
 === 2026-12-30: CUFANDA: TOMBOL UNDUH TIDAK BERFUNGSI ===
 - Penyebab: saveBlob() hanya ada di dalam blok Chat, tidak bisa dipanggil dari Cufanda (ReferenceError). Sekarang diekspor sebagai window.owSimpan.
 - Hanya www/data.bin. Lolos node --check; belum diuji di HP asli.
+
+=== 2026-12-30: CUFANDA: TAMPILAN BARU ===
+- Halaman #owCuf dirombak: senada tema biru-putih, teks dipangkas, kartu berikon + tombol "Minta".
+- Status Lokasi & Foto kini tampil di halaman Cufanda (#owCufLokSt, #owCufFotoSt); sebelumnya tertulis di halaman Set.
+- Hanya www/data.bin. Lolos node --check, tampilan diuji di Chromium; belum di HP asli.
