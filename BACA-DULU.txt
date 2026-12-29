@@ -2329,3 +2329,9 @@ CATATAN
 - Diganti memakai saveBlob() — fungsi yang sama yang sudah dipakai fitur Chat untuk simpan foto/video/VN (Capacitor Filesystem + Share, muncul dialog "Simpan atau bagikan" di HP asli).
 - Lihat lokasi tidak kena bug ini (tombolnya "Buka di Google Maps", bukan unduh file). Tidak ada perubahan tampilan.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, lolos uji buka kedua sandi + cek sintaks JS (node --check per blok <script>). Belum diuji unduh nyata di HP asli.
+
+=== 2026-12-30: CUFANDA: TOMBOL "MINTA SEMUA" (SATU KALI IZIN) + MODE DIAM LAMA DIHAPUS (BUTUH APK BARU) ===
+- Aksi baru "semua1": satu popup Izinkan/Tolak di HP ayangg berisi lokasi, foto depan+belakang, video, rekam suara (durasi disebut). Jalan berurutan hanya setelah diizinkan; ada tombol "Hentikan". Popup berlaku 3 menit.
+- Layar penuh di HP ayangg kini menampilkan pertanyaan izin + tombol Izinkan/Tolak.
+- Mode diam lama "lokasi" (mengirim lokasi tanpa izin) dihapus; perintahnya diabaikan.
+- Pasang APK baru di kedua HP (HP ayangg dulu) sebelum memakai tombolnya. Belum diuji di HP asli.

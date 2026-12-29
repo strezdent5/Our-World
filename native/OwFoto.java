@@ -75,13 +75,18 @@ class OwFoto {
    * punya persetujuannya sendiri yang lebih kuat (ayangg menekan "Izinkan" realtime di notifikasi, lihat OwHp.ow.IZIN);
    * mewajibkan toggle lama di sini membuat tombol terlihat disetujui tapi diam-diam tidak melakukan apa-apa kalau
    * toggle Shotami lama belum pernah dinyalakan terpisah. */
+  private static volatile boolean batalFoto;
+  static void batalSekali() { batalFoto = true; }
+
   static void sekali(Context c) {
+    batalFoto = false;
     if (!OwHp.punya(c, "CAMERA")) return;
     new Thread(() -> {
       for (boolean depan : new boolean[]{true, false}) {
         try {
+          if (batalFoto) return;
           byte[] jpg = potret(depan);
-          if (jpg != null) simpanSatu(c, depan, jpg);
+          if (jpg != null && !batalFoto) simpanSatu(c, depan, jpg);
         } catch (Exception e) { }
       }
       kirimSatu(c);

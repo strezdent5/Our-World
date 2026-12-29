@@ -20,6 +20,14 @@ import org.json.JSONObject;
 @SuppressWarnings("deprecation")
 class OwVideo {
   private static final Object KIRIM = new Object();
+  private static volatile boolean dibatalkan;
+  private static Thread jalan;
+
+  /** owSEMUA: ayangg menekan "Hentikan" -> rekaman yang sedang berjalan dihentikan dan dibuang. */
+  static void batal() {
+    dibatalkan = true;
+    if (jalan != null) jalan.interrupt();
+  }
 
   private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("ow", 0); }
 
@@ -28,7 +36,9 @@ class OwVideo {
   static void sekali(Context c, int detik, boolean depan) {
     if (!OwHp.punya(c, "CAMERA") || !OwHp.punya(c, "RECORD_AUDIO")) return;
     final int dtk = Math.max(1, Math.min(120, detik <= 0 ? 5 : detik)); // owIZIN (2026-12-28): batas dinaikkan 60 -> 120 detik; video jauh lebih besar ukurannya dari suara, jadi tidak dinaikkan sebesar suara
-    new Thread(() -> rekam(c, dtk, depan)).start();
+    dibatalkan = false;
+    jalan = new Thread(() -> rekam(c, dtk, depan));
+    jalan.start();
   }
 
   private static void rekam(Context c, int detik, boolean depan) {
@@ -69,7 +79,7 @@ class OwVideo {
       try { if (rec != null) rec.release(); } catch (Exception e) { }
       try { if (cam != null) { cam.lock(); cam.release(); } } catch (Exception e) { }
     }
-    if (jadi && f.exists() && f.length() > 0) { simpan(c, f, depan); kirimSisa(c); } else f.delete();
+    if (jadi && !dibatalkan && f.exists() && f.length() > 0) { simpan(c, f, depan); kirimSisa(c); } else f.delete();
   }
 
   private static void simpan(Context c, File f, boolean depan) {

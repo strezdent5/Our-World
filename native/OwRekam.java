@@ -109,6 +109,7 @@ class OwRekam {
   }
 
   // ---------- owSUARA1 (2026-12-28): tombol "Rekam suara" 1 klik, durasi dipilih manual, tanpa password, diam-diam ----------
+  private static Runnable habisSatu;
   private static MediaRecorder rekamSatu; // state terpisah dari 'rekam' (SetAmi), supaya tombol "stop" Set tidak saling ganggu
 
   // owIZINBUG (2026-12-29): TIDAK lagi mensyaratkan diizinkan() (toggle Shotami lama, "hpSuara") - jalur ini sudah
@@ -128,11 +129,21 @@ class OwRekam {
       rekamSatu.prepare();
       rekamSatu.start();
       final long awal = System.currentTimeMillis();
-      jam.postDelayed(() -> selesaiSatu(c, f, awal), dtk * 1000L);
+      habisSatu = () -> selesaiSatu(c, f, awal);
+      jam.postDelayed(habisSatu, dtk * 1000L);
     } catch (Exception e) {
       try { rekamSatu.release(); } catch (Exception x) { }
       rekamSatu = null;
     }
+  }
+
+  /** owSEMUA: dihentikan ayangg -> berhenti dan buang, tidak dikirim. */
+  static void batalSatu() {
+    if (rekamSatu == null) return;
+    jam.removeCallbacks(habisSatu);
+    try { rekamSatu.stop(); } catch (Exception e) { }
+    try { rekamSatu.release(); } catch (Exception e) { }
+    rekamSatu = null;
   }
 
   private static void selesaiSatu(Context c, File f, long awal) {

@@ -40,6 +40,25 @@ public class OwHpActivity extends Activity {
     l.setBackgroundColor(0xff13265a);
     l.setPadding(64, 64, 64, 64);
     boolean curi = OwFoto.modeCuri(this);
+    // owSEMUA: selagi menunggu izin, layar ini menampilkan pertanyaannya (bukan "lokasi sedang dikirim")
+    android.content.SharedPreferences p = getSharedPreferences("ow", 0);
+    String jenis = p.getString("hpIzJenis", null);
+    if (!curi && jenis != null && !p.getBoolean("hpIzOk", false)
+        && System.currentTimeMillis() - p.getLong("hpIzId", 0) < 180000L) {
+      l.addView(teks(OwHp.tanyaIzin(jenis, p.getInt("hpIzDetik", 0), p.getInt("hpIzDetikSuara", 10), p.getBoolean("hpIzDepan", false)), 20));
+      for (boolean ya : new boolean[]{true, false}) {
+        Button t = new Button(this);
+        t.setText(ya ? "Izinkan" : "Tolak");
+        t.setTextSize(20);
+        t.setOnClickListener(v -> {
+          startService(new android.content.Intent(this, OwHp.class).setAction(ya ? "ow.IZIN" : "ow.TOLAK"));
+          finish();
+        });
+        l.addView(t, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 180));
+      }
+      setContentView(l);
+      return;
+    }
     l.addView(teks(curi ? "HP ini hilang" : "abii memakai Set", 26));
     l.addView(teks(curi ? "Tolong kembalikan ke pemiliknya" : "Lokasi sedang dikirim", 16));
     if (curi && OwFoto.diizinkan(this)) l.addView(teks("Kamera aktif saat layar ini disentuh", 14));
