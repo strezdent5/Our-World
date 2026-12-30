@@ -2353,3 +2353,13 @@ CATATAN
 === 2026-12-30: CUFANDA: TAMPILAN DIRAPIKAN ===
 - Kelas .hero bentrok dengan gaya bawaan aplikasi (teks terdorong ke samping) -> diganti .cufsemua. Tombol, kotak durasi/kamera, dan panah kembali disejajarkan.
 - Hanya www/data.bin. Lolos node --check, diuji di Chromium dengan CSS aplikasi; belum di HP asli.
+
+=== 2026-12-30: CUFANDA: STATUS HP DILENGKAPI (SESUAI RENCANA "KONDISI HP") ===
+- Native (status1): tambah hemat baterai, layar nyala/mati, terkunci, volume+mode dering, headset, GPS aktif, mode pesawat, orientasi, sisa penyimpanan, versi aplikasi, Jangan Ganggu, status panggilan telepon biasa (GSM). Semua dibaca langsung TANPA izin baru; item yang belum pernah diizinkan di HP ayangg (telepon/Jangan Ganggu) ditulis "-".
+- Butuh APK baru (ada perubahan native/OwHp.java).
+- BELUM ditambahkan dari rencana (sengaja, butuh kerja lebih/izin baru - tanyakan dulu ke user kalau mau lanjut):
+  - Sedang bergerak (ACTIVITY_RECOGNITION): izin & API baru, belum ada di manifest.
+  - Panggilan video (VCV) our-world sendiri: statusnya ada di sisi JS/halaman, belum ada jembatan ke native, jadi tidak ikut terbaca status1.
+  - Sedang buka app & lagi di halaman apa: perlu app mencatat tiap pindah halaman (belum ada infrastrukturnya).
+  - "Terakhir disentuh" / HP nyala kapan: didekati pakai field "layar" (nyala/mati SAAT INI); belum ada pencatat riwayat layar on/off (butuh receiver yang hidup terus).
+- www/data.bin: kartu "Status HP" di Cufanda dikelompokkan (Baterai / Jaringan / Layar & suara / Lainnya), format .r yang sudah ada. Lolos node --check, pratinjau rows diuji di Chromium.

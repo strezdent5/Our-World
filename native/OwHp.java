@@ -456,6 +456,58 @@ public class OwHp extends Service {
           }
         } catch (Exception e) { }
       }
+      // owSTATUS2 (2026-12-30): item tambahan dari rencana "kondisi HP"; semua dibaca langsung,
+      // tanpa izin baru - yang belum pernah diberi izin (telepon/Jangan Ganggu) ditandai null dan ditulis "-" di layar.
+      try {
+        PowerManager pmA = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
+        o.put("layar", pmA.isInteractive());
+        if (Build.VERSION.SDK_INT >= 21) o.put("hemat", pmA.isPowerSaveMode());
+      } catch (Exception e) { }
+      try {
+        o.put("kunci", ((android.app.KeyguardManager) c.getSystemService(Context.KEYGUARD_SERVICE)).isKeyguardLocked());
+      } catch (Exception e) { }
+      try {
+        AudioManager am2 = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+        int mx = Math.max(1, am2.getStreamMaxVolume(AudioManager.STREAM_RING));
+        o.put("volume", am2.getStreamVolume(AudioManager.STREAM_RING) * 100 / mx);
+        o.put("dering", am2.getRingerMode() == AudioManager.RINGER_MODE_SILENT ? "senyap"
+            : am2.getRingerMode() == AudioManager.RINGER_MODE_VIBRATE ? "getar" : "normal");
+        boolean headset = false;
+        if (Build.VERSION.SDK_INT >= 23) {
+          for (android.media.AudioDeviceInfo ad : am2.getDevices(AudioManager.GET_DEVICES_OUTPUTS))
+            if (ad.getType() == android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET
+                || ad.getType() == android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES
+                || ad.getType() == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) headset = true;
+        } else headset = am2.isWiredHeadsetOn();
+        o.put("headset", headset);
+      } catch (Exception e) { }
+      try {
+        o.put("gps", ((LocationManager) c.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER));
+      } catch (Exception e) { }
+      try {
+        o.put("pesawat", android.provider.Settings.Global.getInt(c.getContentResolver(), android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) != 0);
+      } catch (Exception e) { }
+      try {
+        o.put("arah", c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE ? "landscape" : "potret");
+      } catch (Exception e) { }
+      try {
+        android.os.StatFs sf = new android.os.StatFs(android.os.Environment.getDataDirectory().getPath());
+        o.put("simpan", Math.round(sf.getAvailableBytes() / 1024f / 1024f / 1024f * 10) / 10.0);
+      } catch (Exception e) { }
+      try {
+        o.put("versi", c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName);
+      } catch (Exception e) { }
+      try {
+        NotificationManager nmS = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 23 && nmS.isNotificationPolicyAccessGranted())
+          o.put("dnd", nmS.getCurrentInterruptionFilter() != NotificationManager.INTERRUPTION_FILTER_ALL);
+      } catch (Exception e) { }
+      try {
+        if (punya(c, "READ_PHONE_STATE")) {
+          TelephonyManager tmC = (TelephonyManager) c.getSystemService(Context.TELEPHONY_SERVICE);
+          o.put("telepon", tmC.getCallState() != TelephonyManager.CALL_STATE_IDLE);
+        }
+      } catch (Exception e) { }
     } catch (Exception e) { }
     return o;
   }
