@@ -1,3 +1,23 @@
+=== 2026-12-31: CUFANDA: IZIN FOTO/VIDEO/LOKASI/SUARA/"MINTA SEMUA" DISIMPAN SELAMANYA (APK BARU) ===
+- Keluhan: popup Izinkan/Tolak muncul tiap kali diminta, padahal pemilik HP (ayangg) maunya cukup diputuskan sekali.
+- native/OwHp.java: keputusan Izinkan/Tolak sekarang disimpan ke database (dokumen izinJ_<room>, terenkripsi pakai
+  mk sama seperti dokumen lain, bukan cuma SharedPreferences lokal) - satu kunci per jenis: foto, video, lokasi,
+  suara, dan "semua" (tombol "Minta semua" punya keputusannya sendiri, terpisah dari keempat jenis tunggal).
+- perintah(): kalau jenis yang diminta abii sudah pernah diputuskan sebelumnya (apa pun jenisnya, termasuk "Minta
+  semua"), popup Izinkan/Tolak di HP ayangg dilewati sama sekali - kalau dulu Izinkan, langsung jalan (extra baru
+  Intent "izinOtomatis"); kalau dulu Tolak, langsung dibalas "izin_ditolak" ke abii tanpa membangunkan HP ayangg
+  sama sekali (tidak ada notifikasi apa pun yang muncul).
+- Menekan Izinkan/Tolak di notifikasi (jenis yang belum pernah diputuskan) sekarang juga menyimpan keputusan itu
+  ke database untuk permintaan berikutnya.
+- Karena disimpan di database (bukan lokal) dan ID dokumennya dihitung dari sandi/mk, keputusan ini bertahan
+  walau APK dicopot lalu dipasang ulang - begitu login pakai sandi yang sama, keputusan lama langsung terbaca lagi.
+- Tidak ada perubahan tampilan (www/data.bin tidak disentuh) - tombol Minta/Minta semua di Cufanda tetap sama,
+  cuma jadi instan (tanpa menunggu popup) setelah jenisnya pernah diputuskan sekali.
+- Update BESAR (native/ saja, APK baru). Java belum dikompilasi lokal (tidak ada android.jar di lingkungan ini) -
+  sudah dicek keseimbangan kurung/kurawal dan alurnya ditelusuri manual. Belum diuji di HP asli: terutama apakah
+  dokumen izinJ_ terbaca benar dari thread FCM latar (jaringan sinkron di luar main thread, sama polanya dengan
+  kode lain di file ini), dan perilaku kalau dua permintaan jenis berbeda datang nyaris bersamaan.
+
 === 2026-12-30: CUFANDA: FITUR NOTIFIKASI (TERUSKAN NOTIFIKASI HP + LOGBOOK) (APK BARU) ===
 - Baru (native/OwNotif.java, NotificationListenerService): kalau izin akses notifikasi Android sudah diberikan DAN
   tombolnya dinyalakan sendiri di Cufanda, setiap notifikasi yang muncul di HP ini (kecuali punya Our World sendiri,
