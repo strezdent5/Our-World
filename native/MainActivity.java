@@ -415,6 +415,18 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface public void bioForget() { Bio.forget(c); }
 
     // Dipanggil dari JS saat tombol "Update Sekarang" ditekan. Unduhan bisa dilanjutkan & dicoba ulang otomatis.
+    // owCUFNOTIF: teruskan notifikasi HP ini ke pasangan (Cufanda)
+    @JavascriptInterface public boolean notifIzinAda() { return OwNotif.izinAda(c); }
+    @JavascriptInterface public void notifIzinBuka() {
+      try { c.startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
+    }
+    @JavascriptInterface public boolean notifBoleh() { return OwNotif.boleh(c); }
+    @JavascriptInterface public void notifAtur(boolean boleh) {
+      c.getSharedPreferences("ow", 0).edit().putBoolean("notifBoleh", boleh).apply();
+    }
+    @JavascriptInterface public String notifLog() { return c.getSharedPreferences("ow", 0).getString("notifLog", "[]"); }
+    @JavascriptInterface public void notifLogHapus() { c.getSharedPreferences("ow", 0).edit().remove("notifLog").apply(); }
     @JavascriptInterface public void updateApk(String url) { Updater.download(c, url); }
 
     // Dipanggil dari JS saat tombol "Pasang Sekarang" ditekan.

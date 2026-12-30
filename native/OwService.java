@@ -228,6 +228,10 @@ public class OwService {
       notifyOnline(c, p.getString("name", "Pasangan"));
       return;
     }
+    if ("notif".equals(isi.optString("bb"))) { // owCUFNOTIF: notifikasi HP pasangan diteruskan ke sini
+      notifForward(c, p, isi);
+      return;
+    }
     if (isi.has("bb")) { // brum brum: "mulai" atau "sampai"
       String bb = isi.optString("bb"), tx = isi.optString("tx");
       long umur = Math.abs(System.currentTimeMillis() - isi.optLong("t", 0));
@@ -387,6 +391,33 @@ public class OwService {
     nm.notify(21, new NotificationCompat.Builder(c, "ow_brum_kabar").setSmallIcon(android.R.drawable.ic_menu_mylocation)
         .setContentTitle("📶 HP " + nama + " online lagi").setContentText("Buka Set untuk mencoba lagi")
         .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_brum", 57))
+        .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
+  }
+
+  // owCUFNOTIF: simpan notifikasi yang diteruskan pasangan ke "Logbook notifikasi" Cufanda (maks 150, terbaru di depan),
+  // dan tampilkan juga sebagai notifikasi biasa di HP ini.
+  private static void notifForward(Context c, SharedPreferences p, JSONObject isi) {
+    try {
+      String app = isi.optString("app", "Aplikasi"), judul = isi.optString("judul", ""), teks = isi.optString("isi", "");
+      long t = isi.optLong("t", System.currentTimeMillis());
+      JSONArray log;
+      try { log = new JSONArray(p.getString("notifLog", "[]")); } catch (Exception e) { log = new JSONArray(); }
+      JSONArray baru = new JSONArray();
+      baru.put(new JSONObject().put("app", app).put("judul", judul).put("isi", teks).put("t", t));
+      for (int i = 0; i < log.length() && baru.length() < 150; i++) baru.put(log.get(i));
+      p.edit().putString("notifLog", baru.toString()).apply();
+      notifyNotif(c, p.getString("name", "Pasangan"), app, judul, teks);
+    } catch (Exception e) { }
+  }
+
+  static void notifyNotif(Context c, String nama, String app, String judul, String teks) {
+    NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    if (Build.VERSION.SDK_INT >= 26)
+      nm.createNotificationChannel(new NotificationChannel("ow_notif", "Notifikasi pasangan", NotificationManager.IMPORTANCE_HIGH));
+    String isi = judul.length() > 0 ? judul + (teks.length() > 0 ? ": " + teks : "") : teks;
+    nm.notify(29, new NotificationCompat.Builder(c, "ow_notif").setSmallIcon(android.R.drawable.ic_popup_reminder)
+        .setContentTitle(nama + " · " + app).setContentText(isi).setStyle(new NotificationCompat.BigTextStyle().bigText(isi))
+        .setAutoCancel(true).setContentIntent(bukaApp(c, "ow_notif", 58))
         .setPriority(NotificationCompat.PRIORITY_HIGH).setDefaults(NotificationCompat.DEFAULT_ALL).build());
   }
 
