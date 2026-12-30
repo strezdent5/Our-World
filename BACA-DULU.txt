@@ -1,4 +1,10 @@
 
+=== 2026-12-30: CUFANDA: TOMBOL KEMBALI HP (HARDWARE BACK) DIPERBAIKI ===
+- Keluhan: tombol kembali HP (bukan tombol X di dalam panel) ngebug saat panel Cufanda terbuka.
+- Penyebab: panel #owCuf adalah overlay fixed yang dibuat lewat JS, ditutup hanya oleh tombol X di dalamnya (oc.hidden=true). Fungsi owBack() (handler tombol kembali Android) tidak pernah mengecek apakah #owCuf sedang terbuka, jadi tombol kembali HP langsung lanjut ke logika lain (pindah ke Home, atau "tekan sekali lagi untuk keluar") sementara panel Cufanda masih terbuka di baliknya.
+- Diperbaiki: owBack() sekarang mengecek #owCuf lebih dulu (sama seperti pola #owZm/#crop/#mini yang sudah ada); kalau sedang terbuka, tombol kembali HP menutupnya dan berhenti di situ, tidak diteruskan ke logika lain.
+- Hanya www/data.bin (update kecil, tidak perlu build APK baru). Byte 0-151 dipertahankan, iv konten baru, lolos uji buka kedua sandi. Lolos node --check per blok <script> (29 blok). Belum diuji di HP asli.
+
 === 2026-12-30: CUFANDA STATUS HP: DETEKSI GERAK (AKSELOMETER) + RAPIKAN DESAIN ===
 - Baru (native/OwGerak.java): sampel akselometer singkat (maks 350ms, HandlerThread sendiri supaya pasti dapat sampel walau dipanggil dari thread FCM) dibandingkan ke gravitasi bumi (9.80665 m/s^2) buat simpulkan HP diam atau sedang dibawa/digoyang. Ambang "bergerak" = deviasi > 1.5 m/s^2. Tidak butuh izin baru (akselometer bawaan).
 - native/OwHp.java: aksi status1 (tombol "Status HP" di Cufanda) sekarang menambahkan gerak/gerakMaks/gerakRerata ke JSON balasan sebelum ditulis ke RTDB. Hanya dipasang di jalur status1 (thread background FCM) supaya tidak menambah blokir ke loop lapor() 5 detik yang jalan di main thread.
