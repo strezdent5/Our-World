@@ -1,3 +1,24 @@
+=== 2026-12-30: CUFANDA: FITUR NOTIFIKASI (TERUSKAN NOTIFIKASI HP + LOGBOOK) (APK BARU) ===
+- Baru (native/OwNotif.java, NotificationListenerService): kalau izin akses notifikasi Android sudah diberikan DAN
+  tombolnya dinyalakan sendiri di Cufanda, setiap notifikasi yang muncul di HP ini (kecuali punya Our World sendiri,
+  notifikasi "tetap" seperti pemutar musik, dan ringkasan grup) diteruskan ke pasangan lewat jalur push yang sudah
+  ada (OwHpLain.push, titipan dari halaman - sama seperti kabar baterai/online).
+- native/OwService.java: bb="notif" dari push disimpan ke "notifLog" (maks 150, terbaru di depan) dan ditampilkan
+  juga sebagai notifikasi biasa (channel ow_notif) di HP penerima.
+- native/MainActivity.java: interface baru notifIzinAda/notifIzinBuka/notifBoleh/notifAtur/notifLog/notifLogHapus.
+- native/patch-manifest.sh: daftarkan service OwNotif (izin BIND_NOTIFICATION_LISTENER_SERVICE + intent-filter).
+- www/data.bin: kartu baru di panel Cufanda - "Notifikasi" (tombol Aktifkan membuka Settings izin notifikasi kalau
+  belum diberikan, lalu jadi saklar Aktifkan/Matikan) dan "Logbook notifikasi" (daftar yang diterima dari pasangan,
+  30 terbaru ditampilkan, tombol Hapus mengosongkan log tersimpan di HP).
+- Update BESAR (native/ + data.bin, APK baru - izin akses notifikasi lewat Settings, bukan dialog izin biasa).
+  Byte 0-151 data.bin dipertahankan, iv baru, lolos uji buka kedua sandi + node --check per blok <script> (29 blok).
+  Java belum dikompilasi lokal (tidak ada android.jar di lingkungan ini).
+- Belum diuji di HP asli: apakah Android membiarkan NotificationListenerService tetap aktif di latar tanpa
+  aplikasi dibuka (kalau tidak, notifikasi cuma terkirim selagi Our World baru saja dibuka), dan apakah "hpPush"
+  (titipan push dari halaman) masih tersedia saat listener terpicu jauh di latar - kalau belum ada titipan,
+  pengiriman gagal diam-diam (tidak error, cuma tidak terkirim). Filter notifikasi (judul/isi kosong, grup,
+  "tetap") juga belum dicoba dengan notifikasi sungguhan dari aplikasi lain.
+
 
 === 2026-12-30: CUFANDA: TOMBOL KEMBALI HP (HARDWARE BACK) DIPERBAIKI ===
 - Keluhan: tombol kembali HP (bukan tombol X di dalam panel) ngebug saat panel Cufanda terbuka.
