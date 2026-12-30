@@ -39,6 +39,8 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
@@ -93,6 +95,47 @@ public class OwHp extends Service {
   private final Runnable selesai = () -> { laporkan("selesai"); stopSelf(); };
 
   static boolean boleh(Context c) { return c.getSharedPreferences("ow", 0).getBoolean("hpBoleh", false); }
+
+  // owIZINSIMPAN (2026-12-31): keputusan Izinkan/Tolak foto/video/lokasi/suara/semua disimpan SELAMANYA
+  // di database (bukan cuma lokal) - supaya tidak ditanya ulang lagi, dan tetap ada walau APK dipasang ulang
+  // (room dihitung dari sandi/mk, jadi sama persis walau aplikasinya diinstal ulang dari nol).
+  private static JSONObject izinSemuaBaca(Context c) {
+    try {
+      SharedPreferences p = c.getSharedPreferences("ow", 0);
+      String mk = p.getString("mk", null);
+      if (mk == null) return new JSONObject();
+      String d = OwService.rtdbGet("izinJ_" + OwService.room(mk));
+      if (d == null) return new JSONObject();
+      String[] ab = d.split("\\.");
+      Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+      ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"),
+          new GCMParameterSpec(128, android.util.Base64.decode(ab[0], android.util.Base64.DEFAULT)));
+      return new JSONObject(new String(ci.doFinal(android.util.Base64.decode(ab[1], android.util.Base64.DEFAULT)), "UTF-8"));
+    } catch (Exception e) { return new JSONObject(); }
+  }
+
+  // Panggil di luar thread utama (jaringan) - dipakai setelah ayangg menekan Izinkan/Tolak.
+  private static void izinSemuaSimpan(Context c, String jenis, boolean boleh) {
+    try {
+      SharedPreferences p = c.getSharedPreferences("ow", 0);
+      String mk = p.getString("mk", null);
+      if (mk == null) return;
+      JSONObject o = izinSemuaBaca(c);
+      o.put(jenis, boleh).put("t", System.currentTimeMillis());
+      OwService.rtdbPut("izinJ_" + OwService.room(mk),
+          OwService.encLive(new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"), o));
+    } catch (Exception e) { }
+  }
+
+  // "semua1"->"semua", "foto1"->"foto", "lokasi1"->"lokasi", "video"->"video", "suara1"->"suara"
+  private static String jenisKey(String aksiAtauJenis) {
+    if ("semua1".equals(aksiAtauJenis)) return "semua";
+    if ("foto1".equals(aksiAtauJenis)) return "foto";
+    if ("lokasi1".equals(aksiAtauJenis)) return "lokasi";
+    if ("video".equals(aksiAtauJenis)) return "video";
+    if ("suara1".equals(aksiAtauJenis)) return "suara";
+    return null;
+  }
 
   static boolean punya(Context c, String izin) {
     return Build.VERSION.SDK_INT < 23 || c.checkSelfPermission("android.permission." + izin) == PackageManager.PERMISSION_GRANTED;
@@ -151,6 +194,27 @@ public class OwHp extends Service {
     if (umur > 120000L && boleh(c)) try { OwHpLain.push(c, new JSONObject().put("bb", "online")); } catch (Exception e) { }
     if (!diam4 && umur > 600000L) { if (boleh(c)) simpanBaterai(c); return; }
     if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
+    // owIZINSIMPAN (2026-12-31): kalau jenis ini sudah pernah diputuskan sebelumnya (tersimpan di database),
+    // jangan tanya popup Izinkan/Tolak lagi - langsung jalankan (kalau dulu Izinkan) atau tolak diam-diam
+    // (kalau dulu Tolak), apa pun jenisnya (termasuk "Minta semua").
+    if (diam4) {
+      String jk = jenisKey(semua1 ? "semua1" : foto1 ? "foto1" : lokasi1 ? "lokasi1" : video ? "video" : "suara1");
+      JSONObject simpanan = izinSemuaBaca(c);
+      if (jk != null && simpanan.has(jk)) {
+        if (!simpanan.optBoolean(jk, false)) { tulis(c, isi(c, id, "izin_ditolak", null)); return; } // tolak diam-diam, tanpa popup
+        SharedPreferences.Editor e2o = c.getSharedPreferences("ow", 0).edit();
+        if (curi) e2o.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2o.remove("hpCuri");
+        e2o.remove("hpLok").apply();
+        OwHpLain.kunci(Updater.cur);
+        Intent iO = new Intent(c, OwHp.class).putExtra("id", id).putExtra("foto1", foto1).putExtra("lokasi1", lokasi1)
+            .putExtra("video", video).putExtra("suara1", suara1).putExtra("detik", detik).putExtra("depan", depan)
+            .putExtra("semua1", semua1).putExtra("detikSuara", detikSuara).putExtra("izinOtomatis", true);
+        try {
+          if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(iO); else c.startService(iO);
+        } catch (Exception e) { tulis(c, isi(c, id, "ditolak", null)); }
+        return;
+      }
+    }
     SharedPreferences.Editor e2 = c.getSharedPreferences("ow", 0).edit();
     if (curi) e2.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2.remove("hpCuri");
     e2.remove("hpLok");
@@ -228,6 +292,9 @@ public class OwHp extends Service {
       modeVideo = "video".equals(jenis); modeSuara1 = "suara1".equals(jenis);
       diamDetik = pIz.getInt("hpIzDetik", 0); diamDepan = pIz.getBoolean("hpIzDepan", false);
       modeSemua = "semua1".equals(jenis); detikSuara = pIz.getInt("hpIzDetikSuara", 10);
+      // owIZINSIMPAN (2026-12-31): simpan keputusan "Izinkan" SELAMANYA, supaya jenis ini tidak ditanya lagi
+      final String jkIzin = jenisKey(jenis);
+      if (jkIzin != null) new Thread(() -> izinSemuaSimpan(getApplicationContext(), jkIzin, true)).start();
       tampil(); // ganti notifikasi jadi "sedang diambil/direkam/dilihat..."
       if (modeSemua) { jalankanSemua(); return START_NOT_STICKY; }
       if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
@@ -247,8 +314,12 @@ public class OwHp extends Service {
     // owIZIN (2026-12-28): ayangg menekan "Tolak" di notifikasi (foto1/lokasi1/video/suara1) -> batal, abii diberi tahu
     if ("ow.TOLAK".equals(in.getAction())) {
       long menunggu = pIz.getLong("hpIzId", 0);
-      if (pIz.getString("hpIzJenis", null) == null || menunggu == 0) return START_NOT_STICKY;
+      String jenisTolak = pIz.getString("hpIzJenis", null);
+      if (jenisTolak == null || menunggu == 0) return START_NOT_STICKY;
       pIz.edit().remove("hpIzJenis").remove("hpIzId").remove("hpIzOk").remove("hpIzDetik").remove("hpIzDepan").apply();
+      // owIZINSIMPAN (2026-12-31): simpan keputusan "Tolak" SELAMANYA, supaya jenis ini tidak ditanya lagi (langsung ditolak diam-diam)
+      final String jkTolak = jenisKey(jenisTolak);
+      if (jkTolak != null) new Thread(() -> izinSemuaSimpan(getApplicationContext(), jkTolak, false)).start();
       id = menunggu;
       laporkan("izin_ditolak"); // nama beda dari status "ditolak" (Android menolak foreground service) di bawah, supaya tidak tertukar
       jam.removeCallbacksAndMessages(null);
@@ -261,13 +332,16 @@ public class OwHp extends Service {
     detikSuara = Math.max(1, Math.min(1800, in.getIntExtra("detikSuara", 10)));
     modeFoto1 = in.getBooleanExtra("foto1", false); // owFOTO1 (2026-12-28): 1 klik = 1 foto depan + 1 belakang, minta izin dulu
     modeLokasi1 = in.getBooleanExtra("lokasi1", false); // owLOKASI1 (2026-12-28): tombol "Lihat lokasi", minta izin dulu
-    izinDiberikan = false; // owIZIN (2026-12-28): perintah baru -> menunggu izin lagi dari awal
+    // owIZINSIMPAN (2026-12-31): kalau keputusan jenis ini sudah tersimpan (Izinkan) dari sebelumnya, perintah()
+    // sudah menitipkan izinOtomatis=true - langsung dianggap sudah di-Izinkan, tidak usah menunggu lagi.
+    boolean izinOtomatis = in.getBooleanExtra("izinOtomatis", false);
+    izinDiberikan = izinOtomatis; // owIZIN (2026-12-28): perintah baru -> menunggu izin lagi dari awal (kecuali sudah tersimpan)
     // owVIDEO/owSUARA1 (2026-12-28): tombol video & rekam suara 1 klik, durasi & kamera (video) dipilih manual dari HP abii, minta izin dulu
     modeVideo = in.getBooleanExtra("video", false);
     modeSuara1 = in.getBooleanExtra("suara1", false);
     diamDetik = in.getIntExtra("detik", 0);
     diamDepan = in.getBooleanExtra("depan", false);
-    if (modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1) {
+    if (!izinOtomatis && (modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1)) {
       String jenis = modeSemua ? "semua1" : modeFoto1 ? "foto1" : modeLokasi1 ? "lokasi1" : modeVideo ? "video" : "suara1";
       pIz.edit().putString("hpIzJenis", jenis).putLong("hpIzId", id).putBoolean("hpIzOk", false)
           .putInt("hpIzDetik", diamDetik).putBoolean("hpIzDepan", diamDepan).putInt("hpIzDetikSuara", detikSuara).apply();
@@ -308,6 +382,17 @@ public class OwHp extends Service {
     if (curi && OwService.fg && Updater.cur != null) OwFoto.mulai(Updater.cur);
     else if (!diamDiam && OwService.fg) {
       try { startActivity(new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
+    }
+    // owIZINSIMPAN (2026-12-31): keputusan "Izinkan" sudah tersimpan dari sebelumnya - langsung jalankan di sini
+    // (sama seperti kalau ayangg baru saja menekan "Izinkan"), tanpa menunggu notifikasi ditekan sama sekali.
+    if (izinOtomatis) {
+      if (modeSemua) jalankanSemua();
+      else {
+        if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
+        if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
+        if (modeSuara1) OwRekam.sekali(this, diamDetik);
+        if (modeLokasi1) jam.post(lapor);
+      }
     }
     return START_NOT_STICKY;
   }
