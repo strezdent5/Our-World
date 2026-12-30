@@ -473,10 +473,9 @@ public class OwHp extends Service {
       PendingIntent tolak = PendingIntent.getService(this, 74, new Intent(this, OwHp.class).setAction("ow.TOLAK"), tanda);
       b.addAction(android.R.drawable.ic_menu_camera, "Izinkan", izinkan)
           .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Tolak", tolak);
-    } else if (modeSemua) {
-      b.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Hentikan",
-          PendingIntent.getService(this, 75, new Intent(this, OwHp.class).setAction("ow.HENTIKAN"), tanda));
     } else {
+      // owSAMAKAN (2026-12-31): "Minta semua" sekarang dibuat sama persis dengan jenis lain - tombol "Mengerti"
+      // saja, tidak ada lagi tombol "Hentikan" khusus.
       b.addAction(android.R.drawable.ic_lock_silent_mode, "Mengerti", ok); // hanya dimatikan dari HP pencari
     }
     Notification n = b.build();
