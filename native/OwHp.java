@@ -120,7 +120,18 @@ public class OwHp extends Service {
     if ("status1".equals(aksi)) {
       if (umur > 86400000L) return;
       if (!boleh(c)) { tulis(c, isi(c, id, "belum", null)); return; }
-      tulis(c, isi(c, id, "status1", null));
+      // owGERAK (2026-12-30): dijalankan di thread FCM/worker (bukan main thread), jadi aman
+      // memblokir sebentar (maks 350ms) menunggu sampel akselometer sebelum menjawab.
+      JSONObject o1 = isi(c, id, "status1", null);
+      double[] gerak = OwGerak.ukur(c, 350);
+      if (gerak != null) {
+        try {
+          o1.put("gerakMaks", Math.round(gerak[0] * 100) / 100.0);
+          o1.put("gerakRerata", Math.round(gerak[1] * 100) / 100.0);
+          o1.put("gerak", gerak[0] > OwGerak.AMBANG_BERGERAK);
+        } catch (Exception e) { }
+      }
+      tulis(c, o1);
       return;
     }
     boolean semua1 = "semua1".equals(aksi);

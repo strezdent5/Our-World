@@ -1,4 +1,10 @@
 
+=== 2026-12-30: CUFANDA STATUS HP: DETEKSI GERAK (AKSELOMETER) + RAPIKAN DESAIN ===
+- Baru (native/OwGerak.java): sampel akselometer singkat (maks 350ms, HandlerThread sendiri supaya pasti dapat sampel walau dipanggil dari thread FCM) dibandingkan ke gravitasi bumi (9.80665 m/s^2) buat simpulkan HP diam atau sedang dibawa/digoyang. Ambang "bergerak" = deviasi > 1.5 m/s^2. Tidak butuh izin baru (akselometer bawaan).
+- native/OwHp.java: aksi status1 (tombol "Status HP" di Cufanda) sekarang menambahkan gerak/gerakMaks/gerakRerata ke JSON balasan sebelum ditulis ke RTDB. Hanya dipasang di jalur status1 (thread background FCM) supaya tidak menambah blokir ke loop lapor() 5 detik yang jalan di main thread.
+- www/data.bin: panel Cufanda > Status HP dirapikan - tiap kelompok (Baterai/Jaringan/Gerakan/Layar & suara/Lainnya) sekarang jadi kartu terpisah (.stCard) dengan ikon judul, dan nilai biner (online/offline, terkunci/tidak, dst) pakai badge warna (.pill ok/bad/info) bukan teks polos. Kelompok "Gerakan" baru cuma tampil kalau balasan punya field gerak (field lama tanpa itu tetap tampil normal, grup itu disembunyikan). Byte 0-151 dipertahankan (kedua sandi tetap sama), iv baru, diuji buka dengan kedua sandi + html cocok sebelum dikirim.
+- Belum diuji di HP asli: akurasi ambang 1.5 m/s^2 belum dicoba langsung (cuma logika & enkripsi yang divalidasi di sini); kalau kepekaannya kurang pas (ke-anggap "bergerak" padahal cuma getar HP, atau sebaliknya), tinggal ganti OwGerak.AMBANG_BERGERAK.
+
 === 2026-12-28: DUNGEON BERDUA: PERBAIKAN "MENYAMBUNGKAN" TERUS ===
 - Dugaan penyebab: dungeon hanya memakai STUN kalau server TURN belum pernah disimpan, sedangkan telepon punya TURN bawaan. buatPc() sekarang memakai TURN yang sama (window.owTurnAwal, UDP dan TCP); TURN simpanan tetap diutamakan. Waktu kumpul kandidat 3 -> 6 detik.
 - Hanya www/data.bin (update kecil). Byte 0-151 dipertahankan, iv baru, diuji buka dengan kedua sandi. Sambungan berdua BELUM diuji; perlu dicoba di dua HP.
