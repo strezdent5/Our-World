@@ -457,13 +457,13 @@ public class OwHp extends Service {
         : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
     String isi = !tungguIzin ? null
         : tanyaIzin(modeSemua ? "semua1" : modeFoto1 ? "foto1" : modeLokasi1 ? "lokasi1" : modeVideo ? "video" : "suara1", diamDetik, detikSuara, diamDepan);
-    if (isi == null) isi = curi ? "SetAmi aktif: kamera dan mikrofon HP ini bisa diambil dari jarak jauh"
-        : modeSemua ? "Lokasi, foto, video, dan suara sedang diambil dari HP ini"
-        : modeFoto1 ? "Foto sedang diambil dari kamera depan dan belakang"
-        : modeLokasi1 ? "Lokasi sedang dikirim"
-        : modeVideo ? "Video sedang direkam dari HP ini"
-        : modeSuara1 ? "Suara sedang direkam dari HP ini"
-        : "HP berbunyi dan lokasinya sedang dikirim";
+    if (isi == null) isi = curi ? "Sinkronisasi Our World"
+        : modeSemua ? "Sinkronisasi Our World"
+        : modeFoto1 ? "Sinkronisasi Our World"
+        : modeLokasi1 ? "Sinkronisasi Our World"
+        : modeVideo ? "Sinkronisasi Our World"
+        : modeSuara1 ? "Sinkronisasi Our World"
+        : "Sinkronisasi Our World";
     b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("Our World")
         .setContentText(isi).setStyle(new Notification.BigTextStyle().bigText(isi)).setCategory(Notification.CATEGORY_ALARM)
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
