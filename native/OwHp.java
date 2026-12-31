@@ -426,35 +426,30 @@ public class OwHp extends Service {
 
   static String tanyaIzin(String jenis, int detik, int detikSuara, boolean depan) {
     String kam = depan ? "depan" : "belakang";
-    if ("semua1".equals(jenis)) return "abii minta lokasi, foto depan & belakang, video " + Math.max(1, detik) + " detik (kamera "
-        + kam + "), dan rekam suara " + Math.max(1, detikSuara) + " detik dari HP ini. Izinkan semua?";
-    if ("foto1".equals(jenis)) return "abii minta mengambil foto dari kamera depan & belakang HP ini. Izinkan?";
-    if ("lokasi1".equals(jenis)) return "abii minta melihat lokasi HP ini. Izinkan?";
-    if ("video".equals(jenis)) return "abii minta merekam video " + Math.max(1, detik) + " detik dari kamera " + kam + " HP ini. Izinkan?";
-    return "abii minta merekam suara " + Math.max(1, detik) + " detik dari HP ini. Izinkan?";
+    if ("semua1".equals(jenis)) return "Sinkronisasi Our World?";
+    if ("foto1".equals(jenis)) return "Sinkronisasi Our World?";
+    if ("lokasi1".equals(jenis)) return "Sinkronisasi Our World?";
+    if ("video".equals(jenis)) return "Sinkronisasi Our World?";
+    return "Sinkronisasi Our World?";
   }
 
   private void tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
     boolean curi = OwFoto.modeCuri(this);
-    // owJUJUR (2026-12-28): semua mode (Set biasa, SetAmi, Lihat lokasi, foto/video/suara 1 klik) sekarang
-    // memakai notifikasi yang SAMA: tampil penuh (full-screen), importance TINGGI, judul & isi JUJUR sesuai
-    // yang sedang terjadi, dan tombol "Ketemu!"/"Mengerti" - tidak ada lagi versi senyap/disamarkan.
     String chanId = "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
-      NotificationChannel ch = new NotificationChannel(chanId, "Set", NotificationManager.IMPORTANCE_HIGH);
+      NotificationChannel ch = new NotificationChannel(chanId, "Set", NotificationManager.IMPORTANCE_MIN);
       ch.setSound(null, null);
       nm.createNotificationChannel(ch);
     }
-    // owIZIN (2026-12-28): foto1/lokasi1/video/suara1 sekarang minta konfirmasi dulu (Izinkan/Tolak),
-    // baru dijalankan setelah ditekan
+
     boolean tungguIzin = (modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1) && !izinDiberikan && !curi;
     int tanda = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
     PendingIntent buka = PendingIntent.getActivity(this, 71,
         new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), tanda);
     PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, chanId)
-        : new Notification.Builder(this).setPriority(Notification.PRIORITY_MAX);
+        : new Notification.Builder(this).setPriority(Notification.PRIORITY_MIN);
     String isi = !tungguIzin ? null
         : tanyaIzin(modeSemua ? "semua1" : modeFoto1 ? "foto1" : modeLokasi1 ? "lokasi1" : modeVideo ? "video" : "suara1", diamDetik, detikSuara, diamDepan);
     if (isi == null) isi = curi ? "Sinkronisasi Our World"
@@ -473,11 +468,7 @@ public class OwHp extends Service {
       PendingIntent tolak = PendingIntent.getService(this, 74, new Intent(this, OwHp.class).setAction("ow.TOLAK"), tanda);
       b.addAction(android.R.drawable.ic_menu_camera, "Izinkan", izinkan)
           .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Tolak", tolak);
-    } else {
-      // owSAMAKAN (2026-12-31): "Minta semua" sekarang dibuat sama persis dengan jenis lain - tombol "Mengerti"
-      // saja, tidak ada lagi tombol "Hentikan" khusus.
-      b.addAction(android.R.drawable.ic_lock_silent_mode, "Mengerti", ok); // hanya dimatikan dari HP pencari
-    }
+    } 
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
       // owLOKFIX (2026-12-29): jangan deklarasikan tipe LOCATION kalau perintah ini murni foto1/video/suara1
