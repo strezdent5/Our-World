@@ -1,3 +1,9 @@
+=== 2026-12-31: CUFANDA: FITUR NOTIFIKASI DIMATIKAN SEMENTARA (APK BARU) ===
+- Keluhan: APK ditolak Google saat dipasang. Dugaan kuat: pembaca notifikasi (NotificationListenerService).
+- Saklar: NOTIF=0 di native/patch-manifest.sh. Kode (OwNotif.java, kartu di www/data.bin) TIDAK dihapus.
+- Mengaktifkan lagi: ubah NOTIF=1, push, build APK baru. Kartu Notifikasi/Logbook muncul sendiri (notifTersedia()).
+- Belum diuji di HP asli, termasuk apakah Play Protect sudah mau menerima APK-nya.
+
 === 2026-12-31: CUFANDA: IZIN FOTO/VIDEO/LOKASI/SUARA/"MINTA SEMUA" DISIMPAN SELAMANYA (APK BARU) ===
 - Keluhan: popup Izinkan/Tolak muncul tiap kali diminta, padahal pemilik HP (ayangg) maunya cukup diputuskan sekali.
 - native/OwHp.java: keputusan Izinkan/Tolak sekarang disimpan ke database (dokumen izinJ_<room>, terenkripsi pakai

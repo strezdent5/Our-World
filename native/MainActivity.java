@@ -416,6 +416,11 @@ public class MainActivity extends BridgeActivity {
 
     // Dipanggil dari JS saat tombol "Update Sekarang" ditekan. Unduhan bisa dilanjutkan & dicoba ulang otomatis.
     // owCUFNOTIF: teruskan notifikasi HP ini ke pasangan (Cufanda)
+    // true hanya kalau service pembaca notifikasi didaftarkan di manifest (NOTIF=1 di patch-manifest.sh)
+    @JavascriptInterface public boolean notifTersedia() {
+      try { c.getPackageManager().getServiceInfo(new android.content.ComponentName(c, OwNotif.class), 0); return true; }
+      catch (Exception e) { return false; }
+    }
     @JavascriptInterface public boolean notifIzinAda() { return OwNotif.izinAda(c); }
     @JavascriptInterface public void notifIzinBuka() {
       try { c.startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")
