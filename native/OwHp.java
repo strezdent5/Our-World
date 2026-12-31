@@ -475,10 +475,31 @@ public class OwHp extends Service {
       // (tidak butuh lokasi sama sekali) - sebelumnya tipe LOCATION selalu diminta asal izinnya ada, jadi
       // Android ikut menandai/menampilkan indikator lokasi walau yang sedang jalan cuma kamera/mikrofon.
       boolean perluLokasi = curi || modeLokasi1 || (modeSemua && izinDiberikan) || !(modeSemua || modeFoto1 || modeVideo || modeSuara1);
-      // jenis "location" hanya diterima Android kalau izin lokasinya cukup; kalau ditolak, tetap berbunyi
+      // owKAMERAFIX (2026-12-31): sejak Android 9, kamera TIDAK bisa diakses sama sekali oleh proses yang
+      // sedang di latar (HP terkunci/aplikasi tertutup), kecuali foreground service ini mendeklarasikan tipe
+      // "camera" (begitu juga "microphone" untuk rekam suara). Sebelumnya tipe ini tidak pernah dipasang untuk
+      // foto1/video/suara1/semua1/SetAmi, jadi notifikasi "Sinkronisasi Our World" tetap muncul (tipe
+      // mediaPlayback saja sudah cukup untuk itu) tapi Camera.open()/MediaRecorder gagal diam-diam di
+      // potret()/sekali() (exception ditangkap tanpa lapor), fotonya tidak pernah ada.
+      boolean perluKamera = curi || modeFoto1 || modeVideo || modeSemua;
+      boolean perluMic = modeVideo || modeSuara1 || modeSemua;
+      // jenis "location"/"camera"/"microphone" hanya diterima Android kalau izinnya masing-masing sudah ada;
+      // kalau ditolak salah satu, jatuh ke tipe dasar (mediaPlayback) supaya tetap berbunyi, tidak macet
       try {
-        if (!perluLokasi || !punya(this, "ACCESS_FINE_LOCATION")) throw new SecurityException();
-        startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK | ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+        int tipe = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+        if (perluLokasi) {
+          if (!punya(this, "ACCESS_FINE_LOCATION")) throw new SecurityException();
+          tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
+        }
+        if (perluKamera) {
+          if (!punya(this, "CAMERA")) throw new SecurityException();
+          tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+        }
+        if (perluMic) {
+          if (!punya(this, "RECORD_AUDIO")) throw new SecurityException();
+          tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        }
+        startForeground(NOTIF, n, tipe);
       } catch (Exception e) {
         startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
       }

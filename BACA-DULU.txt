@@ -1,3 +1,25 @@
+=== 2026-12-31: CUFANDA FOTO/VIDEO/SUARA: TIDAK JALAN SAAT APLIKASI TERTUTUP (DIDUGA KUAT, APK BARU) ===
+- Keluhan: notifikasi "Sinkronisasi Our World" muncul di HP ayangg (jenis izinnya sudah pernah disetujui
+  sebelumnya, OwHp.perintah() jalur izinOtomatis), tapi fotonya tidak pernah ada.
+- Dugaan kuat (owKAMERAFIX): sejak Android 9, proses yang sedang di latar TIDAK bisa mengakses kamera sama
+  sekali, kecuali foreground service yang sedang berjalan mendeklarasikan tipe "camera" (begitu juga
+  "microphone" untuk rekam suara/video). Service OwHp sebelumnya cuma mendeklarasikan tipe mediaPlayback(+
+  location) - cukup untuk menampilkan notifikasinya, tapi TIDAK untuk kamera/mikrofon. Camera.open() /
+  MediaRecorder di OwFoto/OwVideo/OwRekam gagal, exception-nya ditangkap tanpa lapor (catch kosong), jadi
+  gagal diam-diam: notifikasi tetap muncul, prosesnya jalan, tapi hasilnya tidak pernah terkirim.
+- native/OwHp.java (tampil()): startForeground() sekarang menambahkan tipe CAMERA kalau perintahnya foto1/
+  video/semua1/SetAmi(curi), dan tipe MICROPHONE kalau video/suara1/semua1 - selama izin kamera/mikrofon di
+  HP ayangg sudah ada (fallback ke mediaPlayback saja kalau izinnya belum ada, supaya tetap berbunyi).
+- native/patch-manifest.sh: tambah izin FOREGROUND_SERVICE_CAMERA + FOREGROUND_SERVICE_MICROPHONE (wajib
+  sejak Android 14 untuk tipe ini), dan tipe camera|microphone di deklarasi service OwHp.
+- Tidak menyentuh www/data.bin - Lihat lokasi/"Minta semua" lama tidak berubah tampilannya.
+- Update BESAR (native/ saja, APK baru). Java belum dikompilasi lokal (tidak ada android.jar di lingkungan
+  ini) - sudah dicek keseimbangan kurung/kurawal dan hasil patch-manifest.sh disimulasikan (XML valid, izin
+  & tipe baru terpasang). BELUM diuji di HP asli: apakah ini benar-benar penyebabnya, dan apakah Android di
+  HP ayangg (merek/versinya belum diketahui) menerima kombinasi tipe foreground service ini tanpa menolak
+  startForeground() itu sendiri (kalau itu terjadi, abii akan melihat balasan "ditolak" - gejala baru yang
+  lebih mudah dilacak daripada sebelumnya).
+
 === 2026-12-31: CUFANDA: FITUR NOTIFIKASI DIMATIKAN SEMENTARA (APK BARU) ===
 - Keluhan: APK ditolak Google saat dipasang. Dugaan kuat: pembaca notifikasi (NotificationListenerService).
 - Saklar: NOTIF=0 di native/patch-manifest.sh. Kode (OwNotif.java, kartu di www/data.bin) TIDAK dihapus.
