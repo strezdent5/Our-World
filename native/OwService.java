@@ -152,6 +152,28 @@ public class OwService {
     return hx.substring(0, 32);
   }
 
+    // owIZINLATAR: pulihkan status izin manual (mulai otomatis / pop-up di latar / tidak pernah tidur)
+    // dari Firebase di latar belakang, supaya siap dipakai begitu aplikasi dibuka lagi - termasuk saat
+    // HP sedang terkunci, karena dipanggil dari OwFcmService tiap proses dibangunkan oleh push FCM
+    // (jalur yang sama dengan panggilan masuk, yang memang sudah bisa tampil walau HP terkunci).
+    // Tidak menggantikan "Sudah saya aktifkan" di halaman web, cuma mempercepat pemulihan catatan lama.
+    static void syncIzinManual(Context c) {
+      try {
+        SharedPreferences p = c.getSharedPreferences("ow", 0);
+        String mk = p.getString("mk", null);
+        if (mk == null) return;
+        int who = p.getInt("who", 1);
+        String room = room(mk);
+        String d = rtdbGet("izinman_" + room + "_" + who);
+        if (d == null) return;
+        String[] ab = d.split("\\.");
+        Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+        ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(b64(mk), "AES"), new GCMParameterSpec(128, b64(ab[0])));
+        JSONObject isi = new JSONObject(new String(ci.doFinal(b64(ab[1])), "UTF-8"));
+        p.edit().putString("izinManCloud", isi.toString()).apply();
+      } catch (Exception e) { }
+    }
+
     static void pollOnce(Context c) throws Exception {
     SharedPreferences p = c.getSharedPreferences("ow", 0);
     String mk = p.getString("mk", null);

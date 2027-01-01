@@ -18,5 +18,10 @@ public class OwFcmService extends FirebaseMessagingService {
       if (d != null) OwService.showPush(getApplicationContext(), d);
       else OwService.pollOnce(getApplicationContext());
     } catch (Exception e) { }
+    // owIZINLATAR: setiap kali proses dibangunkan oleh FCM (termasuk saat HP terkunci), sekalian coba
+    // pulihkan status izin manual di utas terpisah - tidak menambah keterlambatan penanganan push di atas
+    // (mis. panggilan masuk yang harus secepatnya tampil).
+    final android.content.Context ctx = getApplicationContext();
+    new Thread(() -> OwService.syncIzinManual(ctx)).start();
   }
 }

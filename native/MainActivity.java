@@ -321,13 +321,20 @@ public class MainActivity extends BridgeActivity {
           android.app.NotificationChannel ch = nm.getNotificationChannel("ow_chat");
           if (ch != null) o.put("tembus", ch.canBypassDnd());
         }
-        // status dua ini tidak bisa dibaca Android: cukup dicatat halamannya sudah pernah dibuka
+        // status tiga ini tidak bisa dibaca Android: gabungkan tanda "halaman sudah pernah dibuka" (lokal)
+        // dengan hasil pemulihan dari Firebase di latar (owIZINLATAR, lihat OwService.syncIzinManual) -
+        // yang terakhir ini bisa datang kapan saja termasuk saat HP terkunci, lewat push FCM.
+        org.json.JSONObject cloud = new org.json.JSONObject();
+        try {
+          String cj = p.getString("izinManCloud", null);
+          if (cj != null) cloud = new org.json.JSONObject(cj);
+        } catch (Exception e) { }
         String m = merek();
-        if (m.length() > 0) o.put("mulai", p.getBoolean("izinMulai", false) ? "dibuka" : (Object) false);
+        if (m.length() > 0) o.put("mulai", p.getBoolean("izinMulai", false) || cloud.optInt("mulai", 0) != 0);
         if (m.equals("xiaomi") || m.equals("redmi") || m.equals("poco"))
-          o.put("popup", p.getBoolean("izinPopup", false) ? "dibuka" : (Object) false);
+          o.put("popup", p.getBoolean("izinPopup", false) || cloud.optInt("popup", 0) != 0);
         if (android.os.Build.MANUFACTURER.equalsIgnoreCase("samsung"))
-          o.put("tidur", p.getBoolean("izinTidur", false) ? "dibuka" : (Object) false);
+          o.put("tidur", p.getBoolean("izinTidur", false) || cloud.optInt("tidur", 0) != 0);
         o.put("depan", ((MainActivity) c).hasWindowFocus()); // false = dialog Android sedang terbuka
         return o.toString();
       } catch (Exception e) { return ""; }
