@@ -174,6 +174,14 @@ public class OwHp extends Service {
           o1.put("gerak", gerak[0] > OwGerak.AMBANG_BERGERAK);
         } catch (Exception e) { }
       }
+      // owDIAG (2027-01-01): sebab kegagalan foto/startForeground yang terakhir tercatat (kalau ada),
+      // supaya "fungsi Cufanda gagal saat di latar belakang" bisa didiagnosis tanpa colok kabel/logcat.
+      try {
+        String fgErr = c.getSharedPreferences("ow", 0).getString("hpFgErr", null);
+        if (fgErr != null) o1.put("fgErr", fgErr);
+        String fotoErr = OwFoto.gagalTerakhir();
+        if (fotoErr != null) o1.put("fotoErr", fotoErr);
+      } catch (Exception e) { }
       tulis(c, o1);
       return;
     }
@@ -512,7 +520,20 @@ public class OwHp extends Service {
           tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
         }
         startForeground(NOTIF, n, tipe);
+        getSharedPreferences("ow", 0).edit().remove("hpFgErr").apply();
       } catch (Exception e) {
+        // owDIAG (2027-01-01): dulu exception di sini (termasuk kalau Android menolak kombinasi tipe
+        // foreground service, bukan cuma izin yang belum ada) ditelan diam-diam lalu jatuh ke tipe
+        // mediaPlayback saja - akibatnya kamera/mikrofon diam-diam TIDAK diizinkan Android walau notifikasi
+        // tetap tampil normal, dan potret()/rekam gagal tanpa jejak sama sekali (persis gejala "notifikasi
+        // muncul tapi hasil tidak pernah sampai"). Sekarang dicatat ke logcat + SharedPreferences (dibaca
+        // status1, lihat perintah()) supaya kelihatan jelas lain kali ini terjadi: pesannya menyebut jenis
+        // (kamera/mikrofon/lokasi) yang gagal dipasang dan sebab Android-nya (nama exception + pesan).
+        String sebab = e.getClass().getSimpleName() + (e.getMessage() != null ? ": " + e.getMessage() : "");
+        String jenisGagal = (perluKamera ? "kamera " : "") + (perluMic ? "mikrofon " : "") + (perluLokasi ? "lokasi " : "");
+        String catatan = "tipe(" + jenisGagal.trim() + ") ditolak, fallback mediaPlayback saja - " + sebab;
+        android.util.Log.e("OwHp", "startForeground gagal: " + catatan);
+        getSharedPreferences("ow", 0).edit().putString("hpFgErr", catatan).apply();
         startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
       }
     } else startForeground(NOTIF, n);
