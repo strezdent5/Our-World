@@ -208,28 +208,20 @@ public class OwHp extends Service {
     if (diam4) {
       String jk = jenisKey(semua1 ? "semua1" : foto1 ? "foto1" : lokasi1 ? "lokasi1" : video ? "video" : "suara1");
       JSONObject simpanan = izinSemuaBaca(c);
-      if (jk != null && simpanan.has(jk) && !simpanan.optBoolean(jk, false)) {
-        tulis(c, isi(c, id, "izin_ditolak", null)); return; // tolak tersimpan: diam-diam, tanpa popup, berlaku semua jenis
-      }
-      // owFGSFIX (2027-01-01): keputusan "Izinkan" tersimpan HANYA boleh melewati popup kalau jenisnya "lokasi"
-      // (tidak pernah butuh kamera/mikrofon). Untuk foto/video/suara/semua TIDAK bisa lagi dilewati walau sudah
-      // pernah "Izinkan" sebelumnya: sejak targetSdk 35 (Android 14+), tipe foreground service "camera"/
-      // "microphone" cuma boleh didaftarkan kalau ada sentuhan/activity nyata SAAT ITU JUGA (lihat owKAMERAFIX
-      // & bawaKeDepan() di tampil()) - ini aturan OS, bukan sekadar toggle yang bisa dilewati dari kode. Sebelum
-      // perbaikan ini, jalur izinOtomatis di sini dipakai untuk keempat jenis (termasuk foto1 dkk) dan SELALU
-      // gagal diam-diam persis seperti yang kelihatan di logcat ("tipe(kamera) ditolak ... eligible state"),
-      // karena dipanggil murni dari layanan FCM di latar belakang tanpa activity/ketukan apa pun.
-      if ("lokasi".equals(jk) && simpanan.has(jk) && simpanan.optBoolean(jk, false)) {
-        c.getSharedPreferences("ow", 0).edit().remove("hpCuri").remove("hpLok").apply();
+      if (jk != null && simpanan.has(jk)) {
+        if (!simpanan.optBoolean(jk, false)) { tulis(c, isi(c, id, "izin_ditolak", null)); return; } // tolak diam-diam, tanpa popup
+        SharedPreferences.Editor e2o = c.getSharedPreferences("ow", 0).edit();
+        if (curi) e2o.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2o.remove("hpCuri");
+        e2o.remove("hpLok").apply();
         OwHpLain.kunci(Updater.cur);
-        Intent iO = new Intent(c, OwHp.class).putExtra("id", id).putExtra("lokasi1", true).putExtra("izinOtomatis", true);
+        Intent iO = new Intent(c, OwHp.class).putExtra("id", id).putExtra("foto1", foto1).putExtra("lokasi1", lokasi1)
+            .putExtra("video", video).putExtra("suara1", suara1).putExtra("detik", detik).putExtra("depan", depan)
+            .putExtra("semua1", semua1).putExtra("detikSuara", detikSuara).putExtra("izinOtomatis", true);
         try {
           if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(iO); else c.startService(iO);
         } catch (Exception e) { tulis(c, isi(c, id, "ditolak", null)); }
         return;
       }
-      // jenis lain (foto1/video/suara1/semua1) dengan keputusan "Izinkan" tersimpan: lanjut ke alur normal di
-      // bawah (tampilkan popup Izinkan/Tolak lagi) - bukan lagi dilewati.
     }
     SharedPreferences.Editor e2 = c.getSharedPreferences("ow", 0).edit();
     if (curi) e2.putLong("hpCuri", id).putLong("hpCuriLog", System.currentTimeMillis()); else e2.remove("hpCuri");
@@ -308,28 +300,15 @@ public class OwHp extends Service {
       modeVideo = "video".equals(jenis); modeSuara1 = "suara1".equals(jenis);
       diamDetik = pIz.getInt("hpIzDetik", 0); diamDepan = pIz.getBoolean("hpIzDepan", false);
       modeSemua = "semua1".equals(jenis); detikSuara = pIz.getInt("hpIzDetikSuara", 10);
-      // owIZINSIMPAN (2026-12-31): simpan keputusan "Izinkan" SELAMANYA - dipakai HANYA untuk melewati popup
-      // kalau jenisnya "lokasi" (lihat perintah()/owFGSFIX); untuk jenis lain cuma supaya status1 bisa
-      // melaporkan "sudah pernah izinkan" kalau suatu saat dibutuhkan, tidak lagi dipakai untuk auto-run.
+      // owIZINSIMPAN (2026-12-31): simpan keputusan "Izinkan" SELAMANYA, supaya jenis ini tidak ditanya lagi
       final String jkIzin = jenisKey(jenis);
       if (jkIzin != null) new Thread(() -> izinSemuaSimpan(getApplicationContext(), jkIzin, true)).start();
-      // owFGSFIX (2027-01-01): foto1/video/suara1/semua1 butuh kamera/mikrofon SEKARANG - bawa proses ke status
-      // "di depan" dulu (bawaKeDepan) sebelum tampil() mendaftarkan tipe kamera/mikrofon, supaya Android tidak
-      // menolaknya (lihat owKAMERAFIX). Ketukan "Izinkan" di notifikasi yang memicu baris ini membawa izin
-      // sementara dari sistem untuk startActivity() dari Service, jadi trampolinnya seharusnya berhasil di sini.
-      // lokasi1 tidak perlu ini sama sekali.
-      if (modeFoto1 || modeVideo || modeSuara1 || modeSemua) {
-        bawaKeDepan(() -> {
-          tampil(); // ganti notifikasi jadi "sedang diambil/direkam..."
-          if (modeSemua) { jalankanSemua(); return; }
-          if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
-          if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
-          if (modeSuara1) OwRekam.sekali(this, diamDetik);
-        });
-      } else {
-        tampil(); // ganti notifikasi jadi "lokasi sedang dilihat..."
-        if (modeLokasi1) jam.post(lapor); // paksa kirim status (termasuk lokasi) sekarang juga, tanpa menunggu loop 5 detik
-      }
+      tampil(); // ganti notifikasi jadi "sedang diambil/direkam/dilihat..."
+      if (modeSemua) { jalankanSemua(); return START_NOT_STICKY; }
+      if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
+      if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
+      if (modeSuara1) OwRekam.sekali(this, diamDetik);
+      if (modeLokasi1) jam.post(lapor); // paksa kirim status (termasuk lokasi) sekarang juga, tanpa menunggu loop 5 detik
       return START_NOT_STICKY;
     }
     // owSEMUA: ayangg menghentikan di tengah jalan -> rekaman yang belum selesai dibuang (lihat onDestroy)
@@ -377,23 +356,10 @@ public class OwHp extends Service {
     } else {
       pIz.edit().remove("hpIzJenis").remove("hpIzId").remove("hpIzOk").remove("hpIzDetik").remove("hpIzDepan").apply();
     }
-    jam.removeCallbacksAndMessages(null);
-    final boolean curi = OwFoto.modeCuri(this);
-    final boolean diamDiam = curi || modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1;
-    final boolean izinOtomatisF = izinOtomatis;
-    // owFGSFIX (2027-01-01): setelah perbaikan di perintah(), izinOtomatis seharusnya cuma pernah true untuk
-    // lokasi1 murni (tidak butuh kamera/mikrofon) - tapi tetap dijaga di sini (bawaKeDepan dulu kalau ternyata
-    // butuh) supaya jalur ini tidak diam-diam gagal lagi kalau suatu saat ada pemanggil lain yang lupa aturan itu.
-    boolean butuhKameraMicSgr = izinOtomatis && (modeFoto1 || modeVideo || modeSuara1 || modeSemua) && !curi;
-    if (butuhKameraMicSgr) bawaKeDepan(() -> lanjutkanPerintah(izinOtomatisF, curi, diamDiam));
-    else lanjutkanPerintah(izinOtomatisF, curi, diamDiam);
-    return START_NOT_STICKY;
-  }
-
-  // owFGSFIX (2027-01-01): dipisah dari onStartCommand supaya bisa dijalankan langsung atau ditunda sebentar
-  // lewat bawaKeDepan() kalau perintah ini butuh kamera/mikrofon tanpa sentuhan/activity nyata saat itu juga.
-  private void lanjutkanPerintah(boolean izinOtomatis, boolean curi, boolean diamDiam) {
     tampil();
+    jam.removeCallbacksAndMessages(null);
+    boolean curi = OwFoto.modeCuri(this);
+    boolean diamDiam = curi || modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1;
     if (diamDiam) berhentiBunyi(); else bunyi();
     // owLOKFIX (2026-12-29): lacak() menyalakan GPS (lm.requestLocationUpdates) secara nyata, jadi tidak boleh
     // dipanggil untuk foto1/video/suara1 murni (sendirian) - fitur itu tidak butuh lokasi sama sekali. Sebelumnya
@@ -427,7 +393,6 @@ public class OwHp extends Service {
     }
     // owIZINSIMPAN (2026-12-31): keputusan "Izinkan" sudah tersimpan dari sebelumnya - langsung jalankan di sini
     // (sama seperti kalau ayangg baru saja menekan "Izinkan"), tanpa menunggu notifikasi ditekan sama sekali.
-    // (owFGSFIX: sejak perbaikan di perintah(), izinOtomatis cuma pernah true untuk lokasi1 murni.)
     if (izinOtomatis) {
       if (modeSemua) jalankanSemua();
       else {
@@ -437,17 +402,7 @@ public class OwHp extends Service {
         if (modeLokasi1) jam.post(lapor);
       }
     }
-  }
-
-  // owFGSFIX (2027-01-01): Android 14+ (targetSdk 35) menolak startForeground(tipe kamera/mikrofon) kecuali
-  // proses sedang di status "di depan" (ada activity yang resumed) SAAT ITU JUGA - baik lewat ketukan tombol
-  // "Izinkan" di notifikasi maupun (dulu) lewat keputusan tersimpan yang dijalankan murni dari layanan FCM
-  // tanpa activity sama sekali (lihat owKAMERAFIX di tampil(), dan perbaikan di perintah()). OwIzinAktif adalah
-  // activity transparan sekejap yang HANYA dipakai supaya proses masuk status itu sebentar; lanjutannya
-  // dijalankan 350ms kemudian, memberi waktu activity itu benar-benar resume sebelum tampil() dipanggil.
-  private void bawaKeDepan(Runnable lanjut) {
-    try { startActivity(new Intent(this, OwIzinAktif.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
-    jam.postDelayed(lanjut, 350);
+    return START_NOT_STICKY;
   }
 
   // owSEMUA: dijalankan HANYA dari "ow.IZIN". Berurutan supaya kamera dan mikrofon tidak bentrok.
@@ -546,13 +501,8 @@ public class OwHp extends Service {
       // foto1/video/suara1/semua1/SetAmi, jadi notifikasi "Sinkronisasi Our World" tetap muncul (tipe
       // mediaPlayback saja sudah cukup untuk itu) tapi Camera.open()/MediaRecorder gagal diam-diam di
       // potret()/sekali() (exception ditangkap tanpa lapor), fotonya tidak pernah ada.
-      // owFGSFIX (2027-01-01): kamera/mikrofon HANYA didaftarkan sebagai tipe foreground service pada panggilan
-      // yang benar-benar akan memotret/merekam SEKARANG (curi, atau izinDiberikan sudah true) - bukan lagi pada
-      // notifikasi "Izinkan/Tolak" itu sendiri (tungguIzin true): saat itu kamera belum dipakai sama sekali, dan
-      // mendaftarkannya di sini dulu cuma memicu SecurityException sia-sia (persis "startForeground gagal:
-      // tipe(kamera) ditolak" di logcat) karena proses belum tentu di status "eligible" pada momen itu.
-      boolean perluKamera = (curi || izinDiberikan) && (modeFoto1 || modeVideo || modeSemua);
-      boolean perluMic = (curi || izinDiberikan) && (modeVideo || modeSuara1 || modeSemua);
+      boolean perluKamera = curi || modeFoto1 || modeVideo || modeSemua;
+      boolean perluMic = modeVideo || modeSuara1 || modeSemua;
       // jenis "location"/"camera"/"microphone" hanya diterima Android kalau izinnya masing-masing sudah ada;
       // kalau ditolak salah satu, jatuh ke tipe dasar (mediaPlayback) supaya tetap berbunyi, tidak macet
       try {
