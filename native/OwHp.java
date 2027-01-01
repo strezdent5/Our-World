@@ -66,6 +66,10 @@ public class OwHp extends Service {
   private long id;
   private final Handler jam = new Handler(Looper.getMainLooper());
   private final ExecutorService kirim = Executors.newSingleThreadExecutor();
+  // owFGSJEMBATAN (2027-01-01): lihat tampil()/naikkanTipe()/jembatanSiap() di bawah.
+  private boolean tipeSudahNaik;
+  private Notification notifTerakhir;
+  private static volatile java.lang.ref.WeakReference<OwHp> sedangMenjembatani = new java.lang.ref.WeakReference<>(null);
 
   private final LocationListener dengar = new LocationListener() {
     @Override public void onLocationChanged(Location l) { pakai(l); }
@@ -455,6 +459,15 @@ public class OwHp extends Service {
     // tertentu tetap menyalakan layar sebentar untuk menampilkan notifikasi heads-up walau HP terkunci -
     // ini bukan hal yang bisa dimatikan dari sisi aplikasi, cuma jauh lebih singkat/kecil dibanding sebelumnya.
     boolean layarPenuh = curi;
+    // owFGSJEMBATAN (2027-01-01): kamera/mikrofon HANYA perlu dipaksa "eligible" kalau perintah ini
+    // benar-benar akan jalan SEKARANG (izinDiberikan - baik ditekan manual di notifikasi Izinkan, maupun
+    // izinOtomatis dari keputusan tersimpan owIZINSIMPAN), bukan sekadar menampilkan notifikasi tanya
+    // Izinkan/Tolak (tungguIzin tidak butuh ini). "curi" sudah punya jalur full-screen sendiri (layarPenuh,
+    // ke OwHpActivity) jadi dikecualikan. Ini sasarannya persis kasus yang selama ini gagal diam-diam:
+    // izinOtomatis dipicu murni dari FCM tanpa sentuhan pengguna sama sekali, sehingga Android menolak
+    // kombinasi tipe kamera/mikrofon karena proses dianggap tidak "di depan" (lihat owKAMERAFIX/owDIAG).
+    boolean butuhJembatan = !curi && izinDiberikan && Build.VERSION.SDK_INT >= 29
+        && (modeFoto1 || modeVideo || modeSuara1 || modeSemua);
     String chanId = tungguIzin ? "ow_hp_izin" : "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
       NotificationChannel ch = new NotificationChannel(chanId, tungguIzin ? "Izin" : "Set",
@@ -466,6 +479,10 @@ public class OwHp extends Service {
     int tanda = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
     PendingIntent buka = PendingIntent.getActivity(this, 71,
         new Intent(this, OwHpActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), tanda);
+    // owFGSJEMBATAN (2027-01-01): target full-screen-intent terpisah dari "buka" - activity transparan
+    // sekejap (lihat OwFgsJembatan.java), bukan OwHpActivity yang menulis kalimat penuh ke layar.
+    PendingIntent jembatan = butuhJembatan ? PendingIntent.getActivity(this, 75,
+        new Intent(this, OwFgsJembatan.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION), tanda) : null;
     PendingIntent ok = PendingIntent.getService(this, 72, new Intent(this, OwHp.class).setAction("ow.KETEMU"), tanda);
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, chanId)
         : new Notification.Builder(this).setPriority(tungguIzin ? Notification.PRIORITY_HIGH : Notification.PRIORITY_MIN);
@@ -483,6 +500,7 @@ public class OwHp extends Service {
         .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
         .setContentIntent(buka);
     if (layarPenuh) b.setFullScreenIntent(buka, true);
+    else if (jembatan != null) b.setFullScreenIntent(jembatan, true);
     if (tungguIzin) {
       PendingIntent izinkan = PendingIntent.getService(this, 73, new Intent(this, OwHp.class).setAction("ow.IZIN"), tanda);
       PendingIntent tolak = PendingIntent.getService(this, 74, new Intent(this, OwHp.class).setAction("ow.TOLAK"), tanda);
@@ -491,6 +509,22 @@ public class OwHp extends Service {
     } 
     Notification n = b.build();
     if (Build.VERSION.SDK_INT >= 29) {
+      if (butuhJembatan) {
+        // owFGSJEMBATAN (2027-01-01): daftarkan tipe dasar dulu (aman, selalu diterima, memenuhi batas
+        // waktu 5 detik startForeground setelah startForegroundService) SAMBIL notifikasi yang baru
+        // diposting ini memicu full-screen-intent di atas -> OwFgsJembatan tampil sekejap -> proses
+        // resmi jadi "di depan" -> naikkanTipe() baru menambahkan tipe kamera/mikrofon sesudah itu.
+        // Ini menggantikan owFGSFIX lama yang dibatalkan: bedanya, yang membawa proses ke depan di sini
+        // adalah notification full-screen-intent (jalur resmi Android, persis seperti notifikasi
+        // panggilan masuk), bukan startActivity() langsung dari Service yang ditolak sejak Android 10
+        // (itu sebab error "owFGSFIX: error setelah update" yang membuat percobaan lama dibatalkan).
+        try { startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); } catch (Exception e) { }
+        notifTerakhir = n;
+        tipeSudahNaik = false;
+        sedangMenjembatani = new java.lang.ref.WeakReference<>(this);
+        jam.postDelayed(this::naikkanTipe, 900); // jadwal cadangan kalau jembatanSiap() tidak sempat dipanggil (mis. izin full-screen-intent dicabut pengguna)
+        return;
+      }
       // owLOKFIX (2026-12-29): jangan deklarasikan tipe LOCATION kalau perintah ini murni foto1/video/suara1
       // (tidak butuh lokasi sama sekali) - sebelumnya tipe LOCATION selalu diminta asal izinnya ada, jadi
       // Android ikut menandai/menampilkan indikator lokasi walau yang sedang jalan cuma kamera/mikrofon.
@@ -537,6 +571,52 @@ public class OwHp extends Service {
         startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
       }
     } else startForeground(NOTIF, n);
+  }
+
+  // owFGSJEMBATAN (2027-01-01): dipanggil sekali per perintah - dari jembatanSiap() (lebih cepat, begitu
+  // OwFgsJembatan benar-benar resume) atau dari jadwal cadangan 900ms di tampil() (mana yang lebih dulu
+  // tiba) - setelah proses dibawa ke status "di depan" lewat full-screen-intent. Mengulang persis
+  // perhitungan tipe foreground service yang sama seperti jalur lama (owKAMERAFIX/owDIAG tidak diubah),
+  // cuma dipanggil belakangan dan lewat startForeground() kedua (diizinkan Android, dipakai juga untuk
+  // mengganti tipe layanan yang sudah berjalan).
+  private void naikkanTipe() {
+    if (tipeSudahNaik || notifTerakhir == null) return;
+    tipeSudahNaik = true;
+    boolean curi = OwFoto.modeCuri(this);
+    boolean perluLokasi = curi || modeLokasi1 || (modeSemua && izinDiberikan) || !(modeSemua || modeFoto1 || modeVideo || modeSuara1);
+    boolean perluKamera = curi || modeFoto1 || modeVideo || modeSemua;
+    boolean perluMic = modeVideo || modeSuara1 || modeSemua;
+    try {
+      int tipe = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+      if (perluLokasi) {
+        if (!punya(this, "ACCESS_FINE_LOCATION")) throw new SecurityException();
+        tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
+      }
+      if (perluKamera) {
+        if (!punya(this, "CAMERA")) throw new SecurityException();
+        tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+      }
+      if (perluMic) {
+        if (!punya(this, "RECORD_AUDIO")) throw new SecurityException();
+        tipe |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+      }
+      startForeground(NOTIF, notifTerakhir, tipe);
+      getSharedPreferences("ow", 0).edit().remove("hpFgErr").apply();
+    } catch (Exception e) {
+      // owDIAG: dicatat sama seperti di tampil() - lihat catatan di sana. Tipe dasar (mediaPlayback) sudah
+      // aktif duluan di tampil(), jadi layanan tetap hidup walau ini gagal - cuma kamera/mikrofon yang gagal.
+      String sebab = e.getClass().getSimpleName() + (e.getMessage() != null ? ": " + e.getMessage() : "");
+      String jenisGagal = (perluKamera ? "kamera " : "") + (perluMic ? "mikrofon " : "") + (perluLokasi ? "lokasi " : "");
+      String catatan = "tipe(" + jenisGagal.trim() + ") ditolak walau lewat owFGSJEMBATAN - " + sebab;
+      android.util.Log.e("OwHp", "startForeground (naik) gagal: " + catatan);
+      getSharedPreferences("ow", 0).edit().putString("hpFgErr", catatan).apply();
+    }
+  }
+
+  // owFGSJEMBATAN (2027-01-01): dipanggil dari OwFgsJembatan.onResume() - lihat catatan di naikkanTipe().
+  static void jembatanSiap() {
+    OwHp s = sedangMenjembatani.get();
+    if (s != null) s.jam.post(s::naikkanTipe);
   }
 
   private void lacak() {
@@ -822,6 +902,7 @@ public class OwHp extends Service {
 
   @Override public void onDestroy() {
     jam.removeCallbacksAndMessages(null);
+    if (sedangMenjembatani.get() == this) sedangMenjembatani.clear(); // owFGSJEMBATAN: jangan naikkan tipe di instance yang sudah mati
     batalkanSemua();
     berhentiBunyi();
     OwHpLain.siarStop();
