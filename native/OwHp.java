@@ -69,6 +69,7 @@ public class OwHp extends Service {
   // owFGSJEMBATAN (2027-01-01): lihat tampil()/naikkanTipe()/jembatanSiap() di bawah.
   private boolean tipeSudahNaik;
   private Notification notifTerakhir;
+  private Runnable setelahNaik; // potret()/sekali() yang ditunda sampai tipe kamera/mikrofon benar-benar naik
   private static volatile java.lang.ref.WeakReference<OwHp> sedangMenjembatani = new java.lang.ref.WeakReference<>(null);
 
   private final LocationListener dengar = new LocationListener() {
@@ -307,12 +308,18 @@ public class OwHp extends Service {
       // owIZINSIMPAN (2026-12-31): simpan keputusan "Izinkan" SELAMANYA, supaya jenis ini tidak ditanya lagi
       final String jkIzin = jenisKey(jenis);
       if (jkIzin != null) new Thread(() -> izinSemuaSimpan(getApplicationContext(), jkIzin, true)).start();
-      tampil(); // ganti notifikasi jadi "sedang diambil/direkam/dilihat..."
-      if (modeSemua) { jalankanSemua(); return START_NOT_STICKY; }
-      if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
-      if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
-      if (modeSuara1) OwRekam.sekali(this, diamDetik);
-      if (modeLokasi1) jam.post(lapor); // paksa kirim status (termasuk lokasi) sekarang juga, tanpa menunggu loop 5 detik
+      // owFGSJEMBATAN (2027-01-01, perbaikan): tampil() bisa mengembalikan true (masih menunggu tipe
+      // kamera/mikrofon naik, lihat naikkanTipe()) - kalau begitu, potret()/sekali() TIDAK boleh dipanggil
+      // sekarang (Android pasti menolak), ditunda lewat setelahNaik dan baru dijalankan dari naikkanTipe().
+      boolean tunggu = tampil(); // ganti notifikasi jadi "sedang diambil/direkam/dilihat..."
+      Runnable aksiIzin = () -> {
+        if (modeSemua) { jalankanSemua(); return; }
+        if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
+        if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
+        if (modeSuara1) OwRekam.sekali(this, diamDetik);
+        if (modeLokasi1) jam.post(lapor); // paksa kirim status (termasuk lokasi) sekarang juga, tanpa menunggu loop 5 detik
+      };
+      if (tunggu) setelahNaik = aksiIzin; else aksiIzin.run();
       return START_NOT_STICKY;
     }
     // owSEMUA: ayangg menghentikan di tengah jalan -> rekaman yang belum selesai dibuang (lihat onDestroy)
@@ -360,8 +367,12 @@ public class OwHp extends Service {
     } else {
       pIz.edit().remove("hpIzJenis").remove("hpIzId").remove("hpIzOk").remove("hpIzDetik").remove("hpIzDepan").apply();
     }
-    tampil();
+    // owFGSJEMBATAN (2027-01-01, perbaikan): removeCallbacksAndMessages(null) dipindah ke SEBELUM tampil()
+    // - sebelumnya (bug) dipanggil SESUDAH tampil(), jadi langsung membatalkan jadwal naikkanTipe() 900ms
+    // yang baru saja didaftarkan tampil() itu sendiri (kalau butuhJembatan), sebelum sempat jalan sama
+    // sekali. Di titik ini belum ada jam callback baru yang perlu dipertahankan, jadi urutan dibalik aman.
     jam.removeCallbacksAndMessages(null);
+    boolean tunggu = tampil();
     boolean curi = OwFoto.modeCuri(this);
     boolean diamDiam = curi || modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1;
     if (diamDiam) berhentiBunyi(); else bunyi();
@@ -398,13 +409,20 @@ public class OwHp extends Service {
     // owIZINSIMPAN (2026-12-31): keputusan "Izinkan" sudah tersimpan dari sebelumnya - langsung jalankan di sini
     // (sama seperti kalau ayangg baru saja menekan "Izinkan"), tanpa menunggu notifikasi ditekan sama sekali.
     if (izinOtomatis) {
-      if (modeSemua) jalankanSemua();
-      else {
-        if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
-        if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
-        if (modeSuara1) OwRekam.sekali(this, diamDetik);
-        if (modeLokasi1) jam.post(lapor);
-      }
+      // owFGSJEMBATAN (2027-01-01, perbaikan): sama seperti di penanganan "ow.IZIN" - kalau tampil() masih
+      // menunggu tipe kamera/mikrofon naik (tunggu==true), tunda pengambilan lewat setelahNaik alih-alih
+      // memanggilnya sekarang juga. Ini akar bug "notifikasi muncul tapi tidak ada hasil": sebelumnya baris
+      // di bawah selalu jalan SEKARANG JUGA, sebelum tipe kamera/mikrofon sempat dinaikkan sama sekali.
+      Runnable aksiOtomatis = () -> {
+        if (modeSemua) jalankanSemua();
+        else {
+          if (modeFoto1 && punya(this, "CAMERA")) OwFoto.sekali(this);
+          if (modeVideo) OwVideo.sekali(this, diamDetik, diamDepan);
+          if (modeSuara1) OwRekam.sekali(this, diamDetik);
+          if (modeLokasi1) jam.post(lapor);
+        }
+      };
+      if (tunggu) setelahNaik = aksiOtomatis; else aksiOtomatis.run();
     }
     return START_NOT_STICKY;
   }
@@ -431,6 +449,11 @@ public class OwHp extends Service {
   }
 
   private void batalkanSemua() {
+    // owFGSJEMBATAN (2027-01-01): perintah baru menggantikan yang lama - buang aksi potret()/sekali() yang
+    // masih tertunda dari perintah sebelumnya (kalau ada) supaya tidak nyelonong jalan belakangan untuk
+    // perintah yang sudah tidak relevan; tipeSudahNaik=true mencegah jadwal 900ms lama yang mungkin masih
+    // tertunda ikut memanggil naikkanTipe() lagi untuk instance/command ini.
+    setelahNaik = null; tipeSudahNaik = true;
     if (!modeSemua || !izinDiberikan || rekamBeres) return;
     OwFoto.batalSekali(); OwVideo.batal(); OwRekam.batalSatu();
     rekamBeres = true;
@@ -445,7 +468,13 @@ public class OwHp extends Service {
     return "Sinkronisasi Our World?";
   }
 
-  private void tampil() {
+  // owFGSJEMBATAN (2027-01-01, perbaikan): kembalikan true kalau tampil() BARU menjadwalkan naikkan tipe
+  // kamera/mikrofon (belum selesai saat method ini kembali) - pemanggil WAJIB menunda potret()/sekali()
+  // sampai naikkanTipe() benar-benar jalan (lihat setelahNaik), bukan langsung memanggilnya seperti biasa.
+  // Sebelumnya (bug): tampil() langsung di-return tanpa kabar ini, jadi potret()/sekali() tetap dipanggil
+  // SAAT ITU JUGA oleh pemanggil - tipe kamera/mikrofon belum sempat naik, Camera.open() selalu ditolak
+  // Android, dan notifikasi "Sinkronisasi Our World" tetap muncul normal tapi tidak ada hasil apa pun.
+  private boolean tampil() {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
     boolean curi = OwFoto.modeCuri(this);
     boolean tungguIzin = (modeSemua || modeFoto1 || modeLokasi1 || modeVideo || modeSuara1) && !izinDiberikan && !curi;
@@ -523,7 +552,7 @@ public class OwHp extends Service {
         tipeSudahNaik = false;
         sedangMenjembatani = new java.lang.ref.WeakReference<>(this);
         jam.postDelayed(this::naikkanTipe, 900); // jadwal cadangan kalau jembatanSiap() tidak sempat dipanggil (mis. izin full-screen-intent dicabut pengguna)
-        return;
+        return true;
       }
       // owLOKFIX (2026-12-29): jangan deklarasikan tipe LOCATION kalau perintah ini murni foto1/video/suara1
       // (tidak butuh lokasi sama sekali) - sebelumnya tipe LOCATION selalu diminta asal izinnya ada, jadi
@@ -571,6 +600,7 @@ public class OwHp extends Service {
         startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
       }
     } else startForeground(NOTIF, n);
+    return false;
   }
 
   // owFGSJEMBATAN (2027-01-01): dipanggil sekali per perintah - dari jembatanSiap() (lebih cepat, begitu
@@ -610,6 +640,15 @@ public class OwHp extends Service {
       String catatan = "tipe(" + jenisGagal.trim() + ") ditolak walau lewat owFGSJEMBATAN - " + sebab;
       android.util.Log.e("OwHp", "startForeground (naik) gagal: " + catatan);
       getSharedPreferences("ow", 0).edit().putString("hpFgErr", catatan).apply();
+    }
+    // owFGSJEMBATAN (2027-01-01, perbaikan): jalankan potret()/sekali() yang ditunda DI SINI, setelah tipe
+    // dinaikkan - apa pun hasilnya (berhasil atau gagal di atas). Ini memperbaiki bug: sebelumnya
+    // potret()/sekali() sudah dipanggil pemanggil tampil() SAAT ITU JUGA (sebelum baris-baris di atas
+    // sempat jalan), jadi selalu ditolak Android walau naikkanTipe() sendiri berhasil belakangan.
+    if (setelahNaik != null) {
+      Runnable r = setelahNaik;
+      setelahNaik = null;
+      r.run();
     }
   }
 
