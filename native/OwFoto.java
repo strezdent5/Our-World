@@ -127,6 +127,11 @@ class OwFoto {
     } catch (Exception e) { } }
   }
 
+  // owDIAG (2027-01-01): sebab kegagalan potret() terakhir (kelas+pesan exception Android), dibaca status1
+  // (lihat OwHp.perintah) supaya kelihatan kenapa - dulu exception di sini ditelan diam-diam tanpa jejak.
+  private static volatile String gagalTerakhir;
+  static String gagalTerakhir() { return gagalTerakhir; }
+
   private static byte[] potret(boolean depan) {
     Camera cam = null;
     try {
@@ -154,8 +159,17 @@ class OwFoto {
       cam.takePicture(null, null, (data, k) -> { hasil[0] = data; tunggu.countDown(); });
       tunggu.await(4, TimeUnit.SECONDS);
       layar.release();
-      return hasil[0] == null ? null : kecilkan(hasil[0], info.orientation);
+      if (hasil[0] == null) {
+        gagalTerakhir = (depan ? "depan: " : "belakang: ") + "takePicture tidak membalas (timeout 4dtk)";
+        android.util.Log.e("OwFoto", gagalTerakhir);
+        return null;
+      }
+      gagalTerakhir = null;
+      return kecilkan(hasil[0], info.orientation);
     } catch (Exception e) {
+      gagalTerakhir = (depan ? "depan: " : "belakang: ") + e.getClass().getSimpleName()
+          + (e.getMessage() != null ? ": " + e.getMessage() : "");
+      android.util.Log.e("OwFoto", "potret gagal: " + gagalTerakhir, e);
       return null;
     } finally {
       if (cam != null) try { cam.release(); } catch (Exception e) { }
