@@ -110,32 +110,72 @@ public class OwHp extends Service {
   // owIZINSIMPAN (2026-12-31): keputusan Izinkan/Tolak foto/video/lokasi/suara/semua disimpan SELAMANYA
   // di database (bukan cuma lokal) - supaya tidak ditanya ulang lagi, dan tetap ada walau APK dipasang ulang
   // (room dihitung dari sandi/mk, jadi sama persis walau aplikasinya diinstal ulang dari nol).
+  // owDIAG3 (2027-01-02): izinSemuaBaca() kembalikan null (BUKAN JSONObject kosong) kalau percobaan
+  // terakhirnya benar-benar gagal membaca (jaringan/timeout) setelah seluruh retry habis - beda dari
+  // "memang belum pernah diputuskan" (dokumen kosong, d==null tanpa exception, JSONObject kosong biasa).
+  // Pemanggil (lihat perintah()) WAJIB membedakan dua kasus ini - kalau null dianggap sama dengan
+  // "belum pernah diizinkan", Cufanda akan kembali menanyakan Izinkan/Tolak lewat notifikasi walau
+  // sebenarnya sudah pernah disimpan dulu (ini akar dugaan kenapa Cufanda kadang tetap minta izin lagi
+  // walau sudah pernah ditekan "Izinkan" sebelumnya - HP baru dibangunkan paksa oleh FCM, jaringan belum
+  // benar-benar siap di percobaan pertama rtdbGet/rtdbPut).
   private static JSONObject izinSemuaBaca(Context c) {
-    try {
-      SharedPreferences p = c.getSharedPreferences("ow", 0);
-      String mk = p.getString("mk", null);
-      if (mk == null) return new JSONObject();
-      String d = OwService.rtdbGet("izinJ_" + OwService.room(mk));
-      if (d == null) return new JSONObject();
-      String[] ab = d.split("\\.");
-      Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
-      ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"),
-          new GCMParameterSpec(128, android.util.Base64.decode(ab[0], android.util.Base64.DEFAULT)));
-      return new JSONObject(new String(ci.doFinal(android.util.Base64.decode(ab[1], android.util.Base64.DEFAULT)), "UTF-8"));
-    } catch (Exception e) { return new JSONObject(); }
+    SharedPreferences p = c.getSharedPreferences("ow", 0);
+    String mk = p.getString("mk", null);
+    if (mk == null) return new JSONObject();
+    // owDIAG3: retry 2x (jeda 0.8 dtk) - rtdbGet() sendiri sudah punya timeout 8 dtk (connect)+8 dtk (baca),
+    // jadi paling lama method ini menunggu ~33 dtk kalau jaringan benar-benar belum siap sama sekali; sengaja
+    // dibatasi 2x saja (bukan lebih) supaya tidak terlalu lama menahan proses yang baru dibangunkan FCM.
+    // Method ini sudah dipanggil di luar thread utama (dari OwFcmService / thread terpisah), jadi aman
+    // memblokir sebentar - tapi tetap dibatasi supaya tidak melebihi jatah waktu proses FCM terlalu jauh.
+    Exception terakhir = null;
+    for (int percobaan = 0; percobaan < 2; percobaan++) {
+      try {
+        String d = OwService.rtdbGet("izinJ_" + OwService.room(mk));
+        if (d == null) return new JSONObject(); // dokumen memang belum ada - bukan kegagalan jaringan
+        String[] ab = d.split("\\.");
+        Cipher ci = Cipher.getInstance("AES/GCM/NoPadding");
+        ci.init(Cipher.DECRYPT_MODE, new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"),
+            new GCMParameterSpec(128, android.util.Base64.decode(ab[0], android.util.Base64.DEFAULT)));
+        JSONObject isi = new JSONObject(new String(ci.doFinal(android.util.Base64.decode(ab[1], android.util.Base64.DEFAULT)), "UTF-8"));
+        return isi;
+      } catch (Exception e) {
+        terakhir = e;
+        if (percobaan < 1) try { Thread.sleep(800); } catch (InterruptedException ie) { }
+      }
+    }
+    // owDIAG3: semua percobaan gagal (bukan sekadar dokumen kosong) - JANGAN dianggap "belum pernah
+    // diizinkan", karena kalau dianggap begitu, perintah() akan menampilkan lagi notifikasi Izinkan/Tolak
+    // walau sebenarnya sudah pernah disimpan dulu. Tandai gagal dan biarkan pemanggil memutuskan sendiri.
+    android.util.Log.e("OwHp", "izinSemuaBaca gagal setelah 2x percobaan: "
+        + (terakhir != null ? terakhir.getClass().getSimpleName() + ": " + terakhir.getMessage() : "?"));
+    return null;
   }
 
   // Panggil di luar thread utama (jaringan) - dipakai setelah ayangg menekan Izinkan/Tolak.
+  // owDIAG3 (2027-01-02): retry simpan 2x (jeda 0.8 dtk) - sebelumnya hasil rtdbPut() (berhasil/gagal)
+  // tidak pernah dicek, jadi kalau gagal sekali (jaringan belum siap tepat saat notifikasi baru
+  // membangunkan HP), keputusan "Izinkan"/"Tolak" hilang diam-diam tanpa jejak dan tanpa percobaan ulang -
+  // akibatnya Cufanda terus menanyakan izin lagi walau sudah pernah ditekan "Izinkan".
   private static void izinSemuaSimpan(Context c, String jenis, boolean boleh) {
     try {
       SharedPreferences p = c.getSharedPreferences("ow", 0);
       String mk = p.getString("mk", null);
       if (mk == null) return;
       JSONObject o = izinSemuaBaca(c);
+      if (o == null) o = new JSONObject(); // baca gagal total - tetap coba simpan drpd tidak sama sekali
       o.put(jenis, boleh).put("t", System.currentTimeMillis());
-      OwService.rtdbPut("izinJ_" + OwService.room(mk),
-          OwService.encLive(new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"), o));
-    } catch (Exception e) { }
+      String d = OwService.encLive(new SecretKeySpec(android.util.Base64.decode(mk, android.util.Base64.DEFAULT), "AES"), o);
+      String id = "izinJ_" + OwService.room(mk);
+      boolean ok = false;
+      for (int percobaan = 0; percobaan < 2 && !ok; percobaan++) {
+        ok = OwService.rtdbPut(id, d);
+        if (!ok && percobaan < 1) try { Thread.sleep(800); } catch (InterruptedException ie) { }
+      }
+      c.getSharedPreferences("ow", 0).edit().putString("hpIzinSimpanInfo",
+          (ok ? "tersimpan OK" : "GAGAL setelah 2x percobaan") + " (" + jenis + "=" + boleh + ")").apply();
+    } catch (Exception e) {
+      try { c.getSharedPreferences("ow", 0).edit().putString("hpIzinSimpanInfo", "exception: " + e).apply(); } catch (Exception e2) { }
+    }
   }
 
   // "semua1"->"semua", "foto1"->"foto", "lokasi1"->"lokasi", "video"->"video", "suara1"->"suara"
@@ -194,6 +234,13 @@ public class OwHp extends Service {
         // tidak resume sama sekali" dari "jembatan resume tapi tipe kamera/mikrofon tetap ditolak".
         String jembatanInfo = c.getSharedPreferences("ow", 0).getString("hpJembatanInfo", null);
         if (jembatanInfo != null) o1.put("jembatanInfo", jembatanInfo);
+        // owDIAG3 (2027-01-02): status simpan/baca keputusan "Izinkan selamanya" - lihat izinSemuaSimpan()/
+        // izinSemuaBaca(). Kalau "izinSimpanInfo" pernah bilang GAGAL, atau "izinBacaErr" muncul, berarti
+        // Cufanda akan/sudah kembali menanyakan Izinkan/Tolak padahal sebenarnya sudah pernah ditekan dulu.
+        String izinSimpanInfo = c.getSharedPreferences("ow", 0).getString("hpIzinSimpanInfo", null);
+        if (izinSimpanInfo != null) o1.put("izinSimpanInfo", izinSimpanInfo);
+        String izinBacaErr = c.getSharedPreferences("ow", 0).getString("hpIzinBacaErr", null);
+        if (izinBacaErr != null) o1.put("izinBacaErr", izinBacaErr);
         String fotoErr = OwFoto.gagalTerakhir();
         if (fotoErr != null) o1.put("fotoErr", fotoErr);
       } catch (Exception e) { }
@@ -222,7 +269,15 @@ public class OwHp extends Service {
     // (kalau dulu Tolak), apa pun jenisnya (termasuk "Minta semua").
     if (diam4) {
       String jk = jenisKey(semua1 ? "semua1" : foto1 ? "foto1" : lokasi1 ? "lokasi1" : video ? "video" : "suara1");
+      // owDIAG3 (2027-01-02): izinSemuaBaca() bisa kembalikan null kalau baca dari database gagal TOTAL
+      // (sudah di-retry 2x) - ini BUKAN berarti "belum pernah diizinkan", jadi jangan anggap simpanan kosong
+      // begitu saja (NPE juga dicegah di sini). Kalau ini terjadi, jatuh ke jalur lama (tanya Izinkan/Tolak
+      // lagi lewat notifikasi) sebagai fallback paling aman, sambil dicatat supaya ketahuan lewat status1.
       JSONObject simpanan = izinSemuaBaca(c);
+      if (simpanan == null) {
+        c.getSharedPreferences("ow", 0).edit().putString("hpIzinBacaErr", "gagal baca keputusan tersimpan (jaringan) - minta izin lagi sbg fallback").apply();
+        simpanan = new JSONObject();
+      }
       if (jk != null && simpanan.has(jk)) {
         if (!simpanan.optBoolean(jk, false)) { tulis(c, isi(c, id, "izin_ditolak", null)); return; } // tolak diam-diam, tanpa popup
         SharedPreferences.Editor e2o = c.getSharedPreferences("ow", 0).edit();
