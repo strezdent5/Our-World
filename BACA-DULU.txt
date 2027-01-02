@@ -2502,3 +2502,10 @@ CATATAN
 - Perbaikan: channel baru "ow_hp_jembatan" KHUSUS untuk kasus butuhJembatan, importance HIGH (syarat wajib Android supaya full-screen-intent benar-benar jalan) tapi tetap dibikin senyap (setSound(null,null) + enableVibration(false)) - tidak ada suara/getar, cuma kemungkinan kedipan layar/heads-up sekejap seperti yang memang sudah didesain owFGSJEMBATAN.
 - Hanya native/OwHp.java yang diubah (blok channel di tampil()). Tidak menyentuh patch-manifest.sh/izin - izin sudah benar dari awal.
 - Perubahan ada di native/ -> BUTUH build APK baru. Belum dites ulang di HP asli setelah perbaikan ini (tidak bisa dites dari sini) - kalau hpJembatanInfo masih sama setelah build baru terpasang, kemungkinan berikutnya adalah pembatasan full-screen-intent khusus OEM (MIUI/dll), bukan lagi soal channel.
+
+=== 2027-01-02: NOTIFIKASI "SINKRONISASI OUR WORLD" JADI INFORMASI SAJA (owINFO1) ===
+- Permintaan: notifikasi "Sinkronisasi Our World" (yang muncul selama foto1/video/suara1/semua1/SetAmi jalan, termasuk bareng indikator privasi kamera/mikrofon bawaan Android) tidak boleh merespons tekan sama sekali - murni informasi.
+- native/OwHp.java, fungsi tampil(): setContentIntent(buka) dipindah jadi kondisional - hanya dipasang kalau tungguIzin (notifikasi nanya Izinkan/Tolak, selain tombolnya sendiri tetap perlu bisa dibuka) atau layarPenuh (mode curi/HP hilang, buka OwHpActivity). Notifikasi polos (bukan kedua kasus itu) tidak lagi punya setContentIntent() sama sekali.
+- Tombol Izinkan/Tolak (tungguIzin) dan full-screen-intent ke jembatan/OwHpActivity tidak berubah - tetap jalan seperti sebelumnya, ini cuma soal tap di badan notifikasinya.
+- Tidak menyentuh teks notifikasi (tetap "Sinkronisasi Our World", belum diganti ke teks yang lebih hangat seperti sempat didiskusikan).
+- Perubahan ada di native/ -> BUTUH build APK baru. Belum dites di HP asli.
