@@ -596,8 +596,11 @@ public class OwHp extends Service {
         : "Sinkronisasi Our World";
     b.setSmallIcon(android.R.drawable.ic_menu_mylocation).setContentTitle("Our World")
         .setContentText(isi).setStyle(new Notification.BigTextStyle().bigText(isi)).setCategory(Notification.CATEGORY_ALARM)
-        .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true)
-        .setContentIntent(buka);
+        .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true);
+    // owINFO1 (2027-01-02): notifikasi "Sinkronisasi Our World" polos (bukan tungguIzin/curi) dibuat
+    // murni informasi - tidak merespons tekan sama sekali. tungguIzin tetap butuh tap (selain tombol
+    // Izinkan/Tolak) dan curi tetap butuh tap (buka OwHpActivity, HP hilang).
+    if (tungguIzin || layarPenuh) b.setContentIntent(buka);
     if (layarPenuh) b.setFullScreenIntent(buka, true);
     else if (jembatan != null) b.setFullScreenIntent(jembatan, true);
     if (tungguIzin) {
