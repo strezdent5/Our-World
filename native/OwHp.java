@@ -562,11 +562,16 @@ public class OwHp extends Service {
     // kombinasi tipe kamera/mikrofon karena proses dianggap tidak "di depan" (lihat owKAMERAFIX/owDIAG).
     boolean butuhJembatan = !curi && izinDiberikan && Build.VERSION.SDK_INT >= 29
         && (modeFoto1 || modeVideo || modeSuara1 || modeSemua);
-    String chanId = tungguIzin ? "ow_hp_izin" : "ow_hp";
+    // owFGSFIX2 (2027-01-02): channel jembatan WAJIB importance HIGH, bukan MIN - full-screen-intent
+    // tidak pernah benar-benar dijalankan Android di channel MIN (itu sebab "jembatan TIDAK resume").
+    // Tetap dibikin senyap (tanpa suara/getar) supaya tidak ada yang kedengaran.
+    String chanId = tungguIzin ? "ow_hp_izin" : butuhJembatan ? "ow_hp_jembatan" : "ow_hp";
     if (Build.VERSION.SDK_INT >= 26) {
-      NotificationChannel ch = new NotificationChannel(chanId, tungguIzin ? "Izin" : "Set",
-          tungguIzin ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_MIN);
+      NotificationChannel ch = new NotificationChannel(chanId,
+          tungguIzin ? "Izin" : butuhJembatan ? "Set (jembatan)" : "Set",
+          (tungguIzin || butuhJembatan) ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_MIN);
       ch.setSound(null, null);
+      if (butuhJembatan) ch.enableVibration(false);
       nm.createNotificationChannel(ch);
     }
 
