@@ -68,6 +68,12 @@ public class OwHp extends Service {
   private final ExecutorService kirim = Executors.newSingleThreadExecutor();
   // owFGSJEMBATAN (2027-01-01): lihat tampil()/naikkanTipe()/jembatanSiap() di bawah.
   private boolean tipeSudahNaik;
+  // owDIAG2 (2027-01-02): true kalau OwFgsJembatan.onResume() benar-benar terpanggil (lihat jembatanSiap());
+  // kalau tetap false saat naikkanTipe() jalan, berarti naikkanTipe() datang dari jadwal cadangan 900ms -
+  // activity jembatan TIDAK sempat resume sama sekali (besar kemungkinan full-screen-intent ditahan/ditolak
+  // Android setelah dipakai berkali-kali dalam waktu singkat). Dicatat ke hpJembatanInfo supaya bisa
+  // dibedakan dari kasus tipe kamera/mikrofon ditolak padahal jembatan-nya sendiri sukses resume.
+  private boolean jembatanResume;
   private Notification notifTerakhir;
   private Runnable setelahNaik; // potret()/sekali() yang ditunda sampai tipe kamera/mikrofon benar-benar naik
   private static volatile java.lang.ref.WeakReference<OwHp> sedangMenjembatani = new java.lang.ref.WeakReference<>(null);
@@ -184,6 +190,10 @@ public class OwHp extends Service {
       try {
         String fgErr = c.getSharedPreferences("ow", 0).getString("hpFgErr", null);
         if (fgErr != null) o1.put("fgErr", fgErr);
+        // owDIAG2 (2027-01-02): lihat catatJembatanInfo() - membedakan "jembatan (activity transparan)
+        // tidak resume sama sekali" dari "jembatan resume tapi tipe kamera/mikrofon tetap ditolak".
+        String jembatanInfo = c.getSharedPreferences("ow", 0).getString("hpJembatanInfo", null);
+        if (jembatanInfo != null) o1.put("jembatanInfo", jembatanInfo);
         String fotoErr = OwFoto.gagalTerakhir();
         if (fotoErr != null) o1.put("fotoErr", fotoErr);
       } catch (Exception e) { }
@@ -550,6 +560,7 @@ public class OwHp extends Service {
         try { startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); } catch (Exception e) { }
         notifTerakhir = n;
         tipeSudahNaik = false;
+        jembatanResume = false;
         sedangMenjembatani = new java.lang.ref.WeakReference<>(this);
         jam.postDelayed(this::naikkanTipe, 900); // jadwal cadangan kalau jembatanSiap() tidak sempat dipanggil (mis. izin full-screen-intent dicabut pengguna)
         return true;
@@ -632,6 +643,7 @@ public class OwHp extends Service {
       }
       startForeground(NOTIF, notifTerakhir, tipe);
       getSharedPreferences("ow", 0).edit().remove("hpFgErr").apply();
+      catatJembatanInfo(jembatanResume ? "jembatan resume, tipe naik OK" : "jembatan TIDAK resume (fallback 900ms) - tipe tetap naik OK");
     } catch (Exception e) {
       // owDIAG: dicatat sama seperti di tampil() - lihat catatan di sana. Tipe dasar (mediaPlayback) sudah
       // aktif duluan di tampil(), jadi layanan tetap hidup walau ini gagal - cuma kamera/mikrofon yang gagal.
@@ -640,6 +652,10 @@ public class OwHp extends Service {
       String catatan = "tipe(" + jenisGagal.trim() + ") ditolak walau lewat owFGSJEMBATAN - " + sebab;
       android.util.Log.e("OwHp", "startForeground (naik) gagal: " + catatan);
       getSharedPreferences("ow", 0).edit().putString("hpFgErr", catatan).apply();
+      // owDIAG2 (2027-01-02): ini yang paling penting dibedakan - kalau jembatanResume masih false di titik
+      // ini, activity jembatan tidak pernah benar-benar resume (full-screen-intent kemungkinan ditahan Android),
+      // BUKAN sekadar tipe kamera/mikrofon yang ditolak walau proses sudah di depan.
+      catatJembatanInfo(jembatanResume ? "jembatan resume, tapi tipe tetap ditolak" : "jembatan TIDAK resume (fallback 900ms) - tipe juga ditolak");
     }
     // owFGSJEMBATAN (2027-01-01, perbaikan): jalankan potret()/sekali() yang ditunda DI SINI, setelah tipe
     // dinaikkan - apa pun hasilnya (berhasil atau gagal di atas). Ini memperbaiki bug: sebelumnya
@@ -655,7 +671,13 @@ public class OwHp extends Service {
   // owFGSJEMBATAN (2027-01-01): dipanggil dari OwFgsJembatan.onResume() - lihat catatan di naikkanTipe().
   static void jembatanSiap() {
     OwHp s = sedangMenjembatani.get();
-    if (s != null) s.jam.post(s::naikkanTipe);
+    if (s != null) { s.jembatanResume = true; s.jam.post(s::naikkanTipe); }
+  }
+
+  // owDIAG2 (2027-01-02): simpan catatan terakhir ke SharedPreferences, dibaca lewat status1 (lihat perintah())
+  // supaya bisa dicek dari Cufanda "Status HP" tanpa colok kabel - sama seperti hpFgErr/fotoErr.
+  private void catatJembatanInfo(String info) {
+    try { getSharedPreferences("ow", 0).edit().putString("hpJembatanInfo", info).apply(); } catch (Exception e) { }
   }
 
   private void lacak() {
